@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import CouponTicketCard from '../../../components/CouponTicketCard.astro';
+import SemanticLinkBox from '../../../components/SemanticLinkBox.astro';
+import { enrichedCoupons, getSiteMetrics } from '../../../lib/db';
+import { buildArticleSchema } from '../../../lib/schema';
+
+const metrics = getSiteMetrics();
+const seasonalOrLimited = enrichedCoupons.filter(
+  (c) =>
+    c.couponCode === 'kexin888' ||
+    c.applicablePlans.some((p) => p.includes('限时') || p.includes('节假日')) ||
+    c.endDate !== null
+);
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '优惠专题', url: '/airport-discount/' },
+  { name: '限时优惠追踪', url: '/discount/limited-time/' },
+];
+---
+
+<BaseLayout
+  title="机场限时优惠与节假日促销活动追踪｜绝不编造虚假倒计时 — 机场折扣"
+  description="追踪机场限时促销、节假日专属套餐与活动截止日期：按即将开始、正在进行、即将结束、已经过期四态透明管理，无截止日资料如实标空。"
+  canonicalPath="/discount/limited-time/"
+  breadcrumbs={breadcrumbs}
+  schemas={[
+    buildArticleSchema({
+      title: '机场限时优惠与节假日活动生命周期追踪',
+      description: '以真实核验状态追踪机场限时套餐与节日优惠券，杜绝伪造倒计时。',
+      url: '/discount/limited-time/',
+      datePublished: '2026-12-25',
+      dateModified: '2026-12-25',
+      keywords: ['机场限时优惠', '机场促销活动', '机场节假日优惠码'],
+    }),
+  ]}
+>
+  <article class="container" style="padding-bottom:56px;">
+    <header class="glass-panel-gold" style="padding:26px; margin-bottom:26px;">
+      <div class="section-eyebrow">TIER 2 CLUSTER · LIMITED-TIME & SEASONAL TRACKER</div>
+      <h1 class="section-title" style="font-size:clamp(1.65rem, 3vw, 2.25rem);">机场限时优惠与节假日促销追踪</h1>
+      <div class="answer-first-box" style="margin:16px 0 0;">
+        <div class="answer-first-label">核心状态报告（{metrics.baselineDate}）</div>
+        <p style="margin:0; font-size:0.94rem;">
+          当前数据库共有 <strong>{metrics.activeCount} 条正在进行的已核验优惠</strong>、<strong>{metrics.expiringSoonCount} 条明确 7 日内到期的限时码</strong>（原因：首轮授权资料均未提供精确截止日，本站严禁编造假倒计时）、以及 <strong>{seasonalOrLimited.length} 条带有节日/限时属性的重点追踪记录</strong>（含可信云元旦优惠券 <code>kexin888</code>、唯兔云节假日限时开启月付档、边缘节点限时年付小包）。
+        </p>
+      </div>
+    </header>
+
+    <section style="margin-bottom:32px;">
+      <h2 class="section-title" style="font-size:1.35rem; margin-bottom:14px;">含限时/节日属性的重点追踪记录（{seasonalOrLimited.length} 条）</h2>
+      <div class="grid-3">
+        {seasonalOrLimited.map((item) => <CouponTicketCard item={item} />)}
+      </div>
+    </section>
+
+    <section class="glass-panel prose" style="padding:24px;">
+      <h2 style="margin-top:0;">活动到期自动移除与历史归档规则</h2>
+      <p>
+        每当一条限时活动明确超过 <code>endDate</code> 或经复核已被品牌方撤销时，运行 <code>npm run coupons:audit</code> 会立刻检出并提示将状态由 <code>ACTIVE</code> 切换为 <code>EXPIRED</code> 或 <code>REVOKED</code>。状态变更后，该记录会自动从首页「今日有效优惠」与排行榜移除，并完整沉淀至 <a href="/discount/expired/">过期与历史档案页</a> 以及 <code>src/data/coupon-history.json</code>，确保用户既不会误用失效旧码，也能查到真实历史变动依据。
+      </p>
+    </section>
+
+    <SemanticLinkBox
+      links={[
+        { title: '过期、待核验与未核实历史档案', href: '/discount/expired/', description: '查看当前隔离的 5 条待核验与 1 条未核实冲突记录。', tag: '历史档案' },
+        { title: '已核验有效优惠汇总', href: '/discount/verified/', description: `直接获取全部 ${metrics.activeCount} 条当前有效的优惠码与长周期折扣。`, tag: '有效数据库' },
+        { title: '机场优惠码是真的吗？防坑核验指南', href: '/airport-promo-code/', description: '识破伪造倒计时与过期假码套路。', tag: 'S+ 防坑' },
+      ]}
+    />
+  </article>
+</BaseLayout>

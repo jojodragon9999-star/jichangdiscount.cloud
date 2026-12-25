@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import { brands, enrichedCoupons } from '../../lib/db';
+import { buildItemListSchema } from '../../lib/schema';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '机场优惠品牌库', url: '/airports/' },
+];
+
+const lineCategories = Array.from(new Set(brands.map((b) => b.lineCategory)));
+
+const schemas = [
+  buildItemListSchema(
+    '机场折扣全站收录品牌库',
+    brands.map((b) => ({
+      name: `${b.brandName}优惠码与套餐档案`,
+      url: `/airport/${b.slug}/`,
+      description: b.editorialSummary,
+    }))
+  ),
+];
+---
+
+<BaseLayout
+  title="机场优惠品牌库（21个达标品牌）｜按折扣、线路与核验状态筛选 — 机场折扣"
+  description="浏览机场折扣正式收录的全部 21 个具备明确优惠码或长周期折扣的机场品牌，支持按线路类型、折扣比例、核验状态与客户端支持快速筛选。"
+  canonicalPath="/airports/"
+  breadcrumbs={breadcrumbs}
+  schemas={schemas}
+>
+  <section class="container" style="padding-bottom:48px;">
+    <header style="margin-bottom:24px;">
+      <div class="section-eyebrow">VERIFIED BRAND INDEX · {brands.length} BRANDS</div>
+      <h1 class="section-title" style="font-size:clamp(1.7rem, 3vw, 2.3rem);">机场优惠品牌库（仅收录有真实优惠资料品牌）</h1>
+      <p class="section-subtitle">
+        严格执行收录红线：首轮 34 份原始品牌资料中，仅以下 {brands.length} 个品牌具备明确优惠码、优惠券或可核实长期付款折扣；其余 13 个无优惠信息品牌（含二猫云、快狸等）已排除出榜单。
+      </p>
+    </header>
+
+    <div class="glass-panel" style="padding:16px; margin-bottom:20px; display:flex; flex-wrap:wrap; gap:10px;">
+      <input id="lib-q" type="search" class="input-field" style="flex:2 1 220px;" placeholder="搜索品牌名、别名、优惠码或地区..." aria-label="品牌库搜索" />
+      <select id="lib-line" class="select-field" style="flex:1 1 150px;" aria-label="按线路筛选">
+        <option value="all">全部线路类型</option>
+        {lineCategories.map((c) => <option value={c}>{c}</option>)}
+      </select>
+      <select id="lib-status" class="select-field" style="flex:1 1 150px;" aria-label="按状态筛选">
+        <option value="all">全部核验状态</option>
+        <option value="ACTIVE">已核验有效 (ACTIVE)</option>
+        <option value="PENDING">待核验 (PENDING)</option>
+        <option value="UNVERIFIED">未核实 (UNVERIFIED)</option>
+      </select>
+    </div>
+
+    <div class="table-scroll">
+      <table class="data-table" id="brand-lib-table">
+        <thead>
+          <tr>
+            <th>品牌名称</th>
+            <th>线路架构</th>
+            <th>主要优惠码 / 折扣</th>
+            <th>核验状态</th>
+            <th>客观分</th>
+            <th>套餐数</th>
+            <th>客户端形态</th>
+            <th>入口</th>
+          </tr>
+        </thead>
+        <tbody>
+          {brands.map((brand) => {
+            const bCoupons = enrichedCoupons.filter((c) => c.brandId === brand.brandId);
+            const best = [...bCoupons].sort((a, b) => (b.discountValue ?? 0) - (a.discountValue ?? 0))[0];
+            const hay = `${brand.brandName} ${brand.aliases.join(' ')} ${bCoupons.map((c) => c.couponCode ?? '').join(' ')} ${brand.nodeRegions.join(' ')}`.toLowerCase();
+            return (
+              <tr data-search={hay} data-line={brand.lineCategory} data-status={best?.verificationStatus ?? 'PENDING'}>
+                <td>
+                  <a href={`/airport/${brand.slug}/`} style="font-weight:800; color:var(--text-primary);">{brand.brandName}</a>
+                  {brand.commercialFeatured && <span class="tag-chip tag-chip-gold" style="margin-left:6px;">主推</span>}
+                </td>
+                <td>{brand.lineCategory}</td>
+                <td>
+                  {best?.couponCode ? <code class="mono" style="color:var(--gold-bright); font-weight:700;">{best.couponCode}</code> : <span style="color:var(--text-tertiary);">无码/待核</span>}
+                  <div style="font-size:0.78rem; color:var(--text-secondary);">{best?.discountLabel}</div>
+                </td>
+                <td>{best && <StatusBadge status={best.verificationStatus} />}</td>
+                <td class="num" style="font-weight:700; color:var(--gold-bright);">{best?.score.total ?? '—'}/100</td>
+                <td class="num">{best?.plans.length ?? 0} 档</td>
+                <td style="font-size:0.82rem; color:var(--text-secondary);">
+                  {brand.subscriptionSupport === 'hybrid'
+                    ? '自研 + 第三方订阅'
+                    : brand.subscriptionSupport === 'proprietary_only'
+                      ? '仅专属客户端'
+                      : '待核实'}
+                </td>
+                <td style="white-space:nowrap;">
+                  <a href={`/airport/${brand.slug}/`} class="btn btn-ghost btn-sm">档案 →</a>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const qEl = document.getElementById('lib-q');
+      const lineEl = document.getElementById('lib-line');
+      const statusEl = document.getElementById('lib-status');
+      const rows = Array.from(document.querySelectorAll('#brand-lib-table tbody tr'));
+
+      function apply() {
+        const q = (qEl?.value || '').trim().toLowerCase();
+        const line = lineEl?.value || 'all';
+        const st = statusEl?.value || 'all';
+        rows.forEach((tr) => {
+          const okQ = !q || (tr.getAttribute('data-search') || '').includes(q);
+          const okL = line === 'all' || tr.getAttribute('data-line') === line;
+          const okS = st === 'all' || tr.getAttribute('data-status') === st;
+          tr.style.display = okQ && okL && okS ? '' : 'none';
+        });
+      }
+      qEl?.addEventListener('input', apply);
+      lineEl?.addEventListener('change', apply);
+      statusEl?.addEventListener('change', apply);
+    })();
+  </script>
+</BaseLayout>

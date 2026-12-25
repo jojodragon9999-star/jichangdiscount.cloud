@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import CouponTicketCard from '../../../components/CouponTicketCard.astro';
+import SemanticLinkBox from '../../../components/SemanticLinkBox.astro';
+import { getActiveCoupons, getSiteMetrics } from '../../../lib/db';
+import { buildItemListSchema } from '../../../lib/schema';
+
+const activeCoupons = getActiveCoupons();
+const metrics = getSiteMetrics();
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '优惠专题', url: '/airport-discount/' },
+  { name: '已核验有效优惠', url: '/discount/verified/' },
+];
+---
+
+<BaseLayout
+  title={`已核验有效机场优惠码汇总（${activeCoupons.length}条 ACTIVE）— 机场折扣`}
+  description="集中展示机场折扣数据库内全部状态为 ACTIVE 的已核验有效优惠码与官方长期付款折扣，严格排除待核验与未核实记录，每条附证据编号与适用边界。"
+  canonicalPath="/discount/verified/"
+  breadcrumbs={breadcrumbs}
+  schemas={[
+    buildItemListSchema(
+      '已核验有效机场优惠列表',
+      activeCoupons.map((c) => ({
+        name: `${c.brandName} ${c.couponCode ?? c.discountLabel}`,
+        url: `/airport/${c.brand.slug}/`,
+        description: c.usageConditions,
+      }))
+    ),
+  ]}
+>
+  <article class="container" style="padding-bottom:56px;">
+    <header class="glass-panel-gold" style="padding:26px; margin-bottom:26px;">
+      <div class="section-eyebrow">TIER 2 CLUSTER · VERIFIED ACTIVE DATABASE · {metrics.baselineDate}</div>
+      <h1 class="section-title" style="font-size:clamp(1.65rem, 3vw, 2.25rem);">已核验有效机场优惠数据库（{activeCoupons.length} 条）</h1>
+      <p class="section-subtitle">
+        本页仅收录状态为 <code>ACTIVE</code> 的优惠记录，全部具备可追溯授权证据且不存在字符冲突。所有 <code>PENDING</code> 与 <code>UNVERIFIED</code> 记录均已隔离至 <a href="/discount/expired/">历史与待核验档案页</a>。
+      </p>
+    </header>
+
+    <div class="grid-3">
+      {activeCoupons.map((item) => <CouponTicketCard item={item} />)}
+    </div>
+
+    <SemanticLinkBox
+      links={[
+        { title: '过期、待核验与未核实历史档案', href: '/discount/expired/', description: '查看被隔离的 6 条待核验/未核实记录与原因说明。', tag: '隔离档案' },
+        { title: '数据核验方法与评分细则', href: '/verification-methodology/', description: '了解 ACTIVE / PENDING / UNVERIFIED 状态判定口径。', tag: '平台规范' },
+        { title: '机场折扣计算器与比较器', href: '/tools/', description: '本地测算任意折后价与跨品牌名义单价。', tag: '决策工具' },
+      ]}
+    />
+  </article>
+</BaseLayout>

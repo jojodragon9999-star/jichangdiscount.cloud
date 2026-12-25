@@ -1,0 +1,11 @@
+canonicalPath,title,category,grade,topicLevel,primaryKeyword,targetMinHan,actualHan,status
+"/airport-coupon/","机场优惠券大全：优惠码、代金券与长期付款折扣的本质区别","pillar","S","1","机场优惠券","1200","3045","PASS"
+"/airport-discount-guide/","机场优惠券怎么用？机场优惠码复制、兑换及失效解决完整教程","pillar","S+","1","机场优惠码怎么用","2500","6317","PASS"
+"/airport-discount/","2027机场优惠码大全：机场优惠券、折扣活动及使用方法完整指南","pillar","S++","1","机场优惠码","10000","13850","PASS"
+"/airport-promo-code/","机场优惠码是真的吗？优惠活动核验方法与消费注意事项","pillar","S+","1","机场优惠码是真的吗","2500","6075","PASS"
+"/guides/annual-vs-monthly-cost/","机场年付优惠值得买吗？年付与月付真实成本、回本线与风险量化分析","guide","A","3","机场年付优惠值得买吗","500","1038","PASS"
+"/guides/coupon-not-working/","机场优惠码输入后无效或价格没有变化怎么办？7步排查与解决清单","guide","A","3","机场优惠码为什么无效","500","1038","PASS"
+"/guides/iepl-vs-iplc-discount-value/","IEPL 与 IPLC 专线机场优惠怎么选？不同线路架构的折后性价比深度研究","guide","A","4","IEPL和IPLC专线机场优惠","500","801","PASS"
+"/guides/one-time-vs-recurring-traffic/","一次性不限时流量包 vs 周期月付/年付怎么选？静态每GB成本全核算","guide","A","3","机场一次性不限时流量包","500","957","PASS"
+"/guides/proprietary-client-vs-subscription/","专属客户端 vs 第三方订阅机场：拿到 8 折优惠码前必看的设备兼容清单","guide","A","4","专属客户端和第三方订阅机场怎么选","500","729","PASS"
+"/guides/stacking-rules/","机场优惠码可以重复使用或与年付折扣叠加吗？真实计费规则拆解","guide","A","3","机场优惠码和套餐折扣可以叠加吗","500","1044","PASS"

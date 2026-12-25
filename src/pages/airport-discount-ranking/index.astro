@@ -1,0 +1,284 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import DiscountTierBarChart from '../../components/DiscountTierBarChart.astro';
+import SemanticLinkBox from '../../components/SemanticLinkBox.astro';
+import {
+  getActiveCoupons,
+  getPendingCoupons,
+  getUnverifiedCoupons,
+  getDiscountTiers,
+  scoringConfig,
+} from '../../lib/db';
+import { getCycleLabel } from '../../lib/calculator';
+import { buildArticleSchema, buildItemListSchema, buildFaqSchema } from '../../lib/schema';
+
+const activeCoupons = getActiveCoupons();
+const pendingCoupons = getPendingCoupons();
+const unverifiedCoupons = getUnverifiedCoupons();
+const discountTiers = getDiscountTiers();
+
+const rankedByScore = [...activeCoupons].sort(
+  (a, b) => b.score.total - a.score.total || (b.discountValue ?? 0) - (a.discountValue ?? 0)
+);
+
+const scoreChartData = rankedByScore.slice(0, 10).map((c) => ({
+  label: `${c.brandName}（${c.couponCode ?? '周期官折'}）`,
+  sublabel: `${c.discountLabel} · ${c.brand.lineCategory}`,
+  value: c.score.total,
+  unit: ' / 100',
+  href: `/airport/${c.brand.slug}/`,
+  note: `力度${c.score.discountStrength}/25 · 范围${c.score.applicableScope}/20 · 核验${c.score.verificationCredibility}/20 · 完整度${c.score.dataCompleteness}/15`,
+}));
+
+const rankingFaqs = [
+  {
+    question: '为什么折数最高的边缘节点标准档（78折）综合评分不是单一最高？',
+    answer:
+      '本站客观评分算法并非单一按折扣百分比排序：优惠力度仅占 25% 权重，适用范围占 20%、核验可信度占 20%、信息完整度占 15%、用户限制占 10%、实际套餐性价比占 10%。by668 虽为已核验最高常规优惠码（78折），但仅限标准套餐单档使用，因此在「适用范围」一项按实际规则计分。',
+  },
+  {
+    question: '商业首推的可信云（kexin888 8折）在排行榜上是否获得了商业加分？',
+    answer:
+      '绝无商业加分。可信云为全 IEPL 专线，其专属码 kexin888（8折，基础版 ¥25/月 折后 ¥20/月）已确认核验有效并进入客观评分计算，总分严格按照力度(25%)+适用范围(20%)+核验可信度(20%)+信息完整度(15%)+用户限制(10%)+性价比(10%)公式产出，商业合作身份不参与任何计分。',
+  },
+  {
+    question: '榜单里的「长周期自带折」和「优惠码折扣」有什么区别？',
+    answer:
+      '长周期自带折（如边缘节点三年付75折/两年付8折/年付85折、神行年付约8折）无需输入优惠码，新老用户切换对应付款周期即自动生效，但需一次性预付较长周期；优惠码折扣支持按月低风险试用，但常有年付小包排除限制。',
+  },
+];
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '机场折扣排行榜', url: '/airport-discount-ranking/' },
+];
+
+const schemas = [
+  buildArticleSchema({
+    title: '机场折扣排行榜：不同品牌优惠力度、套餐价格及适用条件比较',
+    description: '基于统一数据库与公开 100 分独立客观算法，分条件对比 21 个收录机场品牌的 7折至9折优惠力度、排除条件与综合得分。',
+    url: '/airport-discount-ranking/',
+    datePublished: '2026-12-25',
+    dateModified: '2026-12-25',
+    keywords: ['机场折扣排行榜', '机场优惠排行', '哪个机场优惠力度大', '机场优惠码对比'],
+  }),
+  buildItemListSchema(
+    '机场折扣客观综合评分排行榜',
+    rankedByScore.map((c) => ({
+      name: `${c.brandName} ${c.discountLabel}（客观分 ${c.score.total}/100）`,
+      url: `/airport/${c.brand.slug}/`,
+      description: c.usageConditions,
+    }))
+  ),
+  buildFaqSchema(rankingFaqs),
+];
+---
+
+<BaseLayout
+  title="机场折扣排行榜｜7折至9折优惠力度、适用条件与客观100分对比 — 机场折扣"
+  description="机场折扣排行榜依据真实优惠数据库动态计算：严格区分优惠码折扣与年付/三年付官方折扣，公开力度25%+范围20%+核验20%+完整度15%+用户限制10%+性价比10%评分明细。"
+  canonicalPath="/airport-discount-ranking/"
+  breadcrumbs={breadcrumbs}
+  schemas={schemas}
+>
+  <article class="container" style="padding-bottom:56px;">
+    <header class="glass-panel-gold" style="padding:28px; margin-bottom:28px;">
+      <div class="section-eyebrow">S+ FLAGSHIP LEADERBOARD · ALGORITHM v{scoringConfig.algorithmVersion}</div>
+      <h1 style="margin:0; font-size:clamp(1.7rem, 3.1vw, 2.35rem); font-weight:900; line-height:1.2;">
+        机场折扣排行榜：不同品牌优惠力度、套餐价格及适用条件比较
+      </h1>
+      <div class="answer-first-box" style="margin:18px 0 0;">
+        <div class="answer-first-label">核心榜单结论（Answer-First · 2026-12-25 基线）</div>
+        <p style="margin:0; font-size:0.95rem; line-height:1.78;">
+          按「单笔优惠立减比例」排序，已核验最高为 <strong>边缘节点三年付官折（75折）</strong>、<strong>边缘节点标准档 <code>by668</code>（78折）</strong> 以及包含 <strong>可信云 <code>kexin888</code></strong>、<strong>大佬云 <code>dly88</code></strong> 等 12 家在内的 <strong>8折主力梯队</strong>；按「公开 100 分独立客观综合算法（兼顾适用范围、信息完整度、核验可信度与每GB性价比）」排序，综合位居前列的是 <strong>边缘节点（极界长周期与 <code>xk808</code>）</strong>、<strong>神行官方多周期直降</strong>、<strong>可信云 <code>kexin888</code></strong>、<strong>灵猫网络</strong> 与 <strong>隐形人</strong>。任何商业推广费用与主推身份均不参与计分。
+        </p>
+      </div>
+    </header>
+
+    <!-- 客观综合分前 10 可视化 -->
+    <DiscountTierBarChart
+      title="已核验机场优惠客观综合评分 Top 10（满分 100 分，零基线对比）"
+      subtitle="综合优惠力度(25)、适用范围(20)、核验可信度(20)、信息完整度(15)、用户限制(10)与套餐性价比(10)；不含未核实与待核验记录。"
+      data={scoreChartData}
+      maxValue={100}
+    />
+
+    <!-- 完整客观评分总表 -->
+    <section style="margin:32px 0;">
+      <h2 class="section-title" style="font-size:1.45rem; margin-bottom:14px;">一、已核验优惠完整综合评分榜（{rankedByScore.length} 条 ACTIVE 记录）</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>排名</th>
+              <th>品牌</th>
+              <th>优惠码 / 类型</th>
+              <th>标注力度</th>
+              <th>力度/25</th>
+              <th>范围/20</th>
+              <th>核验/20</th>
+              <th>完整/15</th>
+              <th>限制/10</th>
+              <th>性价比/10</th>
+              <th>客观总分</th>
+              <th>关键限制条件</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rankedByScore.map((item, idx) => (
+              <tr>
+                <td class="num" style="font-weight:800; color:var(--gold-bright);">#{idx + 1}</td>
+                <td>
+                  <a href={`/airport/${item.brand.slug}/`} style="font-weight:700; color:var(--text-primary);">{item.brandName}</a>
+                  <div style="font-size:0.74rem; color:var(--text-tertiary);">{item.brand.lineCategory}</div>
+                </td>
+                <td>
+                  {item.couponCode ? (
+                    <button type="button" class="btn btn-gold btn-sm" data-copy-code={item.couponCode} data-copy-brand={item.brandName}>
+                      {item.couponCode}
+                    </button>
+                  ) : (
+                    <span class="tag-chip tag-chip-ice">免码周期折</span>
+                  )}
+                </td>
+                <td><strong style="color:var(--gold-bright);">{item.discountLabel}</strong></td>
+                <td class="num">{item.score.discountStrength}</td>
+                <td class="num">{item.score.applicableScope}</td>
+                <td class="num">{item.score.verificationCredibility}</td>
+                <td class="num">{item.score.dataCompleteness}</td>
+                <td class="num">{item.score.userRestrictions}</td>
+                <td class="num">{item.score.planValueRatio}</td>
+                <td class="num" style="font-weight:900; color:var(--emerald);">{item.score.total}</td>
+                <td style="font-size:0.8rem; color:var(--text-secondary); max-width:240px;">
+                  {getCycleLabel(item.paymentCycle)}；{item.excludedPlans.length > 0 ? `不含：${item.excludedPlans.join('、')}` : '源资料未列排除'}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 分折扣梯度明细 -->
+    <section style="margin:36px 0;">
+      <h2 class="section-title" style="font-size:1.45rem; margin-bottom:14px;">二、按真实折扣梯度分栏对照（7折 → 9折）</h2>
+      <p class="section-subtitle" style="margin-bottom:20px;">
+        每一梯度严格注明前提条件：仅限年付/多年付、仅限单档或排除年付小包均单独列出，避免横向误读。
+      </p>
+      <div style="display:grid; gap:16px;">
+        {discountTiers.map((tier) => (
+          <div class="glass-panel" style="padding:20px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+              <h3 style="margin:0; font-size:1.12rem; color:var(--gold-bright);">{tier.tier} 梯队</h3>
+              <span class="tag-chip num">{tier.items.length} 条记录</span>
+            </div>
+            {tier.items.length === 0 ? (
+              <p style="margin:0; font-size:0.86rem; color:var(--text-secondary);">
+                当前暂无独立的纯 {tier.tier} 优惠码记录（注：边缘节点官方年付 85 折与神行官方半年付约 85 折已归入各自长周期多档记录中合并展示，绝不重复计数刷榜）。
+              </p>
+            ) : (
+              <div class="grid-2">
+                {tier.items.map((item) => (
+                  <div style="padding:14px; border-radius:12px; background:rgba(255,255,255,0.03); border:1px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:center; gap:12px;">
+                    <div>
+                      <a href={`/airport/${item.brand.slug}/`} style="font-weight:700; color:var(--text-primary);">{item.brandName}</a>
+                      <span class="tag-chip" style="margin-left:6px;">{getCycleLabel(item.paymentCycle)}</span>
+                      <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px;">
+                        {item.excludedPlans.length > 0 ? `排除：${item.excludedPlans.join('、')}` : '源资料未标注排除套餐'}
+                      </div>
+                    </div>
+                    {item.couponCode ? (
+                      <button type="button" class="btn btn-gold btn-sm" data-copy-code={item.couponCode} data-copy-brand={item.brandName}>
+                        复制 {item.couponCode}
+                      </button>
+                    ) : (
+                      <a href={`/airport/${item.brand.slug}/`} class="btn btn-ice btn-sm">看阶梯价</a>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 待核验与未核实隔离区 -->
+    <section class="glass-panel" style="padding:24px; margin:36px 0;">
+      <h2 style="margin:0 0 8px; font-size:1.25rem;">三、待核验（PENDING）与未核实（UNVERIFIED）隔离观察表</h2>
+      <p style="margin:0 0 16px; font-size:0.86rem; color:var(--text-secondary);">
+        以下 {pendingCoupons.length + unverifiedCoupons.length} 条记录不参与上方已核验排行榜角逐，完整公开其客观得分与待复核原因：
+      </p>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>优惠码</th>
+              <th>标注力度</th>
+              <th>状态</th>
+              <th>客观分</th>
+              <th>隔离与待核实原因</th>
+            </tr>
+          </thead>
+          <tbody>
+            {[...pendingCoupons, ...unverifiedCoupons].map((item) => (
+              <tr>
+                <td>
+                  <a href={`/airport/${item.brand.slug}/`} style="font-weight:700; color:var(--text-primary);">{item.brandName}</a>
+                  {item.brand.commercialFeatured && <span class="tag-chip tag-chip-gold" style="margin-left:6px;">合作主推</span>}
+                </td>
+                <td class="mono">{item.couponCode ?? '冲突未定'}</td>
+                <td>{item.discountLabel}</td>
+                <td><StatusBadge status={item.verificationStatus} /></td>
+                <td class="num">{item.score.total}/100</td>
+                <td style="font-size:0.82rem; color:var(--text-secondary);">{item.usageConditions}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 评分算法透明说明 -->
+    <section class="glass-panel" style="padding:24px; margin:32px 0;">
+      <h2 style="margin:0 0 12px; font-size:1.25rem;">四、公开评分权重与商业独立性声明</h2>
+      <div class="grid-3" style="margin-bottom:14px;">
+        {Object.values(scoringConfig.weights).map((w) => (
+          <div style="padding:14px; border-radius:12px; background:rgba(255,255,255,0.03); border:1px solid var(--border-subtle);">
+            <div style="display:flex; justify-content:space-between; font-weight:700; color:var(--gold-bright); margin-bottom:6px;">
+              <span>{w.label}</span>
+              <span class="num">{w.maxScore}%</span>
+            </div>
+            <p style="margin:0; font-size:0.8rem; color:var(--text-secondary); line-height:1.55;">{w.rule}</p>
+          </div>
+        ))}
+      </div>
+      <div class="disclosure-note">
+        本排行榜全部权重存放于 <code>src/data/scoring-config.json</code>，可通过 <code>npm run research:recalculate</code> 复算验证。商业推广费用、佣金与合作关系严禁进入客观评分公式。
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section style="margin:32px 0;">
+      <h2 class="section-title" style="font-size:1.3rem; margin-bottom:12px;">排行榜常见问题</h2>
+      <div style="display:grid; gap:10px;">
+        {rankingFaqs.map((faq) => (
+          <details class="glass-panel" style="padding:16px 20px;">
+            <summary style="cursor:pointer; font-weight:700;">{faq.question}</summary>
+            <p style="margin:10px 0 0; font-size:0.88rem; color:var(--text-secondary);">{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <SemanticLinkBox
+      links={[
+        { title: '2027机场优惠码大全（核心旗舰）', href: '/airport-discount/', description: '系统掌握 21 品牌价格模型、客户端政策与风险防坑。', tag: 'S++ 旗舰' },
+        { title: '套餐优惠比较器与计算器', href: '/tools/', description: '把榜单上心仪的套餐拉进同一面板精确比算每 GB 成本。', tag: '决策工具' },
+        { title: '年付优惠专区（长周期直降对照）', href: '/discount/annual/', description: '深度对比神行、灵猫与边缘节点的长周期省钱路径。', tag: '二级专题' },
+      ]}
+    />
+  </article>
+</BaseLayout>

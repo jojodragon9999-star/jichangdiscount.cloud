@@ -1,0 +1,72 @@
+---
+import { getEntry, render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+
+const entry = await getEntry('pillars', 'airport-promo-code');
+if (!entry) throw new Error('Missing pillar airport-promo-code');
+const { Content, headings } = await render(entry);
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '优惠码真伪核验与防坑指南', url: '/airport-promo-code/' },
+];
+
+const relatedLinks = [
+  {
+    title: '数据核验方法与客观 100 分评分细则',
+    href: '/verification-methodology/',
+    description: '查阅本站五态生命周期、评分权重与数据审计规范。',
+    tag: '平台规范',
+  },
+  {
+    title: '过期、待核验与未核实历史档案',
+    href: '/discount/expired/',
+    description: '查看 Sogo云 字符冲突与可信云/光速云等 6 条待核隔离记录。',
+    tag: '二级专题',
+  },
+  {
+    title: '优惠合作与佣金透明披露',
+    href: '/affiliate-disclosure/',
+    description: '了解本站如何实现商业合作与客观评分完全解耦。',
+    tag: '透明披露',
+  },
+  {
+    title: '2027机场优惠码大全（万字核心旗舰）',
+    href: '/airport-discount/',
+    description: '阅读全站 21 个达标收录品牌的横向对比与消费建议。',
+    tag: 'S++ 旗舰',
+  },
+  {
+    title: '机场优惠券使用教程与失效排障',
+    href: '/airport-discount-guide/',
+    description: '6 步标准兑换与 7 类报错排查。',
+    tag: 'S+ 教程',
+  },
+  {
+    title: '机场折扣排行榜（客观实算）',
+    href: '/airport-discount-ranking/',
+    description: '按折数与客观综合分查阅当前已核验榜单。',
+    tag: '核心排行',
+  },
+];
+---
+
+<ArticleLayout
+  title={entry.data.title}
+  seoTitle={entry.data.seoTitle}
+  description={entry.data.description}
+  canonicalPath={entry.data.canonicalPath}
+  grade={entry.data.grade}
+  primaryKeyword={entry.data.primaryKeyword}
+  secondaryKeywords={entry.data.secondaryKeywords}
+  answerFirst={entry.data.answerFirst}
+  publishedAt={entry.data.publishedAt}
+  updatedAt={entry.data.updatedAt}
+  evidenceIds={entry.data.evidenceIds}
+  headings={headings}
+  breadcrumbs={breadcrumbs}
+  faqs={entry.data.faqs}
+  relatedLinks={relatedLinks}
+>
+  <Content />
+</ArticleLayout>

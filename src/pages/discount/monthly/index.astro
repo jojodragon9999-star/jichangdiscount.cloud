@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SemanticLinkBox from '../../../components/SemanticLinkBox.astro';
+import { getComparableRecurringPlans } from '../../../lib/db';
+import { buildArticleSchema } from '../../../lib/schema';
+
+const monthlyPlans = getComparableRecurringPlans()
+  .filter((r) => r.plan.billingCycle === 'monthly' && r.appliedDiscountOff > 0)
+  .sort((a, b) => a.discountedPrice - b.discountedPrice);
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '优惠专题', url: '/airport-discount/' },
+  { name: '月付优惠专区', url: '/discount/monthly/' },
+];
+---
+
+<BaseLayout
+  title="机场月付优惠专区｜13元起已核验折后月付套餐与每GB单价排行 — 机场折扣"
+  description="汇总支持已核验优惠码抵扣的全部常规月付机场套餐，按折后实付月价从低到高排序，清晰展示原价、优惠码、折后月价与名义每 GB 成本，零长期预付风险。"
+  canonicalPath="/discount/monthly/"
+  breadcrumbs={breadcrumbs}
+  schemas={[
+    buildArticleSchema({
+      title: '机场月付优惠专区：低门槛折后月付套餐横向对比',
+      description: '逐档核算支持已核验优惠码的常规月付套餐折后价与每 GB 成本。',
+      url: '/discount/monthly/',
+      datePublished: '2026-12-25',
+      dateModified: '2026-12-25',
+      keywords: ['机场月付优惠', '便宜月付机场优惠码', '月付机场折扣'],
+    }),
+  ]}
+>
+  <article class="container" style="padding-bottom:56px;">
+    <header class="glass-panel-gold" style="padding:26px; margin-bottom:26px;">
+      <div class="section-eyebrow">TIER 2 CLUSTER · MONTHLY DISCOUNT PLANS</div>
+      <h1 class="section-title" style="font-size:clamp(1.65rem, 3vw, 2.25rem);">机场月付优惠与低门槛试错方案（共 {monthlyPlans.length} 档已核验折后月付）</h1>
+      <div class="answer-first-box" style="margin:16px 0 0;">
+        <div class="answer-first-label">核心结论（Answer-First）</div>
+        <p style="margin:0; font-size:0.94rem;">
+          对首次选购新机场的用户，<strong>按月付费 + 已核验百分比优惠码</strong> 是最稳健的试错路径：单笔支出锁定在 13.41 元至 25 元之间，即便本地晚高峰不合预期或不支持退费，沉没成本也完全可控。下表按折后月付实付价从低到高排列全部已核验可抵扣月付档位。
+        </p>
+      </div>
+    </header>
+
+    <div class="table-scroll" style="margin-bottom:32px;">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>品牌</th>
+            <th>月付套餐名</th>
+            <th>月度名义流量</th>
+            <th>原价</th>
+            <th>已核验优惠码</th>
+            <th>折后月付</th>
+            <th>名义每GB</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          {monthlyPlans.map((row) => (
+            <tr>
+              <td>
+                <a href={`/airport/${row.brand.slug}/`} style="font-weight:700; color:var(--text-primary);">{row.brand.brandName}</a>
+                <div style="font-size:0.74rem; color:var(--text-tertiary);">{row.brand.lineCategory}</div>
+              </td>
+              <td>
+                {row.plan.planName}
+                {row.plan.pricePendingReview && <span class="tag-chip" style="margin-left:4px; color:var(--amber);">待复核</span>}
+              </td>
+              <td class="num">{row.plan.trafficGb} GB/月</td>
+              <td class="num">¥{row.plan.price}</td>
+              <td>
+                {row.bestActiveCoupon?.couponCode && (
+                  <button type="button" class="btn btn-gold btn-sm" data-copy-code={row.bestActiveCoupon.couponCode} data-copy-brand={row.brand.brandName}>
+                    {row.bestActiveCoupon.couponCode} (-{row.appliedDiscountOff}%)
+                  </button>
+                )}
+              </td>
+              <td class="num" style="color:var(--emerald); font-weight:800;">¥{row.discountedPrice}/月</td>
+              <td class="num" style="color:var(--gold-bright);">¥{row.costPerGbDiscounted?.toFixed(3)}/GB</td>
+              <td style="white-space:nowrap;">
+                <a href={row.brand.registrationUrl} target="_blank" rel="nofollow sponsored noopener" class="btn btn-ice btn-sm">去核价 ↗</a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <SemanticLinkBox
+      links={[
+        { title: '年付优惠专区（长周期对比）', href: '/discount/annual/', description: '月付试用满意后，查看如何转为年付进一步省钱。', tag: '二级专题' },
+        { title: '套餐优惠比较器', href: '/tools/#tool-comparator', description: '挑选最多 3 个月付或年付档位并排比算。', tag: '决策工具' },
+        { title: '机场折扣排行榜', href: '/airport-discount-ranking/', description: '查看各品牌客观 100 分完整排名。', tag: '核心排行' },
+      ]}
+    />
+  </article>
+</BaseLayout>

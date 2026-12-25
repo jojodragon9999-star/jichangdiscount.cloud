@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import CouponTicketCard from '../../../components/CouponTicketCard.astro';
+import SemanticLinkBox from '../../../components/SemanticLinkBox.astro';
+import { getActiveCoupons, plans, getBrandById } from '../../../lib/db';
+import { calculatePlanUnitMetrics } from '../../../lib/calculator';
+import { buildArticleSchema } from '../../../lib/schema';
+
+const activeCoupons = getActiveCoupons();
+const cycleDiscounts = activeCoupons.filter((c) => c.discountType === 'cycle_discount');
+const annualEligibleCodes = activeCoupons.filter(
+  (c) => c.discountType === 'coupon_percent' && c.paymentCycle.includes('annual')
+);
+
+const annualPlans = plans
+  .filter((p) => p.billingCycle === 'annual')
+  .map((plan) => {
+    const brand = getBrandById(plan.brandId)!;
+    const code = activeCoupons.find((c) => c.brandId === plan.brandId && c.discountType === 'coupon_percent');
+    const effOff = plan.eligibleForPromo === true && code?.discountValue ? code.discountValue : 0;
+    const metrics = calculatePlanUnitMetrics(plan, effOff);
+    return { plan, brand, code, metrics };
+  })
+  .sort((a, b) => (a.metrics.monthlyPriceDiscounted ?? 999) - (b.metrics.monthlyPriceDiscounted ?? 999));
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '优惠专题', url: '/airport-discount/' },
+  { name: '年付优惠专区', url: '/discount/annual/' },
+];
+---
+
+<BaseLayout
+  title="机场年付优惠专区｜年付/两年付/三年付折扣与百元年付小包折算 — 机场折扣"
+  description="完整区分「优惠码抵扣年付」与「套餐自带年付/两年付/三年付官方折扣」，逐一核算 21 个收录品牌全部年付档位的折后总价、月均成本与名义每 GB 单价。"
+  canonicalPath="/discount/annual/"
+  breadcrumbs={breadcrumbs}
+  schemas={[
+    buildArticleSchema({
+      title: '机场年付优惠专区：用码年付 vs 长期付款官方折扣全对比',
+      description: '全面梳理支持用码的年付套餐、禁用码的百元年付小包以及官方多周期直降方案。',
+      url: '/discount/annual/',
+      datePublished: '2026-12-25',
+      dateModified: '2026-12-25',
+      keywords: ['机场年付优惠', '机场年付折扣', '机场年付小包', '机场三年付优惠'],
+    }),
+  ]}
+>
+  <article class="container" style="padding-bottom:56px;">
+    <header class="glass-panel-gold" style="padding:26px; margin-bottom:26px;">
+      <div class="section-eyebrow">TIER 2 CLUSTER · ANNUAL & MULTI-YEAR DEALS</div>
+      <h1 class="section-title" style="font-size:clamp(1.65rem, 3vw, 2.25rem);">机场年付、两年付、三年付优惠专区</h1>
+      <div class="answer-first-box" style="margin:16px 0 0;">
+        <div class="answer-first-label">核心结论（Answer-First）</div>
+        <p style="margin:0; font-size:0.94rem;">
+          选购年付前必须区分两类优惠：<strong>A 类「长周期官方直降（免输码）」</strong>如神行四档主力年付约 8 折、边缘节点专享至极限档年付 85 折 / 两年付 8 折 / 三年付 75 折；<strong>B 类「优惠码抵扣年付」</strong>中，明确允许百元内年付小包打折的稀缺样本是边缘节点（极界 <code>xk808</code> 8 折后 ¥71.20/年），而火萤、无忧链接、闪跃、灵猫小包、唯兔云、U1S1、星岛梦、暮光加速均明确排除入门年付小包。
+        </p>
+      </div>
+    </header>
+
+    <section style="margin-bottom:32px;">
+      <h2 class="section-title" style="font-size:1.35rem; margin-bottom:14px;">一、套餐自带长期付款官方折扣（免输优惠码）</h2>
+      <div class="grid-2">
+        {cycleDiscounts.map((item) => <CouponTicketCard item={item} />)}
+      </div>
+    </section>
+
+    <section style="margin-bottom:32px;">
+      <h2 class="section-title" style="font-size:1.35rem; margin-bottom:14px;">二、全库年付套餐月均成本与优惠适用对照表（共 {annualPlans.length} 档）</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>年付套餐名</th>
+              <th>月度重置流量</th>
+              <th>原价 (年付)</th>
+              <th>优惠码适用性</th>
+              <th>实付参考价</th>
+              <th>折合月均</th>
+              <th>名义每GB</th>
+            </tr>
+          </thead>
+          <tbody>
+            {annualPlans.map(({ plan, brand, code, metrics }) => (
+              <tr>
+                <td><a href={`/airport/${brand.slug}/`} style="font-weight:700; color:var(--text-primary);">{brand.brandName}</a></td>
+                <td>{plan.planName}</td>
+                <td class="num">{plan.trafficGb} GB/月</td>
+                <td class="num">¥{plan.price}/年</td>
+                <td>
+                  {plan.eligibleForPromo === false ? (
+                    <span class="tag-chip" style="color:var(--rose-soft);">明确禁用优惠码</span>
+                  ) : metrics.appliedDiscountOff > 0 ? (
+                    <span class="tag-chip tag-chip-gold">可用 {code?.couponCode} (-{metrics.appliedDiscountOff}%)</span>
+                  ) : (
+                    <span class="tag-chip">官折价/待结账确认</span>
+                  )}
+                </td>
+                <td class="num" style="color:var(--emerald); font-weight:700;">¥{metrics.discountedPrice}/年</td>
+                <td class="num">¥{metrics.monthlyPriceDiscounted}/月</td>
+                <td class="num">¥{metrics.costPerGbDiscounted?.toFixed(3)}/GB</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section style="margin-bottom:32px;">
+      <h2 class="section-title" style="font-size:1.35rem; margin-bottom:14px;">三、支持或未排除年付的已核验优惠码（{annualEligibleCodes.length} 条）</h2>
+      <div class="grid-3">
+        {annualEligibleCodes.map((item) => <CouponTicketCard item={item} compact={true} />)}
+      </div>
+    </section>
+
+    <SemanticLinkBox
+      links={[
+        { title: '年付优惠值得买吗？年付与月付真实成本与风险拆解', href: '/guides/annual-vs-monthly-cost/', description: '量化测算多周期预付回本线与服务存续风险。', tag: '三级深度' },
+        { title: '优惠码与年付折扣能叠加吗？', href: '/guides/stacking-rules/', description: '拆解折上折互斥规则与续费边界。', tag: '三级规则' },
+        { title: '套餐优惠比较器', href: '/tools/#tool-comparator', description: '把不同品牌年付档与月付档放进同一张表对比。', tag: '决策工具' },
+      ]}
+    />
+  </article>
+</BaseLayout>

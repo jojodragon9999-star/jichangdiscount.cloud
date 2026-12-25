@@ -1,0 +1,72 @@
+---
+import { getEntry, render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+
+const entry = await getEntry('pillars', 'airport-discount-guide');
+if (!entry) throw new Error('Missing pillar airport-discount-guide');
+const { Content, headings } = await render(entry);
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '机场优惠码使用与排障教程', url: '/airport-discount-guide/' },
+];
+
+const relatedLinks = [
+  {
+    title: '2027机场优惠码大全（核心旗舰指南）',
+    href: '/airport-discount/',
+    description: '回到万字核心百科查看全站 21 个品牌优惠规则与预算模型。',
+    tag: 'S++ 旗舰',
+  },
+  {
+    title: '优惠码输入后无效或价格无变化怎么办？',
+    href: '/guides/coupon-not-working/',
+    description: '按报错文案快速定位年付排除、空格与废单阻塞。',
+    tag: '三级排障',
+  },
+  {
+    title: '优惠码能重复使用或叠加年付折扣吗？',
+    href: '/guides/stacking-rules/',
+    description: '厘清首单码、通用码与官方多年付直降的叠加边界。',
+    tag: '三级规则',
+  },
+  {
+    title: '机场优惠码是真的吗？防坑核验方法',
+    href: '/airport-promo-code/',
+    description: '识别虚标原价、过期假码与不退款风险。',
+    tag: 'S+ 防坑',
+  },
+  {
+    title: '机场折扣计算器与套餐比较器',
+    href: '/tools/',
+    description: '在结账前先用本地计算器算出精确折后实付金额。',
+    tag: '决策工具',
+  },
+  {
+    title: '已核验有效优惠码汇总',
+    href: '/discount/verified/',
+    description: '直接获取状态为 ACTIVE 的全部 19 条优惠记录。',
+    tag: '二级专题',
+  },
+];
+---
+
+<ArticleLayout
+  title={entry.data.title}
+  seoTitle={entry.data.seoTitle}
+  description={entry.data.description}
+  canonicalPath={entry.data.canonicalPath}
+  grade={entry.data.grade}
+  primaryKeyword={entry.data.primaryKeyword}
+  secondaryKeywords={entry.data.secondaryKeywords}
+  answerFirst={entry.data.answerFirst}
+  publishedAt={entry.data.publishedAt}
+  updatedAt={entry.data.updatedAt}
+  evidenceIds={entry.data.evidenceIds}
+  headings={headings}
+  breadcrumbs={breadcrumbs}
+  faqs={entry.data.faqs}
+  relatedLinks={relatedLinks}
+>
+  <Content />
+</ArticleLayout>

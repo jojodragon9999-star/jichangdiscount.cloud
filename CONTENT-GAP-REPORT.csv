@@ -1,0 +1,4 @@
+gapId,topic,currentCoverage,gapReason,nextStep
+"GAP-001","神行与云界线 yjx888 首单价复核","PENDING","源资料标注需后台核实首单价","待人工实测确认后升级 ACTIVE"
+"GAP-002","13个无优惠候选品牌监控（含二猫云、快狸）","EXCLUDED_BY_RULE","授权源无任何优惠信息","持续观察，仅在确认出现真实优惠码后入库建页"
+"GAP-003","GSC与Bing真实搜索查询数据","NOT_CONNECTED","尚未获得 Search Console / Bing Webmaster API 授权","已提供标准 CSV 导入模板，授权后运行 growth:weekly"

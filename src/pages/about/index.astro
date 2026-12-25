@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSiteMetrics } from '../../lib/db';
+
+const metrics = getSiteMetrics();
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '关于机场折扣', url: '/about/' },
+];
+---
+
+<BaseLayout
+  title="关于机场折扣（jichangdiscount.cloud）｜黑曜石机场优惠情报中心"
+  description="了解机场折扣（Obsidian Deal Intelligence）的创立定位、收录红线、数据治理原则与站长联络方式。"
+  canonicalPath="/about/"
+  breadcrumbs={breadcrumbs}
+>
+  <article class="container" style="padding-bottom:56px;">
+    <div class="glass-panel prose" style="padding:28px 30px;">
+      <div class="section-eyebrow">ABOUT OBSIDIAN DEAL INTELLIGENCE</div>
+      <h1 style="margin-top:6px;">关于机场折扣（jichangdiscount.cloud）</h1>
+      <p>
+        <strong>机场折扣（jichangdiscount.cloud）</strong> 是一个独立定位的中文机场优惠码情报中心、套餐价格研究平台与原创消费决策工具站。我们不是传统文章列表式的个人博客，也不是把过期代码批量复制粘贴的聚合广告页。
+      </p>
+      <h2>我们的三条铁律</h2>
+      <ul>
+        <li><strong>只收录有真实优惠的品牌</strong>：截至 {metrics.baselineDate}，全站经审计后正式收录 {metrics.brandCount} 个存在明确优惠码、优惠券或可核实长期付款折扣的品牌，按规则排除了 13 个无优惠信息品牌，绝不凑数。</li>
+        <li><strong>状态隔离与如实标注缺失</strong>：严禁将未核实（UNVERIFIED）或已过期（EXPIRED）记录伪装为有效优惠；对于源资料未标明截止日期的活动，绝不编造倒计时。</li>
+        <li><strong>客观评分独立于商业合作</strong>：商业主推与推广佣金关系透明披露，但任何推广费或主推身份绝不参与 100 分客观评价算法。</li>
+      </ul>
+      <h2>联络与纠错反馈</h2>
+      <p>
+        如发现某品牌优惠码失效、套餐原价变动或存在新活动线索，欢迎通过站长 Telegram 联系核实：<a href="https://t.me/yzq1529561465" target="_blank" rel="nofollow noopener">@yzq1529561465</a>。
+      </p>
+    </div>
+  </article>
+</BaseLayout>

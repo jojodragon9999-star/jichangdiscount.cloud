@@ -1,0 +1,9 @@
+url,grade,sourceFile,sourceProseHan,distRenderedProseHan,hanDelta,sourceH2Count,distH2Count,truncationDetected
+"/airport-coupon/","S","src/content/pillars/airport-coupon.md","1451","1451","0","5","5","NO"
+"/airport-discount-guide/","S+","src/content/pillars/airport-discount-guide.md","3088","3088","0","5","5","NO"
+"/airport-discount/","S++","src/content/pillars/airport-discount.md","13825","13825","0","18","18","NO"
+"/airport-promo-code/","S+","src/content/pillars/airport-promo-code.md","2677","2677","0","4","4","NO"
+"/guides/annual-vs-monthly-cost/","A","src/content/guides/annual-vs-monthly-cost.md","686","686","0","3","3","NO"
+"/guides/coupon-not-working/","A","src/content/guides/coupon-not-working.md","530","530","0","4","4","NO"
+"/guides/one-time-vs-recurring-traffic/","A","src/content/guides/one-time-vs-recurring-traffic.md","620","620","0","3","3","NO"
+"/guides/stacking-rules/","A","src/content/guides/stacking-rules.md","530","530","0","2","2","NO"

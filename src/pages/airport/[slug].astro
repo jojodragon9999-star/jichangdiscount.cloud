@@ -1,0 +1,493 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CouponTicketCard from '../../components/CouponTicketCard.astro';
+import DealScorePanel from '../../components/DealScorePanel.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import SemanticLinkBox from '../../components/SemanticLinkBox.astro';
+import {
+  brands,
+  getPlansForBrand,
+  getCouponsForBrand,
+  couponHistory,
+  sources,
+} from '../../lib/db';
+import { calculatePlanUnitMetrics, getCycleLabel } from '../../lib/calculator';
+import { buildArticleSchema, buildFaqSchema } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return brands.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+const { brand } = Astro.props;
+const brandPlans = getPlansForBrand(brand.brandId);
+const brandCoupons = getCouponsForBrand(brand.brandId);
+const primaryCoupon = [...brandCoupons].sort((a, b) => (b.discountValue ?? 0) - (a.discountValue ?? 0))[0];
+const bestActiveDiscount = brandCoupons
+  .filter((c) => c.verificationStatus === 'ACTIVE' && c.discountType === 'coupon_percent' && c.discountValue !== null)
+  .sort((a, b) => (b.discountValue ?? 0) - (a.discountValue ?? 0))[0]?.discountValue ?? null;
+
+const recurringPlans = brandPlans.filter((p) => p.billingCycle !== 'one_time' && p.billingCycle !== 'custom');
+const oneTimePlans = brandPlans.filter((p) => p.billingCycle === 'one_time');
+const customPlans = brandPlans.filter((p) => p.billingCycle === 'custom');
+
+const brandHistory = couponHistory.filter((h) => h.brandId === brand.brandId || h.brandId === 'ALL');
+const brandSources = sources.filter((s) => brand.sourceIds.includes(s.sourceId));
+
+const siblingBrands = brands
+  .filter((b) => b.brandId !== brand.brandId)
+  .sort((a, b) => Number(b.lineCategory === brand.lineCategory) - Number(a.lineCategory === brand.lineCategory))
+  .slice(0, 3);
+
+const brandFaqs = [
+  {
+    question: `${brand.brandName}最新优惠码是多少？折后能省多少钱？`,
+    answer: primaryCoupon?.couponCode
+      ? `当前档案收录 ${brand.brandName} 优惠码「${primaryCoupon.couponCode}」（${primaryCoupon.discountLabel}，当前状态：${primaryCoupon.verificationStatus}）。${primaryCoupon.usageConditions}`
+      : `${brand.brandName} 当前未确认唯一可用优惠码字符串（${primaryCoupon?.discountLabel ?? '见正文'}），下单前请在品牌官网或结账页核实最新活动规则。`,
+  },
+  {
+    question: `${brand.brandName}优惠码哪些套餐不能使用？`,
+    answer:
+      primaryCoupon && primaryCoupon.excludedPlans.length > 0
+        ? `根据授权资料，${brand.brandName} 优惠码明确不适用于：${primaryCoupon.excludedPlans.join('、')}。一次性不限时流量包是否支持抵扣也请以结账页实时显示为准。`
+        : `当前资料未明确列举 ${brand.brandName} 的排除套餐，但建议在购买百元级年付小包或一次性流量包时于结账页确认减免金额是否生效。`,
+  },
+  {
+    question: `${brand.brandName}支持 Clash、Shadowrocket 等第三方订阅吗？`,
+    answer: `根据目前采集资料，${brand.brandName} 的客户端政策为：${brand.clientSupport}。如果依赖第三方客户端自定义分流规则，请在付款前确认目标档位是否开放订阅链接。`,
+  },
+  {
+    question: `输入 ${brand.brandName} 优惠码后价格没有变化怎么办？`,
+    answer: `针对 ${brand.brandName}（${brand.lineType}，${brand.clientSupport}）排查顺序如下：1）${
+      primaryCoupon && primaryCoupon.excludedPlans.length > 0
+        ? `首先确认未误选 ${brand.brandName} 明确排除的「${primaryCoupon.excludedPlans.join('、')}」`
+        : `首先核对当前周期档位是否命中 ${brand.brandName} 活动适用范围`
+    }；2）${
+      primaryCoupon?.couponCode
+        ? `确保准确粘贴原始优惠码「${primaryCoupon.couponCode}」（无首尾空格、保留原始大小写）并点击输入框旁的「验证」按钮`
+        : `核实官方是否无需输码、切换至对应长期周期自动折算`
+    }；3）如账户存在未支付历史废单请先取消重试。鉴于 ${brand.brandName} 退款政策标注为「${brand.refundPolicy}」，金额未变前切勿直接付款。`,
+  },
+];
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '机场优惠品牌库', url: '/airports/' },
+  { name: `${brand.brandName}优惠码与折扣详情`, url: `/airport/${brand.slug}/` },
+];
+
+const schemas = [
+  buildArticleSchema({
+    title: `${brand.brandName}优惠码与套餐折扣详情（2026–2027实测核验档案）`,
+    description: brand.editorialSummary,
+    url: `/airport/${brand.slug}/`,
+    datePublished: '2026-12-25',
+    dateModified: brand.lastVerifiedAt,
+    keywords: [
+      `${brand.brandName}优惠码`,
+      `${brand.brandName}优惠券`,
+      `${brand.brandName}折扣`,
+      `${brand.brandName}套餐价格`,
+    ],
+  }),
+  buildFaqSchema(brandFaqs),
+];
+---
+
+<BaseLayout
+  title={`${brand.brandName}优惠码与折扣详情｜套餐折后价、适用范围与核验记录 — 机场折扣`}
+  description={`${brand.brandName}最新优惠码${primaryCoupon?.couponCode ? `「${primaryCoupon.couponCode}」` : ''}（${primaryCoupon?.discountLabel ?? ''}），完整列出${brandPlans.length}档套餐折后价、排除套餐、线路与客户端支持、客观评分及待核实清单。`}
+  canonicalPath={`/airport/${brand.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schemas={schemas}
+>
+  <article class="container" style="padding-bottom:48px;">
+    <!-- 顶部品牌身份 + Answer-First 直接结论 -->
+    <header class="glass-panel-gold" style="padding:28px; margin-bottom:28px;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:16px;">
+        <div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:10px;">
+            <span class="section-eyebrow" style="margin:0;">AIRPORT DEAL PROFILE · #{brand.brandId.toUpperCase()}</span>
+            {primaryCoupon && <StatusBadge status={primaryCoupon.verificationStatus} />}
+            {brand.commercialFeatured && <span class="tag-chip tag-chip-gold">商业主推合作披露</span>}
+          </div>
+          <h1 style="margin:0; font-size:clamp(1.65rem, 3vw, 2.35rem); font-weight:900; line-height:1.2;">
+            {brand.brandName}优惠码、折扣力度与套餐折后价档案
+          </h1>
+          <p style="margin:10px 0 0; font-size:0.95rem; color:var(--text-secondary); max-width:70ch;">
+            别名：{brand.aliases.join(' / ')} · 线路：{brand.lineType} · 最后核验日期：<span class="num">{brand.lastVerifiedAt}</span>
+          </p>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <a
+            href={brand.registrationUrl}
+            target="_blank"
+            rel="nofollow sponsored noopener"
+            class="btn btn-gold"
+          >
+            前往 {brand.brandName} 官方入口 ↗
+          </a>
+          <button
+            type="button"
+            class="btn btn-ghost"
+            data-fav-toggle={brand.brandId}
+            data-fav-name={brand.brandName}
+            aria-pressed="false"
+          >
+            ☆ 收藏品牌
+          </button>
+        </div>
+      </div>
+
+      {brand.commercialDisclosure && (
+        <div class="disclosure-note" style="margin-top:16px;">
+          <strong>商业合作透明披露：</strong>{brand.commercialDisclosure}
+        </div>
+      )}
+
+      <!-- 一、品牌简介 + Answer-First 摘要 -->
+      <div class="answer-first-box" style="margin:18px 0 0;">
+        <div class="answer-first-label">一、品牌简介与核心结论（Answer-First）</div>
+        <p style="margin:0; font-size:0.95rem; color:var(--text-primary); line-height:1.78;">
+          {brand.editorialSummary}
+        </p>
+      </div>
+    </header>
+
+    <!-- 二、当前优惠码 & 三、优惠力度与客观评分 -->
+    <section style="margin-bottom:34px;">
+      <h2 class="section-title" style="margin-bottom:16px;">二、当前优惠码与三、优惠力度评分</h2>
+      <div class="grid-2" style="align-items:start;">
+        <div style="display:grid; gap:16px;">
+          {brandCoupons.map((item) => (
+            <CouponTicketCard item={item} />
+          ))}
+        </div>
+        {primaryCoupon && (
+          <DealScorePanel
+            score={primaryCoupon.score}
+            brandName={brand.brandName}
+            couponLabel={primaryCoupon.couponCode ?? primaryCoupon.discountLabel}
+          />
+        )}
+      </div>
+    </section>
+
+    <!-- 四、优惠适用条件 & 五、不适用套餐 -->
+    <section class="grid-2" style="margin-bottom:34px;">
+      <div class="glass-panel" style="padding:22px;">
+        <h2 style="margin:0 0 12px; font-size:1.18rem;">四、优惠适用条件</h2>
+        {brandCoupons.map((c) => (
+          <div style="margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border-subtle);">
+            <div style="font-weight:700; color:var(--gold-bright); margin-bottom:4px;">
+              {c.couponCode ? `优惠码 ${c.couponCode}` : c.discountLabel}（{c.discountLabel}）
+            </div>
+            <p style="margin:0 0 6px; font-size:0.88rem; color:var(--text-secondary);">{c.usageConditions}</p>
+            <div style="font-size:0.82rem; color:var(--text-tertiary);">
+              适用档位：{c.applicablePlans.join('、')} · 付款周期：{getCycleLabel(c.paymentCycle)} · 截止日期：{c.endDate ?? '未标注（以结账页实时显示为准）'}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="glass-panel" style="padding:22px;">
+        <h2 style="margin:0 0 12px; font-size:1.18rem;">五、不适用套餐与排除边界</h2>
+        <ul style="margin:0 0 14px; padding-left:1.2em; color:var(--text-secondary); font-size:0.9rem; line-height:1.75;">
+          {brandCoupons.flatMap((c) => c.excludedPlans).length > 0 ? (
+            Array.from(new Set(brandCoupons.flatMap((c) => c.excludedPlans))).map((ex) => (
+              <li><strong style="color:var(--rose-soft);">{ex}</strong> — 源资料明确排除或无法应用该优惠</li>
+            ))
+          ) : (
+            <li>当前授权资料未明确列举排除套餐，但仍建议在购买年付小包、定制档或一次性不限时流量包前于结账页核验最终金额。</li>
+          )}
+        </ul>
+        <div class="disclosure-note">
+          优惠码是否生效、能否与周期折扣叠加，一律以 {brand.brandName} 结账页面实时计算金额为准；切勿假设优惠码永久有效。
+        </div>
+      </div>
+    </section>
+
+    <!-- 六、套餐价格表 & 七、优惠后价格计算 -->
+    <section style="margin-bottom:34px;">
+      <div class="section-head" style="margin-bottom:14px;">
+        <div>
+          <h2 class="section-title" style="font-size:1.45rem;">六、{brand.brandName}套餐价格表与七、优惠后价格计算</h2>
+          <p class="section-subtitle">
+            严格将「周期订阅套餐」与「一次性不限时流量包」分表核算；仅对明确具备已核验有效优惠码且未被排除的档位展示折后价。
+          </p>
+        </div>
+      </div>
+
+      <h3 style="margin:0 0 10px; font-size:1.05rem; color:var(--gold-bright);">周期订阅套餐（月付 / 季付 / 年付）</h3>
+      <div class="table-scroll" style="margin-bottom:20px;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>套餐名称</th>
+              <th>付款周期</th>
+              <th>月度名义流量</th>
+              <th>原价 (CNY)</th>
+              <th>折后参考价</th>
+              <th>折后月均</th>
+              <th>折后名义每GB</th>
+              <th>适用状态与备注</th>
+            </tr>
+          </thead>
+          <tbody>
+            {recurringPlans.map((plan) => {
+              const m = calculatePlanUnitMetrics(plan, bestActiveDiscount);
+              return (
+                <tr>
+                  <td>
+                    <strong style="color:var(--text-primary);">{plan.planName}</strong>
+                    {plan.pricePendingReview && <span class="tag-chip" style="margin-left:6px; color:var(--amber);">标价待复核</span>}
+                  </td>
+                  <td>{getCycleLabel(plan.billingCycle)}</td>
+                  <td class="num">{plan.trafficGb} GB/月</td>
+                  <td class="num">¥{plan.price}</td>
+                  <td class="num" style="font-weight:700; color:var(--emerald);">
+                    {m.appliedDiscountOff > 0 ? `¥${m.discountedPrice} (-${m.appliedDiscountOff}%)` : `¥${plan.price}（无码折/待核）`}
+                  </td>
+                  <td class="num">{m.monthlyPriceDiscounted !== null ? `¥${m.monthlyPriceDiscounted}/月` : '—'}</td>
+                  <td class="num">{m.costPerGbDiscounted !== null ? `¥${m.costPerGbDiscounted.toFixed(3)}/GB` : '—'}</td>
+                  <td style="font-size:0.82rem; color:var(--text-secondary);">{plan.notes}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      {oneTimePlans.length > 0 && (
+        <>
+          <h3 style="margin:18px 0 10px; font-size:1.05rem; color:var(--ice-blue);">一次性不限时流量包（独立口径，不混入周期月均）</h3>
+          <div class="table-scroll" style="margin-bottom:20px;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>商品名称</th>
+                  <th>计费类型</th>
+                  <th>总流量额度</th>
+                  <th>原价 (CNY)</th>
+                  <th>名义每 GB 单价</th>
+                  <th>备注</th>
+                </tr>
+              </thead>
+              <tbody>
+                {oneTimePlans.map((plan) => {
+                  const m = calculatePlanUnitMetrics(plan, null);
+                  return (
+                    <tr>
+                      <td><strong>{plan.planName}</strong></td>
+                      <td>一次性永久</td>
+                      <td class="num">{plan.trafficGb} GB（总计）</td>
+                      <td class="num">¥{plan.price}</td>
+                      <td class="num">{m.costPerGbOriginal !== null ? `¥${m.costPerGbOriginal.toFixed(3)}/GB` : '—'}</td>
+                      <td style="font-size:0.82rem; color:var(--text-secondary);">{plan.notes}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
+
+      {customPlans.length > 0 && (
+        <div class="glass-panel" style="padding:16px 20px; font-size:0.86rem; color:var(--text-secondary);">
+          <strong style="color:var(--text-primary);">定制/企业方案记录：</strong>
+          {customPlans.map((p) => `${p.planName}（¥${p.price}，${p.trafficGb}GB，${p.notes}）`).join('；')}
+        </div>
+      )}
+    </section>
+
+    <!-- 八至十二：付款周期 / 流量说明 / 线路资料 / 客户端支持 / 品牌特点 -->
+    <section class="glass-panel" style="padding:26px; margin-bottom:34px;">
+      <h2 style="margin:0 0 18px; font-size:1.35rem;">八至十二、技术参数、周期流量与品牌特点总览</h2>
+      <div class="grid-2" style="gap:16px;">
+        <div style="display:grid; gap:10px; font-size:0.9rem;">
+          <div><strong style="color:var(--gold-bright);">八、付款周期与支付：</strong>周期涵盖 {Array.from(new Set(brandPlans.map((p) => getCycleLabel(p.billingCycle)))).join(' / ')}；支付方式：{brand.paymentMethods.length > 0 ? brand.paymentMethods.join('、') : '待核实（见结账页）'}。</div>
+          <div><strong style="color:var(--gold-bright);">九、流量说明：</strong>流量倍率：{brand.trafficMultiplier}；周期套餐通常按每 30 天或月度刷新，一次性流量包不按月重置。</div>
+          <div><strong style="color:var(--gold-bright);">十、线路与节点资料：</strong>{brand.lineType}；协议：{brand.protocols.length > 0 ? brand.protocols.join(' / ') : '待核实'}；带宽/速度描述：{brand.speedClaim}；IP 属性：{brand.ipType}；覆盖区域：{brand.nodeRegions.join('、')}。</div>
+          <div><strong style="color:var(--gold-bright);">十一、客户端与设备支持：</strong>{brand.clientSupport}；设备数政策：{brand.deviceLimit}；退款政策：{brand.refundPolicy}。</div>
+        </div>
+        <div>
+          <strong style="color:var(--gold-bright); display:block; margin-bottom:8px;">十二、品牌核心特点</strong>
+          <ul style="margin:0; padding-left:1.2em; color:var(--text-secondary); font-size:0.9rem; line-height:1.75;">
+            {brand.sellingPoints.map((pt) => <li>{pt}</li>)}
+          </ul>
+          {brand.streamingAndAiClaim.length > 0 && (
+            <div style="margin-top:12px;">
+              <span style="font-size:0.8rem; color:var(--text-tertiary);">官方资料提及适配场景（非本站实测承诺）：</span>
+              <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;">
+                {brand.streamingAndAiClaim.map((app) => <span class="tag-chip">{app}</span>)}
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <!-- 十三至十五：使用注意事项 / 注册购买入口 / 优惠码使用教程 -->
+    <section class="grid-2" style="margin-bottom:34px;">
+      <div class="glass-panel" style="padding:22px;">
+        <h2 style="margin:0 0 12px; font-size:1.18rem;">十三、使用注意事项与消费风险提示</h2>
+        <ul style="margin:0 0 16px; padding-left:1.2em; color:var(--text-secondary); font-size:0.9rem; line-height:1.75;">
+          {brand.usageNotes.map((n) => <li>{n}</li>)}
+        </ul>
+        <h3 style="margin:0 0 8px; font-size:1rem; color:var(--gold-bright);">十四、官方注册与购买入口</h3>
+        <p style="margin:0 0 12px; font-size:0.84rem; color:var(--text-secondary);">
+          下方链接为 {brand.brandName} 独立推广注册入口（含合作参数，绝不与其他品牌混用）。进入后请先查看官网实时套餐条款，再决定付款周期。
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <a href={brand.registrationUrl} target="_blank" rel="nofollow sponsored noopener" class="btn btn-gold btn-sm">
+            打开 {brand.brandName} 注册页 ↗
+          </a>
+          {primaryCoupon?.couponCode && (
+            <button
+              type="button"
+              class="btn btn-ghost btn-sm"
+              data-copy-code={primaryCoupon.couponCode}
+              data-copy-brand={brand.brandName}
+              data-copy-url={brand.registrationUrl}
+            >
+              复制优惠码 {primaryCoupon.couponCode}
+            </button>
+          )}
+        </div>
+      </div>
+
+      <div class="glass-panel" style="padding:22px;">
+        <h2 style="margin:0 0 12px; font-size:1.18rem;">十五、{brand.brandName}优惠码使用教程</h2>
+        <ol style="margin:0; padding-left:1.25em; color:var(--text-secondary); font-size:0.9rem; line-height:1.8;">
+          <li>点击本页「复制优惠码」按钮，将原始字符完整存入剪贴板（切勿改动大小写）。</li>
+          <li>点击「前往 {brand.brandName} 官方入口」注册或登录账号，在商店页挑选符合优惠适用条件的套餐档位。</li>
+          <li>在结账确认界面找到「有优惠券 / 输入优惠码」输入框，粘贴优惠码并点击「验证」。</li>
+          <li>检查页面是否出现折扣减免行以及折后实付总价是否与预期一致；如未生效请立即停止支付并对照「不适用套餐」核查。</li>
+          <li>确认金额无误后再完成支付。如需跨品牌比价，可使用本站 <a href="/tools/">套餐优惠比较器</a>。</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 十六、品牌常见问题 -->
+    <section style="margin-bottom:34px;">
+      <h2 class="section-title" style="font-size:1.35rem; margin-bottom:14px;">十六、{brand.brandName}优惠常见问题</h2>
+      <div style="display:grid; gap:10px;">
+        {brandFaqs.map((faq) => (
+          <details class="glass-panel" style="padding:16px 20px;">
+            <summary style="cursor:pointer; font-weight:700; color:var(--text-primary);">{faq.question}</summary>
+            <p style="margin:10px 0 0; font-size:0.88rem; color:var(--text-secondary); line-height:1.75;">{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <!-- 十七、资料来源与待核实项目 & 十八、更新时间及历史变更 -->
+    <section class="grid-2" style="margin-bottom:24px;">
+      <div class="glass-panel" style="padding:22px;">
+        <h2 style="margin:0 0 12px; font-size:1.16rem;">十七、资料来源、最后核验日期与待核实项目</h2>
+        <div style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:12px;">
+          <div>最后核验日期：<strong class="num" style="color:var(--text-primary);">{brand.lastVerifiedAt}</strong></div>
+          {brandSources.map((src) => (
+            <div style="margin-top:6px;">
+              来源 <code>{src.sourceId}</code>（{src.originLabel}，采集于 {src.observedAt}）
+            </div>
+          ))}
+        </div>
+        <div style="font-size:0.84rem; color:var(--amber); font-weight:700; margin-bottom:6px;">当前明确待核实项目：</div>
+        <ul style="margin:0 0 14px; padding-left:1.2em; font-size:0.84rem; color:var(--text-secondary); line-height:1.7;">
+          {brand.verificationItems.map((item) => <li>{item}</li>)}
+        </ul>
+        <a
+          href={`https://t.me/yzq1529561465?text=${encodeURIComponent(`【机场折扣纠错反馈】品牌：${brand.brandName}｜优惠码：${primaryCoupon?.couponCode ?? '无码'}｜情况说明：`)}`}
+          target="_blank"
+          rel="nofollow noopener"
+          class="btn btn-ghost btn-sm"
+        >
+          报告 {brand.brandName} 优惠失效或价格变动 ↗
+        </a>
+      </div>
+
+      <div class="glass-panel" style="padding:22px;">
+        <h2 style="margin:0 0 12px; font-size:1.16rem;">十八、更新时间及历史变更记录</h2>
+        <ul style="margin:0; padding-left:1.2em; font-size:0.85rem; color:var(--text-secondary); line-height:1.75;">
+          {brandHistory.map((h) => (
+            <li>
+              <strong class="num" style="color:var(--text-primary);">{h.recordedAt}</strong> [{h.eventType}]：{h.summary}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <SemanticLinkBox
+      heading={`与 ${brand.brandName} 相关的同线路品牌与消费指南`}
+      links={[
+        ...siblingBrands.map((sb) => ({
+          title: `${sb.brandName}优惠码与套餐折后价档案`,
+          href: `/airport/${sb.slug}/`,
+          description: `${sb.lineCategory} 架构，${sb.sellingPoints[0]}`,
+          tag: '同级品牌对比',
+        })),
+        {
+          title: '2027 机场优惠码大全（核心旗舰百科）',
+          href: '/airport-discount/',
+          description: '横评 21 个优惠品牌、折扣机制、核验方法与预算决策框架。',
+          tag: '核心旗舰',
+        },
+        {
+          title: '机场折扣排行榜（7折至9折分条件实算）',
+          href: '/airport-discount-ranking/',
+          description: '查看各品牌客观 100 分评分与年付/月付适用条件对照。',
+          tag: '折扣排行',
+        },
+        {
+          title: '套餐优惠比较器 & 折扣计算器',
+          href: '/tools/',
+          description: `把 ${brand.brandName} 与其他品牌拉入同一面板测算月均与每 GB 成本。`,
+          tag: '决策工具',
+        },
+      ]}
+    />
+  </article>
+
+  <!-- 移动端底部悬浮快捷吸底条（360/390px 专属转化助手） -->
+  <div class="mobile-sticky-cta" data-pagefind-ignore aria-label="快捷优惠操作条">
+    <div style="min-width:0; flex:1 1 auto;">
+      <div style="font-size:0.74rem; color:var(--text-secondary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+        {brand.brandName} · {primaryCoupon?.discountLabel ?? ''}
+      </div>
+      <div class="mono" style="font-size:0.9rem; font-weight:800; color:var(--gold-bright); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+        {primaryCoupon?.couponCode ? `码：${primaryCoupon.couponCode}` : '周期官方直降'}
+      </div>
+    </div>
+    <div style="display:flex; gap:8px; flex-shrink:0;">
+      {primaryCoupon?.couponCode && (
+        <button
+          type="button"
+          class="btn btn-gold btn-sm"
+          data-copy-code={primaryCoupon.couponCode}
+          data-copy-brand={brand.brandName}
+          data-copy-url={brand.registrationUrl}
+        >
+          复制码
+        </button>
+      )}
+      <a
+        href={brand.registrationUrl}
+        target="_blank"
+        rel="nofollow sponsored noopener"
+        class="btn btn-ice btn-sm"
+      >
+        前往官网 ↗
+      </a>
+    </div>
+  </div>
+  <script is:inline>
+    document.body.classList.add('has-sticky-bar');
+  </script>
+</BaseLayout>

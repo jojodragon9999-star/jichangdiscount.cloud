@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build outputs & Astro cache
+dist/
+.astro/
+
+# Packaged archives & local logs
+*.zip
+reports/*.zip
+*.log
+npm-debug.log*
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

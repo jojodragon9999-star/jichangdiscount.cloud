@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '隐私政策', url: '/privacy/' },
+];
+---
+
+<BaseLayout
+  title="隐私政策 — 机场折扣 jichangdiscount.cloud"
+  description="了解机场折扣的隐私保护实践：零账号注册、本地浏览器计算与收藏夹存储，不收集用户真实订阅链接、密码或支付信息。"
+  canonicalPath="/privacy/"
+  breadcrumbs={breadcrumbs}
+>
+  <article class="container" style="padding-bottom:56px;">
+    <div class="glass-panel prose" style="padding:28px 30px;">
+      <div class="section-eyebrow">PRIVACY POLICY</div>
+      <h1 style="margin-top:6px;">隐私政策</h1>
+      <p>更新日期：2026-12-25</p>
+      <h2>一、我们不收集的数据</h2>
+      <ul>
+        <li>本站不设用户注册登录系统，不收集你的姓名、手机号、邮箱、支付账号或身份证件信息。</li>
+        <li>本站全部消费决策工具（优惠码搜索器、折扣计算器、套餐比较器、有效性筛选器）均在你的本地浏览器内纯前端运行，不向任何第三方服务器上传你的输入参数。</li>
+        <li>本站<strong>绝不会</strong>索要你的机场订阅链接、节点密钥、客户端配置文件或账户密码。</li>
+      </ul>
+      <h2>二、本地存储（localStorage）说明</h2>
+      <p>
+        当你主动点击「☆ 收藏品牌」按钮时，本站仅在你的当前浏览器 <code>localStorage</code>（键名 <code>jichangdiscount_fav_brands_v1</code>）中保存所收藏的品牌标识列表，用于方便你下次快速查阅。你可随时通过页面按钮移除收藏或清除浏览器站点数据。
+      </p>
+      <h2>三、外部第三方链接</h2>
+      <p>
+        点击品牌官方入口离开本站后，你的注册与消费行为受对应品牌独立隐私政策与服务条款约束，请务必注意账户密码隔离与支付安全。
+      </p>
+    </div>
+  </article>
+</BaseLayout>

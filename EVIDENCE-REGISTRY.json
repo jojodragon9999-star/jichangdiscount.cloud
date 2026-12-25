@@ -1,0 +1,39 @@
+{
+  "generatedAt": "2026-12-25",
+  "totalSources": 3,
+  "records": [
+    {
+      "sourceId": "SRC-KEXIN-01",
+      "evidenceId": "EV-20261225-KEXIN",
+      "title": "主推可信云品牌授权档案（2026-12-25 站长复核更新）",
+      "sourceType": "vendor_reported",
+      "originLabel": "项目授权品牌资料包与站长复核记录",
+      "observedAt": "2026-12-25",
+      "verificationScope": "全 IEPL 专线、仅专属客户端、基础版 ¥25/月 定价及已核验 8 折优惠码 kexin888（折后 ¥20/月）",
+      "limitations": "完整退款条款与年费小礼包用码实时生效边界以官网结账页为准",
+      "publicPermitted": true
+    },
+    {
+      "sourceId": "SRC-BRANDS-V22",
+      "evidenceId": "EV-20261225-V22",
+      "title": "推广机场品牌清单（V2.2 截图整理与站长二次复核）",
+      "sourceType": "user_supplied",
+      "originLabel": "项目授权品牌截图整理库 V2.2 + 站长复核",
+      "observedAt": "2026-12-25",
+      "verificationScope": "21个达标收录机场品牌基础资料、152档套餐表、24条优惠记录与独立推广注册入口（含光速云 AMM 85折、Sogo云 sogo10000 9折与大佬云 dly88 8折复核更正）",
+      "limitations": "神行与云界线 yjx888 首单价及部分裁切套餐档位仍待后台复核，已明确标注待核验状态",
+      "publicPermitted": true
+    },
+    {
+      "sourceId": "SRC-CALC-ENGINE-01",
+      "evidenceId": "EV-20261225-CALC",
+      "title": "机场折扣折算与复算脚本（scripts/recalculate-research.mjs）",
+      "sourceType": "calculated",
+      "originLabel": "本站开源口径公式复算引擎",
+      "observedAt": "2026-12-25",
+      "verificationScope": "基于原价、优惠力度、付款周期与名义流量的折后价、月均成本与名义每 GB 成本核算",
+      "limitations": "名义每 GB 成本仅基于套餐标称流量与标价，不代表实测带宽、实际消耗或长期运营承诺",
+      "publicPermitted": true
+    }
+  ]
+}

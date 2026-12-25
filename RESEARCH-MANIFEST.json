@@ -1,0 +1,53 @@
+{
+  "generatedAt": "2026-12-25",
+  "recalculationCommand": "npm run research:recalculate",
+  "scoringAlgorithmVersion": "1.0.0",
+  "commercialIndependence": true,
+  "summaryMetrics": {
+    "includedBrands": 21,
+    "totalPlans": 152,
+    "recurringConfirmedPlans": 102,
+    "oneTimePlans": 34,
+    "totalCoupons": 24,
+    "activeCoupons": 22,
+    "pendingCoupons": 2,
+    "unverifiedCoupons": 0,
+    "minRecurringCostPerGb": 0.066,
+    "medianRecurringCostPerGb": 0.128,
+    "minOneTimeCostPerGb": 0.6,
+    "maxOneTimeCostPerGb": 1.46
+  },
+  "studies": [
+    {
+      "studyId": "RES-20261225-DISCOUNT-DIST",
+      "title": "2026–2027 机场优惠码折率分布与年付排除率研究",
+      "url": "/research/",
+      "evidenceIds": [
+        "EV-20261225-V22",
+        "EV-20261225-CALC"
+      ],
+      "status": "PUBLISHED_LOCAL"
+    },
+    {
+      "studyId": "RES-20261225-PER-GB-UNIT",
+      "title": "周期套餐 vs 一次性不限时包名义每 GB 单价对照研究",
+      "url": "/guides/one-time-vs-recurring-traffic/",
+      "evidenceIds": [
+        "EV-20261225-V22",
+        "EV-20261225-KEXIN",
+        "EV-20261225-CALC"
+      ],
+      "status": "PUBLISHED_LOCAL"
+    },
+    {
+      "studyId": "RES-20261225-ANNUAL-VS-MONTHLY",
+      "title": "官方多周期直降 vs 月付用码年度成本回本线研究",
+      "url": "/guides/annual-vs-monthly-cost/",
+      "evidenceIds": [
+        "EV-20261225-V22",
+        "EV-20261225-CALC"
+      ],
+      "status": "PUBLISHED_LOCAL"
+    }
+  ]
+}

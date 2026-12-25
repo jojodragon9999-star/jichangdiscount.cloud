@@ -1,0 +1,94 @@
+---
+import { getEntry, render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import CouponTicketCard from '../../components/CouponTicketCard.astro';
+import { getActiveCoupons, getSiteMetrics } from '../../lib/db';
+
+const entry = await getEntry('pillars', 'airport-discount');
+if (!entry) throw new Error('Missing pillar airport-discount');
+const { Content, headings } = await render(entry);
+
+const activeCoupons = getActiveCoupons();
+const metrics = getSiteMetrics();
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '2027机场优惠码大全（核心旗舰）', url: '/airport-discount/' },
+];
+
+const relatedLinks = [
+  {
+    title: '机场折扣排行榜（7折至9折分条件实算）',
+    href: '/airport-discount-ranking/',
+    description: '查看全部已核验优惠码与长周期折扣的客观 100 分排序。',
+    tag: '核心排行',
+  },
+  {
+    title: '机场优惠券怎么用？复制、兑换与失效排障教程',
+    href: '/airport-discount-guide/',
+    description: '6 步标准结账兑换流程与 7 大常见报错定位指南。',
+    tag: 'S+ 教程',
+  },
+  {
+    title: '机场优惠码是真的吗？核验方法与防坑清单',
+    href: '/airport-promo-code/',
+    description: '拆解虚标原价、过期假码与不可退款风险。',
+    tag: 'S+ 防坑',
+  },
+  {
+    title: '年付优惠专区：用码年付 vs 周期直降',
+    href: '/discount/annual/',
+    description: '对比百元级年付小包排除规则与官方年付/三年付直降。',
+    tag: '二级专题',
+  },
+  {
+    title: '6大原创消费决策工具（计算器与比较器）',
+    href: '/tools/',
+    description: '本地实时测算折后实付价、月均与名义每 GB 单价。',
+    tag: '决策工具',
+  },
+  {
+    title: '原创价格研究与历史优惠档案',
+    href: '/research/',
+    description: '查看 2026-12-25 基线横截面统计与开源复算口径。',
+    tag: '原创研究',
+  },
+];
+---
+
+<ArticleLayout
+  title={entry.data.title}
+  seoTitle={entry.data.seoTitle}
+  description={entry.data.description}
+  canonicalPath={entry.data.canonicalPath}
+  grade={entry.data.grade}
+  primaryKeyword={entry.data.primaryKeyword}
+  secondaryKeywords={entry.data.secondaryKeywords}
+  answerFirst={entry.data.answerFirst}
+  publishedAt={entry.data.publishedAt}
+  updatedAt={entry.data.updatedAt}
+  evidenceIds={entry.data.evidenceIds}
+  headings={headings}
+  breadcrumbs={breadcrumbs}
+  faqs={entry.data.faqs}
+  relatedLinks={relatedLinks}
+>
+  <section slot="before-prose" style="margin-bottom:24px;">
+    <div class="glass-panel" style="padding:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+        <div>
+          <span class="section-eyebrow" style="margin:0;">LIVE VERIFIED SNAPSHOT · {metrics.baselineDate}</span>
+          <h2 style="margin:4px 0 0; font-size:1.15rem;">当前高折率已核验优惠码速览（精选前 6 条）</h2>
+        </div>
+        <a href="/discount/verified/" class="btn btn-gold btn-sm">查看全部 {metrics.activeCount} 条有效优惠 →</a>
+      </div>
+      <div class="grid-2">
+        {activeCoupons.slice(0, 6).map((item) => (
+          <CouponTicketCard item={item} compact={true} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Content />
+</ArticleLayout>

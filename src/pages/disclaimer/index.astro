@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '免责声明与消费提示', url: '/disclaimer/' },
+];
+---
+
+<BaseLayout
+  title="免责声明与消费提示 — 机场折扣 jichangdiscount.cloud"
+  description="阅读机场折扣免责声明：优惠码实时生效、折后最终金额、服务可用性与退款政策均以品牌官方结账页及实际服务条款为准。"
+  canonicalPath="/disclaimer/"
+  breadcrumbs={breadcrumbs}
+>
+  <article class="container" style="padding-bottom:56px;">
+    <div class="glass-panel prose" style="padding:28px 30px;">
+      <div class="section-eyebrow">DISCLAIMER & CONSUMER NOTICE</div>
+      <h1 style="margin-top:6px;">免责声明与消费提示</h1>
+      <ul>
+        <li><strong>结账页唯一为准原则</strong>：本站收录的优惠码、折扣比例、套餐原价、适用与排除范围均基于标注日期的授权资料整理，服务商可能随时调整价格或下线活动。优惠码是否生效及最终应付金额，一律以品牌官方结账页面实时显示为准。</li>
+        <li><strong>非实测性能承诺</strong>：品牌档案中关于带宽峰值、晚高峰表现、原生 IP 及 AI/流媒体支持的描述均明确标注来源属性（官方资料描述），不构成本站对任意地区、运营商或长期稳定性的性能保证。</li>
+        <li><strong>合规与理性消费</strong>：请用户遵守所在地适用法律法规及各目标平台服务条款，首次体验新品牌优先采用低门槛月付试水，谨慎评估不支持退款条款与长周期预付风险。</li>
+      </ul>
+    </div>
+  </article>
+</BaseLayout>

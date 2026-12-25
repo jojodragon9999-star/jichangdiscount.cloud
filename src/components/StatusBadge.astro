@@ -1,0 +1,16 @@
+---
+import { getStatusLabelZh } from '../lib/db';
+import type { VerificationStatus } from '../lib/types';
+
+export interface Props {
+  status: VerificationStatus;
+}
+
+const { status } = Astro.props;
+const label = getStatusLabelZh(status);
+---
+
+<span class={`status-badge status-${status}`} title={`核验状态：${label} (${status})`}>
+  <span class="status-dot" aria-hidden="true"></span>
+  <span>{label}</span>
+</span>

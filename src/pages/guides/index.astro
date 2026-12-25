@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const guides = await getCollection('guides');
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '优惠攻略与长尾排障库', url: '/guides/' },
+];
+---
+
+<BaseLayout
+  title="机场优惠攻略、失效排障与长尾问题知识库 — 机场折扣"
+  description="覆盖机场优惠码失效排查、年付叠加规则、年付与月付成本核算及一次性流量包盈亏平衡等高频自然语言搜索问题。"
+  canonicalPath="/guides/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="container" style="padding-bottom:56px;">
+    <header class="glass-panel-gold" style="padding:26px; margin-bottom:26px;">
+      <div class="section-eyebrow">TIER 3 & TIER 4 LONG-TAIL KNOWLEDGE BASE</div>
+      <h1 class="section-title" style="font-size:clamp(1.65rem, 3vw, 2.25rem);">机场优惠攻略与长尾排障知识库</h1>
+      <p class="section-subtitle">
+        围绕真实用户高频自然语言搜索问题独立成篇，每篇均配备 Answer-First 直接结论、实测数据表与可执行排查清单。
+      </p>
+    </header>
+
+    <div class="grid-2">
+      {guides.map((g) => (
+        <a href={g.data.canonicalPath} class="glass-panel" style="padding:22px; color:inherit; display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span class="tag-chip tag-chip-gold">{g.data.grade} 级专题</span>
+            <span class="tag-chip tag-chip-ice">{g.data.primaryKeyword}</span>
+          </div>
+          <h2 style="margin:0; font-size:1.15rem; color:var(--text-primary); line-height:1.35;">{g.data.title}</h2>
+          <p style="margin:0; font-size:0.86rem; color:var(--text-secondary); line-height:1.65;">{g.data.description}</p>
+          <span style="font-size:0.84rem; color:var(--gold-bright); font-weight:700; margin-top:auto;">阅读完整解析 →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

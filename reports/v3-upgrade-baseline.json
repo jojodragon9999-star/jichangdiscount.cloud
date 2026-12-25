@@ -1,0 +1,54 @@
+{
+  "capturedAt": "2026-12-25T17:04:00+08:00",
+  "phase": "BEFORE_V3_DEEP_UPGRADE",
+  "totalPages": 49,
+  "byLevel": {
+    "home": 1,
+    "tier1PillarsAndHubs": 9,
+    "tier2Clusters": 6,
+    "tier3BrandProfilesAndGuides": 26,
+    "tier4DeepPages": 0,
+    "governanceAnd404": 7
+  },
+  "grades": {
+    "S++": 1,
+    "S+": 3,
+    "S": 2,
+    "A": 10,
+    "T": 26,
+    "C": 7
+  },
+  "editorialHanCounts": {
+    "/airport-discount/": 13850,
+    "/airport-discount-guide/": 3088,
+    "/airport-promo-code/": 2677,
+    "/airport-coupon/": 1451,
+    "/guides/annual-vs-monthly-cost/": 686,
+    "/guides/one-time-vs-recurring-traffic/": 620,
+    "/guides/coupon-not-working/": 530,
+    "/guides/stacking-rules/": 530,
+    "totalEditorialHan": 23432
+  },
+  "keywords": {
+    "candidateCount": 5765,
+    "intentClusters": 343,
+    "cannibalization": 0
+  },
+  "links": {
+    "mainSemanticEdges": 503,
+    "broken": 0,
+    "orphans": 0
+  },
+  "pagefind": {
+    "indexedPages": 47,
+    "indexedWords": 15224
+  },
+  "entities": {
+    "brands": 21,
+    "plans": 152,
+    "coupons": 24,
+    "activeCoupons": 22,
+    "pendingCoupons": 2,
+    "unverifiedCoupons": 0
+  }
+}

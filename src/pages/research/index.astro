@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DiscountTierBarChart from '../../components/DiscountTierBarChart.astro';
+import SemanticLinkBox from '../../components/SemanticLinkBox.astro';
+import {
+  brands,
+  plans,
+  coupons,
+  couponHistory,
+  sources,
+  getComparableRecurringPlans,
+  getSiteMetrics,
+} from '../../lib/db';
+import { buildArticleSchema } from '../../lib/schema';
+
+const metrics = getSiteMetrics();
+const comparable = getComparableRecurringPlans();
+
+// Research 1: Best nominal per-GB discounted cost across verified recurring plans
+const bestPerGbData = comparable
+  .filter((r) => !r.plan.pricePendingReview && r.costPerGbDiscounted !== null && r.costPerGbDiscounted > 0)
+  .sort((a, b) => (a.costPerGbDiscounted ?? 99) - (b.costPerGbDiscounted ?? 99))
+  .slice(0, 10)
+  .map((r) => ({
+    label: `${r.brand.brandName} · ${r.plan.planName}`,
+    sublabel: `${r.plan.trafficGb}GB/月 · ${r.plan.billingCycle === 'annual' ? '年付' : '月付'}`,
+    value: Number(r.costPerGbDiscounted!.toFixed(3)),
+    unit: ' 元/GB',
+    href: `/airport/${r.brand.slug}/`,
+    note: `折后价 ¥${r.discountedPrice}（${r.appliedDiscountOff > 0 ? `已计 -${r.appliedDiscountOff}%` : '原价/官折'}）`,
+  }));
+
+// Research 2: Distribution of discount tiers across active records
+const activeOnly = coupons.filter((c) => c.verificationStatus === 'ACTIVE');
+const tierCounts = [
+  { label: '7折（立减 30%）', value: activeOnly.filter((c) => (c.discountValue ?? 0) >= 30).length, unit: ' 条', note: '当前暂无已核验 7 折记录' },
+  { label: '75折（三年付官折）', value: activeOnly.filter((c) => (c.discountValue ?? 0) >= 25 && (c.discountValue ?? 0) < 30).length, unit: ' 条', note: '边缘节点（极界）三年付 75 折' },
+  { label: '78折（立减 22%）', value: activeOnly.filter((c) => (c.discountValue ?? 0) >= 22 && (c.discountValue ?? 0) < 25).length, unit: ' 条', note: '边缘节点标准档 by668' },
+  { label: '8折（立减 20%）', value: activeOnly.filter((c) => (c.discountValue ?? 0) >= 20 && (c.discountValue ?? 0) < 22).length, unit: ' 条', note: '主力竞争区间（含可信云 kexin888、大佬云 dly88 等 12 家码折 + 神行年付约 8 折）' },
+  { label: '85折（立减 15%）', value: activeOnly.filter((c) => (c.discountValue ?? 0) >= 15 && (c.discountValue ?? 0) < 20).length, unit: ' 条', note: '光速云 AMM（85折已核验）' },
+  { label: '9折（立减 10%）', value: activeOnly.filter((c) => (c.discountValue ?? 0) >= 1 && (c.discountValue ?? 0) < 15).length, unit: ' 条', note: '微风网络 / 唯兔云 / 星岛梦 / 一翻云 / Sogo云' },
+];
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '原创价格研究与历史优惠资产', url: '/research/' },
+];
+---
+
+<BaseLayout
+  title="原创机场套餐价格研究、折扣分布与历史数据资产 — 机场折扣"
+  description="基于 21 个收录品牌、143 档真实套餐与 25 条优惠记录的原创消费研究：公开折后名义每 GB 单价、折扣分布结构、年付排除比例与 2026-12-25 起步历史档案。"
+  canonicalPath="/research/"
+  breadcrumbs={breadcrumbs}
+  schemas={[
+    buildArticleSchema({
+      title: '2026–2027 机场优惠码分布与套餐折后单位成本原创研究',
+      description: '完全基于统一 JSON 数据库与可复算脚本生成的原创价格与折扣研究报告。',
+      url: '/research/',
+      datePublished: '2026-12-25',
+      dateModified: '2026-12-25',
+      keywords: ['机场套餐价格研究', '机场折扣趋势', '机场每GB成本', '历史优惠研究'],
+    }),
+  ]}
+>
+  <article class="container" style="padding-bottom:56px;">
+    <header class="glass-panel-gold" style="padding:28px; margin-bottom:28px;">
+      <div class="section-eyebrow">ORIGINAL DATA RESEARCH · REPRODUCIBLE VIA npm run research:recalculate</div>
+      <h1 class="section-title" style="font-size:clamp(1.7rem, 3vw, 2.35rem);">机场优惠力度分布、折后单价与历史价格研究</h1>
+      <div class="answer-first-box" style="margin:16px 0 0;">
+        <div class="answer-first-label">研究核心发现（基线日期：{metrics.baselineDate}）</div>
+        <p style="margin:0; font-size:0.95rem; line-height:1.78;">
+          对全站 <strong>{brands.length} 个达标品牌、{plans.length} 档套餐、{coupons.length} 条优惠记录</strong> 复算显示：1）已核验优惠高度收敛于 <strong>8 折（占 ACTIVE 记录 {Math.round((tierCounts[3].value / activeOnly.length) * 100)}%）</strong>；2）周期套餐折后最优名义每 GB 单价集中在 <strong>¥0.069–¥0.120/GB</strong>，远低于一次性不限时流量包的 ¥0.60–¥1.08/GB；3）全部历史快照自首次采集日 2026-12-25 起记录，绝不补造过往不存在的价格曲线。
+        </p>
+      </div>
+    </header>
+
+    <div class="grid-2" style="margin-bottom:28px;">
+      <DiscountTierBarChart
+        title={`已核验优惠折扣梯度分布（共 ${activeOnly.length} 条 ACTIVE 记录）`}
+        subtitle="真实统计不同折数梯度的记录条数；待核验与未核实记录不计入本分布。"
+        data={tierCounts}
+        headingTag="h2"
+      />
+      <DiscountTierBarChart
+        title="周期套餐折后名义每 GB 单价 Top 10（越低越省）"
+        subtitle="仅统计标价确认的常规月付/年付周期档位，严格排除一次性流量包与标价待复核档位。"
+        data={bestPerGbData}
+        headingTag="h2"
+      />
+    </div>
+
+    <section class="glass-panel" style="padding:24px; margin-bottom:28px;">
+      <h2 style="margin:0 0 12px; font-size:1.25rem;">证据来源登记与研究局限说明</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>证据ID</th>
+              <th>来源名称</th>
+              <th>属性</th>
+              <th>采集日期</th>
+              <th>覆盖范围与已知局限</th>
+            </tr>
+          </thead>
+          <tbody>
+            {sources.map((s) => (
+              <tr>
+                <td class="mono">{s.evidenceId}</td>
+                <td><strong>{s.title}</strong></td>
+                <td><span class="tag-chip">{s.sourceType}</span></td>
+                <td class="num">{s.observedAt}</td>
+                <td style="font-size:0.82rem; color:var(--text-secondary);">
+                  <div>{s.verificationScope}</div>
+                  <div style="color:var(--text-tertiary); margin-top:4px;">局限：{s.limitations}</div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="glass-panel" style="padding:24px;">
+      <h2 style="margin:0 0 12px; font-size:1.25rem;">历史价格与优惠变更日志（自 2026-12-25 起）</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>日期</th>
+              <th>事件</th>
+              <th>摘要</th>
+              <th>备注</th>
+            </tr>
+          </thead>
+          <tbody>
+            {couponHistory.map((h) => (
+              <tr>
+                <td class="num">{h.recordedAt}</td>
+                <td><code>{h.eventType}</code></td>
+                <td style="font-size:0.84rem;">{h.summary}</td>
+                <td style="font-size:0.8rem; color:var(--text-tertiary);">{h.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <SemanticLinkBox
+      links={[
+        { title: '6大原创消费决策工具', href: '/tools/', description: '亲自在本地浏览器复算折后价、月均与每 GB 成本。', tag: '决策工具' },
+        { title: '机场折扣排行榜（100分客观实算）', href: '/airport-discount-ranking/', description: '查阅全部 19 条已核验记录的六维得分明细。', tag: '核心排行' },
+        { title: '2027机场优惠码大全（核心旗舰）', href: '/airport-discount/', description: '阅读万字深度指南与四类预算决策矩阵。', tag: 'S++ 旗舰' },
+      ]}
+    />
+  </article>
+</BaseLayout>

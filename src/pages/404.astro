@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="404 页面未找到 — 机场折扣 jichangdiscount.cloud"
+  description="你访问的页面不存在或已迁移。请前往机场折扣首页、已核验优惠码库或使用全站搜索查找目标品牌。"
+  canonicalPath="/404.html"
+  noindex={true}
+  pagefindIgnore={true}
+>
+  <section class="container" style="padding:64px 20px; text-align:center;">
+    <div class="glass-panel-gold" style="max-width:620px; margin:0 auto; padding:40px 26px;">
+      <div class="discount-figure" style="font-size:4.2rem;">404</div>
+      <h1 style="margin:12px 0 10px; font-size:1.6rem;">未找到该优惠页面</h1>
+      <p style="color:var(--text-secondary); margin:0 0 24px; font-size:0.94rem;">
+        你访问的路径可能已调整，或者该机场品牌因无明确优惠资料未被纳入正式收录榜单。你可以通过下方入口快速找回目标优惠：
+      </p>
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+        <a href="/" class="btn btn-gold">返回优惠情报首页</a>
+        <a href="/discount/verified/" class="btn btn-ice">查看已核验有效优惠</a>
+        <a href="/search/" class="btn btn-ghost">打开全站搜索</a>
+        <a href="/sitemap/" class="btn btn-ghost">浏览网站地图</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

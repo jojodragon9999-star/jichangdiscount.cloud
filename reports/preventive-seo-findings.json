@@ -1,0 +1,197 @@
+{
+  "auditVersion": "V2.0",
+  "project": "jichangdiscount.cloud｜机场折扣",
+  "auditedAt": "2026-12-25T16:45:00+08:00",
+  "mode": "READ_ONLY",
+  "totalFindings": 7,
+  "severityCounts": {
+    "P0": 0,
+    "P1": 1,
+    "P2": 5,
+    "P3": 1
+  },
+  "findings": [
+    {
+      "issueId": "PREV-001",
+      "severity": "P1",
+      "checkId": "GEO-04 / FACT-03",
+      "title": "8 个公开页面正文/图表副标题残留旧版本优惠与客户端描述，与最新统一 JSON 数据库矛盾",
+      "scope": "8/49 pages",
+      "url": [
+        "/airport-discount/",
+        "/airport-promo-code/",
+        "/airport-discount-guide/",
+        "/airport-coupon/",
+        "/guides/stacking-rules/",
+        "/research/",
+        "/discount/limited-time/",
+        "/tools/"
+      ],
+      "file": [
+        "src/content/pillars/airport-discount.md",
+        "src/content/pillars/airport-promo-code.md",
+        "src/content/pillars/airport-discount-guide.md",
+        "src/content/pillars/airport-coupon.md",
+        "src/content/guides/stacking-rules.md",
+        "src/data/sources.json",
+        "src/pages/research/index.astro",
+        "src/pages/discount/limited-time/index.astro",
+        "src/pages/tools/index.astro"
+      ],
+      "selector": "main .prose, figure figcaption, section p",
+      "expected": "所有公开正文、图表副标题与工具说明均与最新 JSON 数据库完全一致（24条优惠记录：22 ACTIVE / 2 PENDING / 0 UNVERIFIED；可信云仅专属客户端；大佬云 dly88 8折；光速云 AMM 85折；Sogo云 sogo10000 9折）。",
+      "actual": "实测 dist/ HTML 检出 14 处旧口径残留（不含历史变更日志表）：如 /airport-discount/ 仍含「大佬云的七折」「可信云……同时支持自研与第三方客户端」「Sogo云则因源截图双码冲突而被隔离为未核实」「二十五条优惠记录」；/airport-discount-guide/ 与 /research/ 仍含旧码 changchae9；/airport-coupon/ 与 /guides/stacking-rules/ 仍含已归档码 xinyun888；/research/ 与 /discount/limited-time/ 仍硬编码「19 条 ACTIVE」；/tools/ 仍硬编码「25 条优惠记录」。",
+      "evidencePath": "reports/Preventive_SEO_Audit_Report.md#prev-001",
+      "status": "FAIL",
+      "retestStatus": "PASS",
+      "retestedAt": "2026-12-25T17:02:00+08:00",
+      "recommendedFix": "1）将 /research/、/discount/limited-time/、/tools/ 中硬编码数字全部改为从 src/lib/db.ts 的 getSiteMetrics() 动态读取；2）统一修订 5 篇 Markdown 正文与 sources.json 中的过期描述，彻底清除 changchae9、xinyun888、大佬云七折、可信云第三方订阅与 Sogo云未核实旧文案；3）在 scripts/validate-data.mjs 中新增构建后跨页事实一致性断言。",
+      "retest": "重新执行 npm run release:check 后重跑只读事实一致性扫描，确认非历史日志区域 0 命中。",
+      "rollback": "所有修改均位于 Markdown 正文与 Astro 模板文本，保留 Git/文件备份即可单文件回退，无 URL 或路由变更。"
+    },
+    {
+      "issueId": "PREV-002",
+      "severity": "P2",
+      "checkId": "CRAWL-01",
+      "title": "robots.txt 阻断 /search/ 抓取与页面自身 meta noindex 存在抓取/索引策略冲突",
+      "scope": "1/49 pages (/search/) + robots.txt",
+      "url": [
+        "/robots.txt",
+        "/search/"
+      ],
+      "file": [
+        "public/robots.txt",
+        "src/pages/search/index.astro"
+      ],
+      "selector": "head meta[name='robots']",
+      "expected": "希望搜索引擎识别 noindex 的公开内部搜索页不应同时在 robots.txt 中 Disallow，以免爬虫无法读取 noindex 指令。",
+      "actual": "dist/robots.txt 包含 `Disallow: /search/`，同时 dist/search/index.html 包含 `<meta name=\"robots\" content=\"noindex, nofollow\">`。",
+      "evidencePath": "reports/Preventive_SEO_Audit_Report.md#prev-002",
+      "status": "WARN",
+      "retestStatus": "PASS",
+      "retestedAt": "2026-12-25T17:02:00+08:00",
+      "recommendedFix": "从 public/robots.txt 移除 `Disallow: /search/`，保留 /search/ 页面的 `<meta name=\"robots\" content=\"noindex, follow\">`（允许爬虫读取 noindex 并顺着站内链接抓取），同时确认 /search/ 已继续排除出 sitemap-index.xml。",
+      "retest": "重建后验证 GET /robots.txt 不再阻断 /search/，GET /search/ 返回 HTTP 200 且含 noindex，且不在 sitemap-0.xml 中。",
+      "rollback": "如需恢复抓取预算限制，重新在 public/robots.txt 加回 Disallow 规则即可。"
+    },
+    {
+      "issueId": "PREV-003",
+      "severity": "P2",
+      "checkId": "HEAD-04",
+      "title": "全站 49 页缺失 og:image 与 twitter:image 社交分享预览图",
+      "scope": "49/49 pages",
+      "url": [
+        "ALL_49_PAGES"
+      ],
+      "file": [
+        "src/layouts/BaseLayout.astro"
+      ],
+      "selector": "head meta[property='og:image']",
+      "expected": "至少提供一张 1200x630 PNG/WebP 品牌默认分享图（og:image + twitter:image + summary_large_image），并验证静态资源可 HTTP 200 访问。",
+      "actual": "全站 49 页均未输出 og:image 与 twitter:image，社交平台（Telegram、X 等）转发链接时无法呈现品牌卡片预览图。",
+      "evidencePath": "reports/Preventive_SEO_Audit_Report.md#prev-003",
+      "status": "WARN",
+      "retestStatus": "PASS",
+      "retestedAt": "2026-12-25T17:02:00+08:00",
+      "recommendedFix": "生成 1200x630 黑曜石金风格品牌默认 OG 图放置于 public/og-default.png，在 BaseLayout.astro 注入绝对 HTTPS 的 og:image、og:image:width、og:image:height 与 twitter:card=\"summary_large_image\"。",
+      "retest": "检查构建后 HTML 中全部 49 页均含有效 og:image，且 GET /og-default.png 返回 HTTP 200 及正确 image/png MIME。",
+      "rollback": "移除 BaseLayout.astro 中对应 meta 标签与 public/og-default.png 即可。"
+    },
+    {
+      "issueId": "PREV-004",
+      "severity": "P2",
+      "checkId": "HEAD-02",
+      "title": "5 个页面存在文档大纲标题跳级（H1 直接跳至 H3）",
+      "scope": "5/49 pages",
+      "url": [
+        "/404.html",
+        "/airport-discount-ranking/",
+        "/airports/",
+        "/disclaimer/",
+        "/research/"
+      ],
+      "file": [
+        "src/layouts/BaseLayout.astro",
+        "src/components/DiscountTierBarChart.astro"
+      ],
+      "selector": "footer h3, figure.glass-panel h3",
+      "expected": "全站页面 HTML 标题层级应按 H1 → H2 → H3 连续递进，避免跳过 H2 影响屏幕阅读器与文档大纲解析。",
+      "actual": "BaseLayout.astro 页脚栏目使用 <h3>，导致正文无 H2 的 /404.html、/airports/、/disclaimer/ 跳级；DiscountTierBarChart.astro 在首个 H2 前使用 <h3>，导致 /airport-discount-ranking/ 与 /research/ 跳级。",
+      "evidencePath": "reports/Preventive_SEO_Audit_Report.md#prev-004",
+      "status": "WARN",
+      "retestStatus": "PASS",
+      "retestedAt": "2026-12-25T17:02:00+08:00",
+      "recommendedFix": "将 BaseLayout.astro 页脚栏目名称从 <h3> 改为 <p class=\"footer-heading\">；在 DiscountTierBarChart.astro 中支持 headingTag prop（默认 h2，位于 H2 下时传 h3）。",
+      "retest": "重跑只读标题层级检查脚本，确认 headingJumpPages 数量降为 0。",
+      "rollback": "还原两个组件标签与对应 CSS 选择器即可。"
+    },
+    {
+      "issueId": "PREV-005",
+      "severity": "P2",
+      "checkId": "CONT-02",
+      "title": "21 个机场详情页第 4 条 FAQ 回答正文完全重复（模板化段落候选）",
+      "scope": "21/49 pages (/airport/*/)",
+      "url": [
+        "/airport/*/"
+      ],
+      "file": [
+        "src/pages/airport/[slug].astro"
+      ],
+      "selector": "main details p, script[type='application/ld+json']",
+      "expected": "品牌详情页 FAQ 与 FAQPage Schema 应体现各品牌专属优惠码、具体排除套餐、客户端限制或退款条款，避免 21 页输出一字不差的重复段落。",
+      "actual": "正文 MD5 指纹 ae50027a8586（「请依次排查：1）确认所选套餐不在排除名单……」）在全部 21 个 /airport/[slug]/ 页面完全重复出现。",
+      "evidencePath": "reports/Preventive_SEO_Audit_Report.md#prev-005",
+      "status": "WARN",
+      "retestStatus": "PASS",
+      "retestedAt": "2026-12-25T17:02:00+08:00",
+      "recommendedFix": "在 src/pages/airport/[slug].astro 中改写第 4 条 FAQ 答案，动态嵌入该品牌专属优惠码（如 kexin888/AMM/sogo10000）、具体排除套餐、退款政策与客户端边界，并引导跳转至 /guides/coupon-not-working/。",
+      "retest": "重跑段落指纹去重检测，确认 21 页品牌详情页零跨页完全一致长段落。",
+      "rollback": "还原 src/pages/airport/[slug].astro 中 brandFaqs 数组即可。"
+    },
+    {
+      "issueId": "PREV-006",
+      "severity": "P2",
+      "checkId": "CRAWL-03",
+      "title": "XML Sitemap 全部 47 个 URL 共用静态硬编码 lastmod，后续增量更新易失真",
+      "scope": "sitemap-0.xml (47 URLs)",
+      "url": [
+        "/sitemap-0.xml"
+      ],
+      "file": [
+        "astro.config.mjs"
+      ],
+      "selector": "urlset > url > lastmod",
+      "expected": "Sitemap lastmod 应按各页面真实内容或关联数据最新变更日期独立输出，仅在实际改动时更新。",
+      "actual": "astro.config.mjs 中 serialize() 将全部 47 个 URL 硬编码为同一时间戳 2026-12-25T08:00:00.000Z；首发当日准确，但未来单页更新后容易出现全部日期滞后或批量虚刷风险。",
+      "evidencePath": "reports/Preventive_SEO_Audit_Report.md#prev-006",
+      "status": "WARN",
+      "retestStatus": "PASS",
+      "retestedAt": "2026-12-25T17:02:00+08:00",
+      "recommendedFix": "在 astro.config.mjs 中按 URL 映射对应 Markdown frontmatter 的 updatedAt 与品牌数据 lastVerifiedAt 输出精准分页面 lastmod。",
+      "retest": "构建后检查 dist/sitemap-0.xml，确认单页更新仅改变对应 URL 的 lastmod。",
+      "rollback": "恢复 astro.config.mjs 原 serialize 回调即可。"
+    },
+    {
+      "issueId": "PREV-007",
+      "severity": "P3",
+      "checkId": "CRAWL-06 / UX-04 / UX-05 / FACT-04 / HEAD-05 / GEO-05",
+      "title": "生产 Apache 托管、剩余 2 条 PENDING 优惠、实验室 Lighthouse 与外部搜索平台待上线后复核",
+      "scope": "Production & External Observability",
+      "url": [
+        "https://jichangdiscount.cloud/"
+      ],
+      "file": [
+        "public/.htaccess",
+        "src/data/coupons.json"
+      ],
+      "selector": "N/A",
+      "expected": "正式部署后需实测线上 Apache HTTPS/301/WASM MIME/404/缓存头、完成神行与云界线 yjx888 人工核验、运行 Lighthouse 并接入 GSC/Bing。",
+      "actual": "本轮属本地只读审计，生产部署、外部爬虫日志、GSC/Bing 数据、现场 CWV 与付费结账实测均受权限边界约束，如实标记 BLOCKED 或 NOT_RUN。",
+      "evidencePath": "reports/Preventive_SEO_Audit_Report.md#prev-007",
+      "status": "BLOCKED",
+      "recommendedFix": "先完成 PREV-001 至 PREV-006 本地修复并获准部署后，按 HANDOFF.md 逐项完成线上 HTTP 头实测、Lighthouse 采样及 GSC/Bing 授权接入。",
+      "retest": "线上部署后针对生产域名重跑外部 HTTP 与 Search Console 覆盖率核查。",
+      "rollback": "无源码改动，属发布前门禁清单。"
+    }
+  ]
+}

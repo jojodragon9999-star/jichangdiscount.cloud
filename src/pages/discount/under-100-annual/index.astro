@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SemanticLinkBox from '../../../components/SemanticLinkBox.astro';
+import { getComparableRecurringPlans } from '../../../lib/db';
+import { buildArticleSchema, buildFaqSchema } from '../../../lib/schema';
+
+const under100Annual = getComparableRecurringPlans()
+  .filter(
+    (r) =>
+      r.plan.billingCycle === 'annual' &&
+      !r.plan.pricePendingReview &&
+      r.discountedPrice <= 100
+  )
+  .sort((a, b) => a.discountedPrice - b.discountedPrice);
+
+const faqs = [
+  {
+    question: '100 元以内的年付机场小包都能用优惠码吗？',
+    answer: '绝大多数不能。在当前收录的百元内年付小包中，火萤、无忧链接、闪跃、灵猫网络、唯兔云、U1S1、星岛梦等均明确排除入门年付小包用码；明确确认可用码打折的稀缺例外是边缘节点（极界限时年付小包 ¥89 叠加 xk808 8折后仅 ¥71.20/年）。',
+  },
+  {
+    question: '年付小包每月 45GB–60GB 流量适合哪些人群？',
+    answer: '非常适合以查资料、收发邮件、学术检索、使用 ChatGPT/Claude/Gemini 对话工具及轻度网页浏览为主的办公与学生用户；若经常看 4K 流媒体或大文件同步，则建议改选 150GB–300GB 主力月付或年付档。',
+  },
+];
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '年付优惠专区', url: '/discount/annual/' },
+  { name: '100元以内年付小包对比', url: '/discount/under-100-annual/' },
+];
+---
+
+<BaseLayout
+  title={`100元以内年付机场小包对比（${under100Annual.length}档实算）｜低价保活年付指南 — 机场折扣`}
+  description="横向对比全库实付不超过 100 元的年付机场小包：清晰标明哪些支持优惠码抵扣、哪些禁用码，精确核算折合月均支出与全年名义每 GB 单价。"
+  canonicalPath="/discount/under-100-annual/"
+  breadcrumbs={breadcrumbs}
+  schemas={[
+    buildArticleSchema({
+      title: '100元以内年付机场小包对比：用码年付 vs 禁码低价档全拆解',
+      description: '实算全部百元以内年付小包的折后总价、月均成本与优惠码排除规则。',
+      url: '/discount/under-100-annual/',
+      datePublished: '2026-12-25',
+      dateModified: '2026-12-25',
+      keywords: ['100元以内年付机场', '便宜年付机场小包', '年付机场优惠码', '学生党年付机场'],
+    }),
+    buildFaqSchema(faqs),
+  ]}
+>
+  <article class="container" style="padding-bottom:56px;">
+    <header class="glass-panel-gold" style="padding:26px; margin-bottom:26px;">
+      <div class="section-eyebrow">TIER 2 BUDGET CLUSTER · UNDER ¥100/YEAR ANNUAL PACKS</div>
+      <h1 class="section-title" style="font-size:clamp(1.65rem, 3vw, 2.25rem);">100元以内年付机场小包对比榜（共 {under100Annual.length} 档）</h1>
+      <div class="answer-first-box" style="margin:16px 0 0;">
+        <div class="answer-first-label">核心选购结论（Answer-First）</div>
+        <p style="margin:0; font-size:0.94rem; line-height:1.78;">
+          百元以内年付小包是轻度查资料与 AI 办公用户的保活利器，月均支出仅 <strong>¥5.93 – ¥8.25/月</strong>。下单前最关键的一步是分清「能否叠加优惠码」：<strong>边缘节点限时年付小包</strong>明确支持 <code>xk808</code> 8 折（实付 <strong>¥71.20/年</strong>），而火萤、无忧链接、闪跃、灵猫小包、唯兔云、U1S1、星岛梦均已标注禁用优惠码（以原价低门槛直购）。
+        </p>
+      </div>
+    </header>
+
+    <div class="table-scroll" style="margin-bottom:32px;">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>品牌与线路</th>
+            <th>年付小包名称</th>
+            <th>每月重置流量</th>
+            <th>原价(年付)</th>
+            <th>优惠码适用规则</th>
+            <th>实付参考总价</th>
+            <th>折合月均</th>
+            <th>名义每GB</th>
+          </tr>
+        </thead>
+        <tbody>
+          {under100Annual.map((row) => (
+            <tr>
+              <td>
+                <a href={`/airport/${row.brand.slug}/`} style="font-weight:700; color:var(--text-primary);">{row.brand.brandName}</a>
+                <div style="font-size:0.74rem; color:var(--text-tertiary);">{row.brand.lineCategory}</div>
+              </td>
+              <td>{row.plan.planName}</td>
+              <td class="num">{row.plan.trafficGb} GB/月</td>
+              <td class="num">¥{row.plan.price}/年</td>
+              <td>
+                {row.plan.eligibleForPromo === false ? (
+                  <span class="tag-chip" style="color:var(--rose-soft);">明确禁用优惠码</span>
+                ) : row.bestActiveCoupon?.couponCode && row.appliedDiscountOff > 0 ? (
+                  <button
+                    type="button"
+                    class="btn btn-gold btn-sm"
+                    data-copy-code={row.bestActiveCoupon.couponCode}
+                    data-copy-brand={row.brand.brandName}
+                    data-copy-url={row.brand.registrationUrl}
+                  >
+                    {row.bestActiveCoupon.couponCode} (-{row.appliedDiscountOff}%)
+                  </button>
+                ) : (
+                  <span class="tag-chip">原价直购/待核</span>
+                )}
+              </td>
+              <td class="num" style="color:var(--emerald); font-weight:800;">¥{row.discountedPrice}/年</td>
+              <td class="num">¥{row.monthlyPriceDiscounted}/月</td>
+              <td class="num" style="color:var(--gold-bright);">¥{row.costPerGbDiscounted?.toFixed(3)}/GB</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <section style="margin-bottom:28px;">
+      <h2 class="section-title" style="font-size:1.3rem; margin-bottom:12px;">百元年付小包常见问题</h2>
+      <div style="display:grid; gap:10px;">
+        {faqs.map((f) => (
+          <details class="glass-panel" style="padding:16px 20px;">
+            <summary style="cursor:pointer; font-weight:700;">{f.question}</summary>
+            <p style="margin:10px 0 0; font-size:0.88rem; color:var(--text-secondary);">{f.answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <SemanticLinkBox
+      links={[
+        { title: '年付优惠专区（含中高流量与三年付官折）', href: '/discount/annual/', description: '需要 150GB–300GB/月高流量年付？查看完整年付专题。', tag: '上级专题' },
+        { title: '机场年付优惠值得买吗？回本周期测算', href: '/guides/annual-vs-monthly-cost/', description: '量化拆解年付回本月份数与不可退款风控底线。', tag: '深度指南' },
+        { title: '20元以内月付优惠精选榜', href: '/discount/under-20/', description: '担心年付踩坑？先花 15–20 元按月实测晚高峰。', tag: '预算聚类' },
+      ]}
+    />
+  </article>
+</BaseLayout>

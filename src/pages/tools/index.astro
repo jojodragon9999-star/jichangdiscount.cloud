@@ -1,0 +1,599 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { enrichedCoupons, getComparableRecurringPlans, brands } from '../../lib/db';
+import { getCycleLabel } from '../../lib/calculator';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '原创消费决策工具箱', url: '/tools/' },
+];
+
+const comparablePlans = getComparableRecurringPlans().filter((r) => !r.plan.pricePendingReview);
+
+// Lightweight sanitized JSON payload strictly for client-side interactive tools (local computation only)
+const clientCoupons = enrichedCoupons.map((c) => ({
+  couponId: c.couponId,
+  brandId: c.brandId,
+  brandName: c.brandName,
+  slug: c.brand.slug,
+  couponCode: c.couponCode,
+  discountType: c.discountType,
+  discountValue: c.discountValue,
+  discountLabel: c.discountLabel,
+  originalPrice: c.originalPrice,
+  discountedPrice: c.discountedPrice,
+  paymentCycle: c.paymentCycle,
+  paymentCycleZh: getCycleLabel(c.paymentCycle),
+  newUserOnly: c.newUserOnly === true,
+  fullScope: c.excludedPlans.length === 0,
+  excludedText: c.excludedPlans.join('、'),
+  status: c.verificationStatus,
+  score: c.score.total,
+  lineCategory: c.brand.lineCategory,
+  registrationUrl: c.registrationUrl,
+}));
+
+const clientPlans = comparablePlans.map((r) => ({
+  planId: r.plan.planId,
+  brandId: r.brand.brandId,
+  brandName: r.brand.brandName,
+  slug: r.brand.slug,
+  planName: r.plan.planName,
+  billingCycle: r.plan.billingCycle,
+  billingCycleZh: getCycleLabel(r.plan.billingCycle),
+  price: r.plan.price,
+  trafficGb: r.plan.trafficGb,
+  appliedDiscountOff: r.appliedDiscountOff,
+  discountedPrice: r.discountedPrice,
+  monthlyPriceDiscounted: r.monthlyPriceDiscounted,
+  costPerGbDiscounted: r.costPerGbDiscounted,
+  couponCode: r.bestActiveCoupon?.couponCode ?? null,
+  registrationUrl: r.brand.registrationUrl,
+  lineCategory: r.brand.lineCategory,
+}));
+
+const clientBrands = brands.map((b) => ({
+  brandId: b.brandId,
+  brandName: b.brandName,
+  slug: b.slug,
+  lineCategory: b.lineCategory,
+  registrationUrl: b.registrationUrl,
+}));
+---
+
+<BaseLayout
+  title="机场折扣计算器、套餐优惠比较器与本地收藏夹 — 6大原创消费决策工具 | 机场折扣"
+  description="免费使用机场折扣6大本地消费决策工具：优惠码实时搜索器、折扣折后价计算器、跨品牌套餐月均与每GB比较器、有效性筛选器、localStorage收藏夹与动态排行榜。"
+  canonicalPath="/tools/"
+  breadcrumbs={breadcrumbs}
+>
+  <div class="container" style="padding-bottom:56px;">
+    <header style="margin-bottom:28px;">
+      <div class="section-eyebrow">6 ORIGINAL CONSUMER DECISION TOOLS · 100% LOCAL COMPUTATION</div>
+      <h1 class="section-title" style="font-size:clamp(1.75rem, 3vw, 2.35rem);">机场优惠消费决策工具箱</h1>
+      <p class="section-subtitle">
+        全部计算均在你的本地浏览器即时完成，不收集任何订阅链接、账号或个人数据。所有公式公开透明、可复算，并严格将周期套餐与一次性流量包分开统计。
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;">
+        <a href="#tool-matcher" class="btn btn-gold btn-sm">★ 预算+流量一键反选器</a>
+        <a href="#tool-search" class="btn btn-ghost btn-sm">1. 优惠码搜索器</a>
+        <a href="#tool-calculator" class="btn btn-ice btn-sm">2. 机场折扣计算器</a>
+        <a href="#tool-comparator" class="btn btn-ghost btn-sm">3. 套餐优惠比较器</a>
+        <a href="#tool-filter" class="btn btn-ghost btn-sm">4. 有效性筛选器</a>
+        <a href="#favorites" class="btn btn-ghost btn-sm">5. 本地收藏夹</a>
+        <a href="#tool-ranking" class="btn btn-ghost btn-sm">6. 动态排行榜</a>
+      </div>
+    </header>
+
+    <!-- 升级新增：预算 + 流量一键反选器 -->
+    <section id="tool-matcher" class="glass-panel-gold" style="padding:24px; margin-bottom:28px;">
+      <div class="section-eyebrow">SMART MATCHER · BUDGET × TRAFFIC INSTANT FINDER</div>
+      <h2 style="margin:0 0 8px; font-size:1.3rem;">预算 + 流量一键反选器（实算折后月均）</h2>
+      <p style="margin:0 0 16px; font-size:0.86rem; color:var(--text-secondary);">
+        输入你的每月最高预算与最低流量需求，即时筛出全库 <strong>{clientPlans.length} 档</strong>已确认周期套餐中全部达标的高性价比方案（含已核验优惠码自动折算）。
+      </p>
+
+      <div class="grid-4" style="gap:10px; margin-bottom:16px;">
+        <div>
+          <label for="m-budget" style="display:block; font-size:0.78rem; color:var(--text-secondary); margin-bottom:4px;">月均预算上限（元/月）</label>
+          <input id="m-budget" type="number" min="5" max="1000" step="1" value="25" class="input-field num" />
+        </div>
+        <div>
+          <label for="m-traffic" style="display:block; font-size:0.78rem; color:var(--text-secondary); margin-bottom:4px;">最低月流量需求（GB）</label>
+          <input id="m-traffic" type="number" min="10" max="2000" step="10" value="120" class="input-field num" />
+        </div>
+        <div>
+          <label for="m-cycle" style="display:block; font-size:0.78rem; color:var(--text-secondary); margin-bottom:4px;">周期偏好</label>
+          <select id="m-cycle" class="select-field">
+            <option value="all">月付 + 年付（全周期）</option>
+            <option value="monthly" selected>仅看月付（低试错风险）</option>
+            <option value="annual">仅看年付（低月均）</option>
+          </select>
+        </div>
+        <div>
+          <label for="m-sort" style="display:block; font-size:0.78rem; color:var(--text-secondary); margin-bottom:4px;">排序方式</label>
+          <select id="m-sort" class="select-field">
+            <option value="monthly">按折后月均从低到高</option>
+            <option value="pergb">按折后每 GB 单价从低到高</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="m-summary" class="num" style="font-size:0.84rem; color:var(--gold-bright); margin-bottom:12px;"></div>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>品牌与线路</th>
+              <th>匹配套餐</th>
+              <th>周期</th>
+              <th>月流量</th>
+              <th>折后月均</th>
+              <th>折后每GB</th>
+              <th>快捷操作</th>
+            </tr>
+          </thead>
+          <tbody id="m-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 工具一 + 工具二 并排 -->
+    <div class="grid-2" style="margin-bottom:28px; align-items:start;">
+      <!-- 工具一：优惠码搜索器 -->
+      <section id="tool-search" class="glass-panel" style="padding:24px;">
+        <div class="section-eyebrow">TOOL 01 · INSTANT COUPON SEARCH</div>
+        <h2 style="margin:0 0 8px; font-size:1.25rem;">优惠码搜索器</h2>
+        <p style="margin:0 0 14px; font-size:0.86rem; color:var(--text-secondary);">
+          输入机场品牌名、优惠码字符或线路关键词，毫秒级匹配全库 {clientCoupons.length} 条优惠记录。
+        </p>
+        <input id="t1-input" type="search" class="input-field" placeholder="例：dly88 / xk808 / 火萤 / 唯兔 / IEPL..." aria-label="输入品牌或优惠码搜索" />
+        <div id="t1-results" style="margin-top:14px; display:grid; gap:10px; max-height:380px; overflow-y:auto;"></div>
+      </section>
+
+      <!-- 工具二：机场折扣计算器 -->
+      <section id="tool-calculator" class="glass-panel-gold" style="padding:24px;">
+        <div class="section-eyebrow">TOOL 02 · DISCOUNT & SAVINGS CALCULATOR</div>
+        <h2 style="margin:0 0 8px; font-size:1.25rem;">机场折扣计算器</h2>
+        <p style="margin:0 0 14px; font-size:0.86rem; color:var(--text-secondary);">
+          输入套餐原价、折扣比例与付款周期，精确输出折后实付价、节省金额与月均折算成本。
+        </p>
+
+        <div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px; margin-bottom:14px;">
+          <div>
+            <label for="calc-price" style="display:block; font-size:0.78rem; color:var(--text-secondary); margin-bottom:4px;">原价（元）</label>
+            <input id="calc-price" type="number" min="0.01" step="0.01" value="100" class="input-field num" />
+          </div>
+          <div>
+            <label for="calc-rate" style="display:block; font-size:0.78rem; color:var(--text-secondary); margin-bottom:4px;">折扣比例</label>
+            <select id="calc-rate" class="select-field">
+              <option value="30">7折（立减 30%）</option>
+              <option value="25">75折（立减 25%）</option>
+              <option value="22">78折（立减 22%）</option>
+              <option value="20" selected>8折（立减 20%）</option>
+              <option value="15">85折（立减 15%）</option>
+              <option value="10">9折（立减 10%）</option>
+              <option value="5">95折（立减 5%）</option>
+            </select>
+          </div>
+          <div>
+            <label for="calc-cycle" style="display:block; font-size:0.78rem; color:var(--text-secondary); margin-bottom:4px;">付款周期</label>
+            <select id="calc-cycle" class="select-field">
+              <option value="1">月付（1个月）</option>
+              <option value="3">季付（3个月）</option>
+              <option value="6">半年付（6个月）</option>
+              <option value="12">年付（12个月）</option>
+              <option value="0">一次性不限时包</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="calc-error" style="display:none; padding:10px 12px; border-radius:10px; background:var(--rose-glow); color:var(--rose-soft); font-size:0.84rem; margin-bottom:12px;"></div>
+
+        <div id="calc-output" style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px;">
+          <div style="padding:14px; border-radius:14px; background:rgba(9,11,16,0.7); border:1px solid var(--border-subtle);">
+            <div style="font-size:0.75rem; color:var(--text-tertiary);">折后价格</div>
+            <div id="out-final" class="discount-figure" style="font-size:1.65rem; margin-top:4px;">¥80.00</div>
+          </div>
+          <div style="padding:14px; border-radius:14px; background:rgba(9,11,16,0.7); border:1px solid var(--border-subtle);">
+            <div style="font-size:0.75rem; color:var(--text-tertiary);">优惠节省金额</div>
+            <div id="out-save" class="num" style="font-size:1.5rem; font-weight:800; color:var(--emerald); margin-top:4px;">¥20.00</div>
+          </div>
+          <div style="padding:14px; border-radius:14px; background:rgba(9,11,16,0.7); border:1px solid var(--border-subtle);">
+            <div style="font-size:0.75rem; color:var(--text-tertiary);">折后月均成本</div>
+            <div id="out-monthly" class="num" style="font-size:1.35rem; font-weight:800; color:var(--ice-blue); margin-top:4px;">¥80.00/月</div>
+          </div>
+        </div>
+        <p style="margin:12px 0 0; font-size:0.78rem; color:var(--text-tertiary);">
+          公式：<code>折后价 = 原价 × (1 - 立减%)</code>；<code>月均成本 = 折后价 ÷ 周期月数</code>（一次性流量包不折算月均）。
+        </p>
+      </section>
+    </div>
+
+    <!-- 工具三：套餐优惠比较器 -->
+    <section id="tool-comparator" class="glass-panel" style="padding:24px; margin-bottom:28px;">
+      <div class="section-eyebrow">TOOL 03 · RECURRING PLAN COMPARATOR</div>
+      <h2 style="margin:0 0 8px; font-size:1.3rem;">套餐优惠比较器（严格排除一次性流量包混算）</h2>
+      <p style="margin:0 0 16px; font-size:0.86rem; color:var(--text-secondary);">
+        挑选最多 4 个周期套餐横向对比原价、已核验优惠码折后价、折合月均成本及名义每 GB 单价。
+      </p>
+
+      <div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px; margin-bottom:16px;">
+        <select id="cmp-1" class="select-field" aria-label="选择对比套餐1"></select>
+        <select id="cmp-2" class="select-field" aria-label="选择对比套餐2"></select>
+        <select id="cmp-3" class="select-field" aria-label="选择对比套餐3"></select>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>品牌与套餐</th>
+              <th>付款周期</th>
+              <th>月度名义流量</th>
+              <th>原价</th>
+              <th>适用优惠</th>
+              <th>折后总价</th>
+              <th>折后月均</th>
+              <th>折后每GB单价</th>
+            </tr>
+          </thead>
+          <tbody id="cmp-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 工具四：优惠有效性筛选器 -->
+    <section id="tool-filter" class="glass-panel" style="padding:24px; margin-bottom:28px;">
+      <div class="section-eyebrow">TOOL 04 · VALIDITY & CONDITION FILTER</div>
+      <h2 style="margin:0 0 8px; font-size:1.3rem;">优惠有效性多维筛选器</h2>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 18px;" id="t4-pills">
+        <button type="button" class="btn btn-gold btn-sm" data-t4="active">当前有效 (ACTIVE)</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-t4="pending">待核验 (PENDING)</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-t4="new_user">新人专享</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-t4="annual">年付 / 长周期</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-t4="full_scope">未列排除（全套餐）</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-t4="partial_scope">部分套餐适用</button>
+      </div>
+      <div id="t4-list" class="grid-3"></div>
+    </section>
+
+    <!-- 工具五：本地优惠收藏夹 + 工具六：动态优惠排行榜 -->
+    <div class="grid-2" style="align-items:start;">
+      <section id="favorites" class="glass-panel" style="padding:24px;">
+        <div class="section-eyebrow">TOOL 05 · LOCALSTORAGE FAVORITES</div>
+        <h2 style="margin:0 0 8px; font-size:1.25rem;">我的优惠码本地收藏夹</h2>
+        <p style="margin:0 0 14px; font-size:0.86rem; color:var(--text-secondary);">
+          无需注册账号，收藏数据仅保存在你的当前浏览器 <code>localStorage</code> 中。在全站任意品牌卡片点击「☆ 收藏品牌」即可同步至此。
+        </p>
+        <div id="fav-list" style="display:grid; gap:10px;"></div>
+      </section>
+
+      <section id="tool-ranking" class="glass-panel" style="padding:24px;">
+        <div class="section-eyebrow">TOOL 06 · DYNAMIC DEAL LEADERBOARD</div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+          <h2 style="margin:0; font-size:1.25rem;">动态优惠排行榜</h2>
+          <select id="t6-sort" class="select-field" style="width:auto;" aria-label="排序维度">
+            <option value="score">按客观综合分（满分100）</option>
+            <option value="discount">按折扣力度（7折→9折）</option>
+            <option value="price">按折后参考价从低到高</option>
+          </select>
+        </div>
+        <div id="t6-list" style="display:grid; gap:10px;"></div>
+      </section>
+    </div>
+  </div>
+
+  <script is:inline define:vars={{ clientCoupons, clientPlans, clientBrands }}>
+    (function () {
+      // Smart Budget + Traffic Matcher
+      const mBudget = document.getElementById('m-budget');
+      const mTraffic = document.getElementById('m-traffic');
+      const mCycle = document.getElementById('m-cycle');
+      const mSort = document.getElementById('m-sort');
+      const mSummary = document.getElementById('m-summary');
+      const mTbody = document.getElementById('m-tbody');
+
+      function renderMatcher() {
+        if (!mTbody) return;
+        const maxBudget = Number(mBudget?.value || 25);
+        const minGb = Number(mTraffic?.value || 120);
+        const cyc = mCycle?.value || 'monthly';
+        const sortBy = mSort?.value || 'monthly';
+
+        const hits = clientPlans.filter((p) => {
+          if (p.monthlyPriceDiscounted === null) return false;
+          if (cyc !== 'all' && p.billingCycle !== cyc) return false;
+          return p.monthlyPriceDiscounted <= maxBudget && p.trafficGb >= minGb;
+        });
+
+        hits.sort((a, b) => {
+          if (sortBy === 'pergb') return (a.costPerGbDiscounted || 99) - (b.costPerGbDiscounted || 99);
+          return (a.monthlyPriceDiscounted || 999) - (b.monthlyPriceDiscounted || 999);
+        });
+
+        if (mSummary) {
+          mSummary.textContent = `条件：折后月均 ≤ ¥${maxBudget} 且 月流量 ≥ ${minGb}GB -> 共匹配 ${hits.length} 档真实套餐（展示前 10 项）`;
+        }
+
+        if (hits.length === 0) {
+          mTbody.innerHTML = '<tr><td colspan="7" style="color:var(--text-secondary); text-align:center; padding:18px;">当前条件下暂无匹配套餐，可适当提高月预算或切换「月付 + 年付」。</td></tr>';
+          return;
+        }
+
+        mTbody.innerHTML = hits
+          .slice(0, 10)
+          .map(
+            (p) => `
+            <tr>
+              <td><a href="/airport/${p.slug}/" style="font-weight:700; color:var(--text-primary);">${p.brandName}</a> <span style="font-size:0.75rem; color:var(--text-tertiary);">(${p.lineCategory})</span></td>
+              <td>${p.planName}</td>
+              <td>${p.billingCycleZh}</td>
+              <td class="num">${p.trafficGb} GB/月</td>
+              <td class="num" style="color:var(--emerald); font-weight:800;">¥${p.monthlyPriceDiscounted}/月</td>
+              <td class="num" style="color:var(--gold-bright);">¥${p.costPerGbDiscounted ? p.costPerGbDiscounted.toFixed(3) : '—'}/GB</td>
+              <td style="white-space:nowrap; display:flex; gap:6px;">
+                ${p.couponCode && p.appliedDiscountOff > 0 ? `<button type="button" class="btn btn-gold btn-sm" data-copy-code="${p.couponCode}" data-copy-brand="${p.brandName}" data-copy-url="${p.registrationUrl}">复制 ${p.couponCode}</button>` : ''}
+                <a href="${p.registrationUrl}" target="_blank" rel="nofollow sponsored noopener" class="btn btn-ice btn-sm">去核价 ↗</a>
+              </td>
+            </tr>`
+          )
+          .join('');
+      }
+      mBudget?.addEventListener('input', renderMatcher);
+      mTraffic?.addEventListener('input', renderMatcher);
+      mCycle?.addEventListener('change', renderMatcher);
+      mSort?.addEventListener('change', renderMatcher);
+      renderMatcher();
+
+      // Tool 1: Coupon Search
+      const t1Input = document.getElementById('t1-input');
+      const t1Results = document.getElementById('t1-results');
+
+      function renderT1() {
+        const q = (t1Input?.value || '').trim().toLowerCase();
+        const matches = clientCoupons.filter((c) => {
+          if (!q) return c.status === 'ACTIVE';
+          return (
+            c.brandName.toLowerCase().includes(q) ||
+            (c.couponCode || '').toLowerCase().includes(q) ||
+            c.lineCategory.toLowerCase().includes(q) ||
+            c.discountLabel.toLowerCase().includes(q)
+          );
+        });
+
+        if (!t1Results) return;
+        if (matches.length === 0) {
+          t1Results.innerHTML = '<div style="padding:14px; color:var(--text-secondary); font-size:0.86rem;">未匹配到相关优惠记录。</div>';
+          return;
+        }
+        t1Results.innerHTML = matches
+          .slice(0, 10)
+          .map(
+            (c) => `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 14px; border-radius:12px; background:rgba(255,255,255,0.03); border:1px solid var(--border-subtle);">
+              <div>
+                <a href="/airport/${c.slug}/" style="font-weight:700; color:var(--text-primary);">${c.brandName}</a>
+                <span class="tag-chip" style="margin-left:6px;">${c.discountLabel}</span>
+                <span class="tag-chip" style="margin-left:4px;">${c.status}</span>
+                <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:3px;">${c.lineCategory} · ${c.paymentCycleZh}</div>
+              </div>
+              <div style="display:flex; gap:6px; align-items:center;">
+                ${
+                  c.couponCode
+                    ? `<button type="button" class="btn btn-gold btn-sm" data-copy-code="${c.couponCode}" data-copy-brand="${c.brandName}">复制 ${c.couponCode}</button>`
+                    : `<a href="/airport/${c.slug}/" class="btn btn-ice btn-sm">详情</a>`
+                }
+              </div>
+            </div>`
+          )
+          .join('');
+      }
+      t1Input?.addEventListener('input', renderT1);
+      renderT1();
+
+      // Tool 2: Discount Calculator
+      const priceEl = document.getElementById('calc-price');
+      const rateEl = document.getElementById('calc-rate');
+      const cycleEl = document.getElementById('calc-cycle');
+      const errEl = document.getElementById('calc-error');
+      const outFinal = document.getElementById('out-final');
+      const outSave = document.getElementById('out-save');
+      const outMonthly = document.getElementById('out-monthly');
+
+      function recalc() {
+        const price = Number(priceEl?.value);
+        const off = Number(rateEl?.value);
+        const months = Number(cycleEl?.value);
+        if (!Number.isFinite(price) || price <= 0 || price > 1000000) {
+          if (errEl) {
+            errEl.style.display = 'block';
+            errEl.textContent = '请输入大于 0 且合理的套餐原价数值（0.01 – 1,000,000）。';
+          }
+          return;
+        }
+        if (errEl) errEl.style.display = 'none';
+        const finalPrice = Math.round(price * ((100 - off) / 100) * 100) / 100;
+        const savings = Math.round((price - finalPrice) * 100) / 100;
+        if (outFinal) outFinal.textContent = `¥${finalPrice.toFixed(2)}`;
+        if (outSave) outSave.textContent = `¥${savings.toFixed(2)}`;
+        if (outMonthly) {
+          outMonthly.textContent =
+            months > 0 ? `¥${(finalPrice / months).toFixed(2)}/月` : '一次性（不折算月均）';
+        }
+      }
+      priceEl?.addEventListener('input', recalc);
+      rateEl?.addEventListener('change', recalc);
+      cycleEl?.addEventListener('change', recalc);
+      recalc();
+
+      // Tool 3: Plan Comparator
+      const cmpSelects = [
+        document.getElementById('cmp-1'),
+        document.getElementById('cmp-2'),
+        document.getElementById('cmp-3'),
+      ];
+      const cmpTbody = document.getElementById('cmp-tbody');
+
+      const optionsHtml = clientPlans
+        .map(
+          (p) =>
+            `<option value="${p.planId}">${p.brandName} · ${p.planName}（${p.billingCycleZh} ¥${p.price} / ${p.trafficGb}GB）</option>`
+        )
+        .join('');
+
+      cmpSelects.forEach((sel, idx) => {
+        if (!sel) return;
+        sel.innerHTML = optionsHtml;
+        if (clientPlans[idx * 3]) sel.value = clientPlans[idx * 3].planId;
+        sel.addEventListener('change', renderCmp);
+      });
+
+      function renderCmp() {
+        if (!cmpTbody) return;
+        const selected = cmpSelects
+          .map((sel) => clientPlans.find((p) => p.planId === sel?.value))
+          .filter(Boolean);
+
+        cmpTbody.innerHTML = selected
+          .map(
+            (p) => `
+            <tr>
+              <td><a href="/airport/${p.slug}/" style="font-weight:700; color:var(--text-primary);">${p.brandName}</a> · ${p.planName}</td>
+              <td>${p.billingCycleZh}</td>
+              <td class="num">${p.trafficGb} GB/月</td>
+              <td class="num">¥${p.price}</td>
+              <td>${p.appliedDiscountOff > 0 ? `<span class="tag-chip tag-chip-gold">-${p.appliedDiscountOff}% (${p.couponCode || '官折'})</span>` : '无码折/排除'}</td>
+              <td class="num" style="color:var(--emerald); font-weight:700;">¥${p.discountedPrice}</td>
+              <td class="num">¥${p.monthlyPriceDiscounted ?? '—'}/月</td>
+              <td class="num" style="color:var(--gold-bright); font-weight:700;">¥${p.costPerGbDiscounted ? p.costPerGbDiscounted.toFixed(3) : '—'}/GB</td>
+            </tr>`
+          )
+          .join('');
+      }
+      renderCmp();
+
+      // Tool 4: Validity Filter
+      const t4Pills = document.getElementById('t4-pills');
+      const t4List = document.getElementById('t4-list');
+
+      function renderT4(mode) {
+        const filtered = clientCoupons.filter((c) => {
+          if (mode === 'active') return c.status === 'ACTIVE';
+          if (mode === 'pending') return c.status === 'PENDING' || c.status === 'UNVERIFIED';
+          if (mode === 'new_user') return c.newUserOnly;
+          if (mode === 'annual') return c.paymentCycle.includes('annual') || c.paymentCycle === 'multi_year';
+          if (mode === 'full_scope') return c.status === 'ACTIVE' && c.fullScope;
+          if (mode === 'partial_scope') return c.status === 'ACTIVE' && !c.fullScope;
+          return true;
+        });
+
+        if (!t4List) return;
+        t4List.innerHTML = filtered
+          .map(
+            (c) => `
+            <div style="padding:16px; border-radius:14px; background:rgba(255,255,255,0.03); border:1px solid var(--border-subtle); display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+              <div>
+                <div style="display:flex; justify-content:space-between; gap:8px;">
+                  <a href="/airport/${c.slug}/" style="font-weight:700; color:var(--text-primary);">${c.brandName}</a>
+                  <span class="tag-chip tag-chip-gold">${c.discountLabel}</span>
+                </div>
+                <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:6px;">
+                  状态：${c.status} · 客观分：${c.score}/100 · ${c.excludedText ? `不含：${c.excludedText}` : '未列排除'}
+                </div>
+              </div>
+              <div style="display:flex; gap:8px;">
+                ${
+                  c.couponCode
+                    ? `<button type="button" class="btn btn-gold btn-sm" data-copy-code="${c.couponCode}" data-copy-brand="${c.brandName}">复制 ${c.couponCode}</button>`
+                    : `<a href="/airport/${c.slug}/" class="btn btn-ice btn-sm">查看规则</a>`
+                }
+                <a href="/airport/${c.slug}/" class="btn btn-ghost btn-sm">详情</a>
+              </div>
+            </div>`
+          )
+          .join('');
+      }
+
+      t4Pills?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-t4]');
+        if (!btn) return;
+        t4Pills.querySelectorAll('button').forEach((b) => {
+          b.classList.remove('btn-gold');
+          b.classList.add('btn-ghost');
+        });
+        btn.classList.remove('btn-ghost');
+        btn.classList.add('btn-gold');
+        renderT4(btn.getAttribute('data-t4'));
+      });
+      renderT4('active');
+
+      // Tool 5: Favorites
+      const favListEl = document.getElementById('fav-list');
+      function renderFavs() {
+        if (!favListEl) return;
+        const ids = window.__getFavBrands ? window.__getFavBrands() : [];
+        if (ids.length === 0) {
+          favListEl.innerHTML =
+            '<div style="padding:18px; border-radius:12px; background:rgba(255,255,255,0.03); color:var(--text-secondary); font-size:0.86rem;">当前收藏夹为空。点击下方或任意品牌卡片上的「☆ 收藏品牌」即可保存在本地浏览器。</div>';
+          return;
+        }
+        favListEl.innerHTML = ids
+          .map((id) => {
+            const b = clientBrands.find((x) => x.brandId === id);
+            if (!b) return '';
+            const c = clientCoupons.find((x) => x.brandId === id);
+            return `
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 14px; border-radius:12px; background:rgba(255,255,255,0.04); border:1px solid var(--border-gold);">
+                <div>
+                  <a href="/airport/${b.slug}/" style="font-weight:700; color:var(--text-primary);">${b.brandName}</a>
+                  <span class="tag-chip" style="margin-left:6px;">${c?.discountLabel || ''}</span>
+                </div>
+                <div style="display:flex; gap:6px;">
+                  ${c?.couponCode ? `<button type="button" class="btn btn-gold btn-sm" data-copy-code="${c.couponCode}" data-copy-brand="${b.brandName}">复制码</button>` : ''}
+                  <button type="button" class="btn btn-ghost btn-sm" data-fav-toggle="${b.brandId}" data-fav-name="${b.brandName}">移除</button>
+                </div>
+              </div>`;
+          })
+          .join('');
+      }
+      window.addEventListener('deal-favorites-updated', renderFavs);
+      renderFavs();
+
+      // Tool 6: Dynamic Ranking
+      const t6Sort = document.getElementById('t6-sort');
+      const t6List = document.getElementById('t6-list');
+
+      function renderT6() {
+        if (!t6List) return;
+        const mode = t6Sort?.value || 'score';
+        const active = clientCoupons.filter((c) => c.status === 'ACTIVE');
+        active.sort((a, b) => {
+          if (mode === 'discount') return (b.discountValue || 0) - (a.discountValue || 0) || b.score - a.score;
+          if (mode === 'price') return (a.discountedPrice || 9999) - (b.discountedPrice || 9999);
+          return b.score - a.score || (b.discountValue || 0) - (a.discountValue || 0);
+        });
+        t6List.innerHTML = active
+          .slice(0, 8)
+          .map(
+            (c, i) => `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:11px 14px; border-radius:12px; background:rgba(255,255,255,0.03); border:1px solid var(--border-subtle);">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span class="num" style="width:24px; height:24px; border-radius:8px; display:grid; place-items:center; background:var(--gold-glow); color:var(--gold-bright); font-weight:800; font-size:0.82rem;">${i + 1}</span>
+                <div>
+                  <a href="/airport/${c.slug}/" style="font-weight:700; color:var(--text-primary);">${c.brandName}</a>
+                  <span style="font-size:0.78rem; color:var(--text-secondary); margin-left:6px;">${c.discountLabel}</span>
+                </div>
+              </div>
+              <div class="num" style="font-size:0.82rem; color:var(--gold-bright); font-weight:700;">
+                ${mode === 'price' && c.discountedPrice ? `¥${c.discountedPrice}` : `${c.score}/100`}
+              </div>
+            </div>`
+          )
+          .join('');
+      }
+      t6Sort?.addEventListener('change', renderT6);
+      renderT6();
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SemanticLinkBox from '../../components/SemanticLinkBox.astro';
+import comparisons from '../../data/comparisons.json';
+import { getBrandById, getCouponsForBrand } from '../../lib/db';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '品牌 1v1 优惠横评中心', url: '/compare/' },
+];
+---
+
+<BaseLayout
+  title="机场品牌 1v1 优惠横评中心｜可信云、大佬云、边缘节点、火萤、神行实算对比 — 机场折扣"
+  description="基于统一 JSON 数据库与客观 100 分评分算法，提供热门专线机场 1v1 优惠码、折后月均、每 GB 成本、客户端与线路架构深度对比。"
+  canonicalPath="/compare/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="container" style="padding-bottom:56px;">
+    <header class="glass-panel-gold" style="padding:26px; margin-bottom:26px;">
+      <div class="section-eyebrow">TIER 3 COMPARISON HUB · DATA-DRIVEN 1v1 VERDICTS</div>
+      <h1 class="section-title" style="font-size:clamp(1.65rem, 3vw, 2.25rem);">热门机场 1v1 优惠与性价比横评中心</h1>
+      <p class="section-subtitle">
+        每组对比均直接从统一套餐与优惠数据库实时核算折后价、名义每 GB 单价与 6 维客观得分，绝不凭空编造优劣。如需自由组合任意 3 档套餐，请打开 <a href="/tools/#tool-comparator">套餐优惠比较器</a>。
+      </p>
+    </header>
+
+    <div class="grid-2">
+      {comparisons.map((cmp) => {
+        const bA = getBrandById(cmp.brandA)!;
+        const bB = getBrandById(cmp.brandB)!;
+        const cA = getCouponsForBrand(cmp.brandA)[0];
+        const cB = getCouponsForBrand(cmp.brandB)[0];
+        return (
+          <a href={`/compare/${cmp.slug}/`} class="glass-panel" style="padding:22px; color:inherit; display:flex; flex-direction:column; gap:10px;">
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <span class="tag-chip tag-chip-gold">{bA.brandName} ({cA?.discountLabel})</span>
+              <span class="tag-chip">VS</span>
+              <span class="tag-chip tag-chip-ice">{bB.brandName} ({cB?.discountLabel})</span>
+            </div>
+            <h2 style="margin:0; font-size:1.14rem; color:var(--text-primary); line-height:1.35;">{cmp.title}</h2>
+            <p style="margin:0; font-size:0.86rem; color:var(--text-secondary); line-height:1.65;">{cmp.answerFirst}</p>
+            <span style="font-size:0.84rem; color:var(--gold-bright); font-weight:700; margin-top:auto;">进入完整数据横评 →</span>
+          </a>
+        );
+      })}
+    </div>
+
+    <SemanticLinkBox
+      links={[
+        { title: '套餐优惠比较器（自由挑选任意 3 档）', href: '/tools/#tool-comparator', description: '将 21 个品牌 152 档套餐中任意 3 档拉入同一张表比算。', tag: '交互工具' },
+        { title: '机场折扣排行榜（客观 100 分全榜）', href: '/airport-discount-ranking/', description: '查看全部 22 条已核验有效优惠的六维得分排行。', tag: '核心排行' },
+        { title: '20元以内月付优惠精选榜', href: '/discount/under-20/', description: '锁定折后 ¥15–¥20 区间的高性价比月付专线。', tag: '预算聚类' },
+      ]}
+    />
+  </section>
+</BaseLayout>

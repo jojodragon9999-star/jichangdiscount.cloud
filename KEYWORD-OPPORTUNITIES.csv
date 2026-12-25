@@ -1,0 +1,6 @@
+opportunityId,clusterName,targetIntent,recommendedAction,targetUrl,priority,evidenceGap
+"OPP-001","神行 yjx888 首单价复核","verify_code","人工确认神行 yjx888 各档适用边界后升级 ACTIVE","/airport/shenxing/","P0","待后台核实首单价"
+"OPP-002","云界线 yjx888 首单价与裁切档位核对","verify_code","核实云界线进阶/专业档流量与首单条件后升级 ACTIVE","/airport/yunjiexian/","P0","源截图裁切待核"
+"OPP-003","大佬云高流量及年付档位补齐","complete_pricing","补充 100GB/150GB 以外月付/年付套餐价格","/airport/dalaoyun/","P1","高流量与年付档位暂缺"
+"OPP-004","节假日节点（春节/618）专题扩展","seasonal_campaign","待品牌公布确切起止日期后创建对应活动追踪","/discount/limited-time/","P2","当前无已公布未来定档"
+"OPP-005","更多头部品牌 1v1 对比页扩展","brand_comparison","根据 GSC 真实查询扩展火萤 vs 暮光、唯兔 vs 一翻云等深度对比","/compare/","P2","待 GSC 真实需求验证"

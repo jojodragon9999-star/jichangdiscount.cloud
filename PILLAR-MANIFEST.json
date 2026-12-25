@@ -1,0 +1,59 @@
+{
+  "generatedAt": "2026-12-25",
+  "pillars": [
+    {
+      "file": "src/content/pillars/airport-coupon.md",
+      "category": "pillar",
+      "canonicalPath": "/airport-coupon/",
+      "title": "机场优惠券大全：优惠码、代金券与长期付款折扣的本质区别",
+      "grade": "S",
+      "topicLevel": "1",
+      "primaryKeyword": "机场优惠券",
+      "hanCount": 3045,
+      "targetMin": 1200,
+      "status": "PASS"
+    },
+    {
+      "file": "src/content/pillars/airport-discount-guide.md",
+      "category": "pillar",
+      "canonicalPath": "/airport-discount-guide/",
+      "title": "机场优惠券怎么用？机场优惠码复制、兑换及失效解决完整教程",
+      "grade": "S+",
+      "topicLevel": "1",
+      "primaryKeyword": "机场优惠码怎么用",
+      "hanCount": 6317,
+      "targetMin": 2500,
+      "status": "PASS"
+    },
+    {
+      "file": "src/content/pillars/airport-discount.md",
+      "category": "pillar",
+      "canonicalPath": "/airport-discount/",
+      "title": "2027机场优惠码大全：机场优惠券、折扣活动及使用方法完整指南",
+      "grade": "S++",
+      "topicLevel": "1",
+      "primaryKeyword": "机场优惠码",
+      "hanCount": 13850,
+      "targetMin": 10000,
+      "status": "PASS"
+    },
+    {
+      "file": "src/content/pillars/airport-promo-code.md",
+      "category": "pillar",
+      "canonicalPath": "/airport-promo-code/",
+      "title": "机场优惠码是真的吗？优惠活动核验方法与消费注意事项",
+      "grade": "S+",
+      "topicLevel": "1",
+      "primaryKeyword": "机场优惠码是真的吗",
+      "hanCount": 6075,
+      "targetMin": 2500,
+      "status": "PASS"
+    }
+  ],
+  "rankingPillar": {
+    "canonicalPath": "/airport-discount-ranking/",
+    "title": "机场折扣排行榜：不同品牌优惠力度、套餐价格及适用条件比较",
+    "grade": "S+",
+    "type": "dynamic_database_pillar"
+  }
+}

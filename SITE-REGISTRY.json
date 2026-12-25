@@ -1,0 +1,21 @@
+{
+  "siteId": "jichangdiscount-cloud",
+  "domain": "jichangdiscount.cloud",
+  "canonicalOrigin": "https://jichangdiscount.cloud",
+  "brandNameZh": "机场折扣",
+  "brandNameEn": "Obsidian Deal Intelligence",
+  "ownerTelegram": "@yzq1529561465",
+  "hosting": "Apache Static Hosting",
+  "framework": "Astro 5 + TypeScript + MDX + Pagefind",
+  "baselineDate": "2026-12-25",
+  "includedBrandCount": 21,
+  "excludedBrandCount": 13,
+  "featuredCommercialBrandId": "kexinyun",
+  "commercialIndependenceRule": "推广佣金、主推标识及合作顺序绝不参与客观折扣评分计算",
+  "indexPolicy": {
+    "defaultMode": "production",
+    "previewModeNoindex": true,
+    "autoSubmitSearchEngines": false,
+    "autoDeploy": false
+  }
+}

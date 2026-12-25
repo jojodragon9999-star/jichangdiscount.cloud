@@ -1,0 +1,2036 @@
+{
+  "generatedAt": "2026-12-25",
+  "schemaVersion": "3.0.0",
+  "counts": {
+    "brands": 21,
+    "plans": 152,
+    "coupons": 24,
+    "protocols": 5,
+    "lineCategories": 10,
+    "regions": 8,
+    "sources": 3,
+    "tools": 7,
+    "totalEntities": 230,
+    "totalRelations": 320
+  },
+  "entities": {
+    "brands": [
+      {
+        "entityId": "BRAND:kexinyun",
+        "name": "可信云",
+        "aliases": [
+          "KexinYun",
+          "可信云机场"
+        ],
+        "canonicalUrl": "/airport/kexinyun/",
+        "lineCategory": "IEPL",
+        "subscriptionSupport": "proprietary_only",
+        "commercialFeatured": true
+      },
+      {
+        "entityId": "BRAND:dalaoyun",
+        "name": "大佬云",
+        "aliases": [
+          "DaLaoYun",
+          "大佬云机场"
+        ],
+        "canonicalUrl": "/airport/dalaoyun/",
+        "lineCategory": "IEPL",
+        "subscriptionSupport": "proprietary_only",
+        "commercialFeatured": false
+      },
+      {
+        "entityId": "BRAND:jijie",
+        "name": "边缘节点（极界）",
+        "aliases": [
+          "极界",
+          "边缘节点",
+          "BianYuan",
+          "JiJie"
+        ],
+        "canonicalUrl": "/airport/jijie/",
+        "lineCategory": "IPLC",
+        "subscriptionSupport": "unknown",
+        "commercialFeatured": false
+      },
+      {
+        "entityId": "BRAND:huoying",
+        "name": "火萤（Firefly）",
+        "aliases": [
+          "Firefly",
+          "火萤",
+          "火萤机场"
+        ],
+        "canonicalUrl": "/airport/huoying/",
+        "lineCategory": "IPLC",
+        "subscriptionSupport": "proprietary_only",
+        "commercialFeatured": false
+      },
+      {
+        "entityId": "BRAND:muguang",
+        "name": "暮光加速",
+        "aliases": [
+          "Twilight",
+          "暮光",
+          "暮光机场"
+        ],
+        "canonicalUrl": "/airport/muguang/",
+        "lineCategory": "BGP+专线",
+        "subscriptionSupport": "proprietary_only",
+        "commercialFeatured": false
+      },
+      {
+        "entityId": "BRAND:weifeng",
+        "name": "微风网络",
+        "aliases": [
+          "BreezeNet",
+          "微风",
+          "微风机场"
+        ],
+        "canonicalUrl": "/airport/weifeng/",
+        "lineCategory": "IEPL",
+        "subscriptionSupport": "proprietary_only",
+        "commercialFeatured": false
+      },
+      {
+        "entityId": "BRAND:feimaoyun",
+        "name": "飞猫云",
+        "aliases": [
+          "FlyCat",
+          "飞猫",
+          "飞猫云机场"
+        ],
+        "canonicalUrl": "/airport/feimaoyun/",
+        "lineCategory": "待核实",
+        "subscriptionSupport": "proprietary_only",
+        "commercialFeatured": false
+      },
+      {
+        "entityId": "BRAND:wuyoulianjie",
+        "name": "无忧链接",
+        "aliases": [
+          "WorryFree",
+          "无忧机场"
+        ],
+        "canonicalUrl": "/airport/wuyoulianjie/",
+        "lineCategory": "待核实",
+        "subscriptionSupport": "proprietary_only",
+        "commercialFeatured": false
+      },
+      {
+        "entityId": "BRAND:shanyue",
+        "name": "闪跃",
+        "aliases": [
+          "FlashLeap",
+          "闪跃机场"
+        ],
+        "canonicalUrl": "/airport/shanyue/",
+        "lineCategory": "IPLC",
+        "subscriptionSupport": "proprietary_only",
+        "commercialFeatured": false
+      },
+      {
+        "entityId": "BRAND:lingmao",
+        "name": "灵猫网络",
+        "aliases": [
+          "灵猫",
+          "Civet",
+          "灵猫机场"
+        ],
+        "canonicalUrl": "/airport/lingmao/",
+        "lineCategory": "中转优化",
+        "subscriptionSupport": "proprietary_only",
+        "commercialFeatured": false
+      },
+      {
+        "entityId": "BRAND:kuajie",
+        "name": "跨界云",
+        "aliases": [
+          "KuajieYun",
+          "跨界机场"
+        ],
+        "canonicalUrl": "/airport/kuajie/",
+        "lineCategory": "专线",
+        "subscriptionSupport": "unknown",
+        "commercialFeatured": false
+      },
+      {
+        "entityId": "BRAND:weitu",
+        "name": "唯兔云",
+        "aliases": [
+          "V2Yun",
+          "Rabbit",
+          "唯兔机场"
+        ],
+        "canonicalUrl": "/airport/weitu/",
+        "lineCategory": "IPLC",
+        "subscriptionSupport": "proprietary_only",
+        "commercialFeatured": false
+      },
+      {
+        "entityId": "BRAND:u1s1",
+        "name": "U1S1",
+        "aliases": [
+          "U1S1机场"
+        ],
+        "canonicalUrl": "/airport/u1s1/",
+        "lineCategory": "IPLC",
+        "subscriptionSupport": "proprietary_only",
+        "commercialFeatured": false
+      },
+      {
+        "entityId": "BRAND:guangsuyun",
+        "name": "光速云",
+        "aliases": [
+          "LightSpeed",
+          "光速云机场"
+        ],
+        "canonicalUrl": "/airport/guangsuyun/",
+        "lineCategory": "IPLC+中转",
+        "subscriptionSupport": "proprietary_only",
+        "commercialFeatured": false
+      },
+      {
+        "entityId": "BRAND:sogoyun",
+        "name": "Sogo云",
+        "aliases": [
+          "SogoYun",
+          "Sogo机场"
+        ],
+        "canonicalUrl": "/airport/sogoyun/",
+        "lineCategory": "IEPL+BGP",
+        "subscriptionSupport": "proprietary_only",
+        "commercialFeatured": false
+      },
+      {
+        "entityId": "BRAND:xingdaomeng",
+        "name": "星岛梦",
+        "aliases": [
+          "XingDaoMeng",
+          "星岛梦机场"
+        ],
+        "canonicalUrl": "/airport/xingdaomeng/",
+        "lineCategory": "IEPL",
+        "subscriptionSupport": "proprietary_only",
+        "commercialFeatured": false
+      },
+      {
+        "entityId": "BRAND:yifanyun",
+        "name": "一翻云",
+        "aliases": [
+          "1FlyYun",
+          "一翻云机场"
+        ],
+        "canonicalUrl": "/airport/yifanyun/",
+        "lineCategory": "IEPL",
+        "subscriptionSupport": "unknown",
+        "commercialFeatured": false
+      },
+      {
+        "entityId": "BRAND:quanqiuyun",
+        "name": "全球云",
+        "aliases": [
+          "GlobalCloud",
+          "全球云机场"
+        ],
+        "canonicalUrl": "/airport/quanqiuyun/",
+        "lineCategory": "IEPL/IPLC",
+        "subscriptionSupport": "proprietary_only",
+        "commercialFeatured": false
+      },
+      {
+        "entityId": "BRAND:yinxingren",
+        "name": "隐形人",
+        "aliases": [
+          "Invisible",
+          "隐形人机场"
+        ],
+        "canonicalUrl": "/airport/yinxingren/",
+        "lineCategory": "IPLC",
+        "subscriptionSupport": "proprietary_only",
+        "commercialFeatured": false
+      },
+      {
+        "entityId": "BRAND:shenxing",
+        "name": "神行",
+        "aliases": [
+          "ShenXing",
+          "神行机场"
+        ],
+        "canonicalUrl": "/airport/shenxing/",
+        "lineCategory": "BGP优化",
+        "subscriptionSupport": "unknown",
+        "commercialFeatured": false
+      },
+      {
+        "entityId": "BRAND:yunjiexian",
+        "name": "云界线",
+        "aliases": [
+          "YunJieXian",
+          "云界线机场"
+        ],
+        "canonicalUrl": "/airport/yunjiexian/",
+        "lineCategory": "IEPL+BGP",
+        "subscriptionSupport": "unknown",
+        "commercialFeatured": false
+      }
+    ],
+    "protocols": [
+      {
+        "entityId": "PROTOCOL:VLESS",
+        "name": "VLESS"
+      },
+      {
+        "entityId": "PROTOCOL:Trojan",
+        "name": "Trojan"
+      },
+      {
+        "entityId": "PROTOCOL:Hysteria 2",
+        "name": "Hysteria 2"
+      },
+      {
+        "entityId": "PROTOCOL:VLESS-Reality",
+        "name": "VLESS-Reality"
+      },
+      {
+        "entityId": "PROTOCOL:Shadowsocks",
+        "name": "Shadowsocks"
+      }
+    ],
+    "lineCategories": [
+      {
+        "entityId": "LINE:IEPL",
+        "name": "IEPL"
+      },
+      {
+        "entityId": "LINE:IPLC",
+        "name": "IPLC"
+      },
+      {
+        "entityId": "LINE:BGP+专线",
+        "name": "BGP+专线"
+      },
+      {
+        "entityId": "LINE:待核实",
+        "name": "待核实"
+      },
+      {
+        "entityId": "LINE:中转优化",
+        "name": "中转优化"
+      },
+      {
+        "entityId": "LINE:专线",
+        "name": "专线"
+      },
+      {
+        "entityId": "LINE:IPLC+中转",
+        "name": "IPLC+中转"
+      },
+      {
+        "entityId": "LINE:IEPL+BGP",
+        "name": "IEPL+BGP"
+      },
+      {
+        "entityId": "LINE:IEPL/IPLC",
+        "name": "IEPL/IPLC"
+      },
+      {
+        "entityId": "LINE:BGP优化",
+        "name": "BGP优化"
+      }
+    ],
+    "regions": [
+      {
+        "entityId": "REGION:香港",
+        "name": "香港"
+      },
+      {
+        "entityId": "REGION:台湾",
+        "name": "台湾"
+      },
+      {
+        "entityId": "REGION:日本",
+        "name": "日本"
+      },
+      {
+        "entityId": "REGION:新加坡",
+        "name": "新加坡"
+      },
+      {
+        "entityId": "REGION:美国",
+        "name": "美国"
+      },
+      {
+        "entityId": "REGION:韩国",
+        "name": "韩国"
+      },
+      {
+        "entityId": "REGION:马来西亚",
+        "name": "马来西亚"
+      },
+      {
+        "entityId": "REGION:欧洲",
+        "name": "欧洲"
+      }
+    ],
+    "sources": [
+      {
+        "entityId": "SOURCE:SRC-KEXIN-01",
+        "evidenceId": "EV-20261225-KEXIN",
+        "title": "主推可信云品牌授权档案（2026-12-25 站长复核更新）",
+        "sourceType": "vendor_reported"
+      },
+      {
+        "entityId": "SOURCE:SRC-BRANDS-V22",
+        "evidenceId": "EV-20261225-V22",
+        "title": "推广机场品牌清单（V2.2 截图整理与站长二次复核）",
+        "sourceType": "user_supplied"
+      },
+      {
+        "entityId": "SOURCE:SRC-CALC-ENGINE-01",
+        "evidenceId": "EV-20261225-CALC",
+        "title": "机场折扣折算与复算脚本（scripts/recalculate-research.mjs）",
+        "sourceType": "calculated"
+      }
+    ],
+    "tools": [
+      {
+        "toolId": "TOOL-MATCHER",
+        "name": "预算+流量一键反选器",
+        "url": "/tools/#tool-matcher"
+      },
+      {
+        "toolId": "TOOL-SEARCH",
+        "name": "优惠码实时搜索器",
+        "url": "/tools/#tool-search"
+      },
+      {
+        "toolId": "TOOL-CALC",
+        "name": "机场折扣计算器",
+        "url": "/tools/#tool-calculator"
+      },
+      {
+        "toolId": "TOOL-CMP",
+        "name": "套餐优惠比较器",
+        "url": "/tools/#tool-comparator"
+      },
+      {
+        "toolId": "TOOL-FILTER",
+        "name": "优惠有效性筛选器",
+        "url": "/tools/#tool-filter"
+      },
+      {
+        "toolId": "TOOL-FAV",
+        "name": "本地优惠收藏夹",
+        "url": "/tools/#favorites"
+      },
+      {
+        "toolId": "TOOL-RANK",
+        "name": "动态优惠排行榜",
+        "url": "/tools/#tool-ranking"
+      }
+    ]
+  },
+  "relations": [
+    {
+      "from": "BRAND:kexinyun",
+      "rel": "HAS_LINE_CATEGORY",
+      "to": "LINE:IEPL"
+    },
+    {
+      "from": "BRAND:kexinyun",
+      "rel": "SUPPORTS_PROTOCOL",
+      "to": "PROTOCOL:VLESS"
+    },
+    {
+      "from": "BRAND:kexinyun",
+      "rel": "VERIFIED_BY_SOURCE",
+      "to": "SOURCE:SRC-KEXIN-01"
+    },
+    {
+      "from": "BRAND:kexinyun",
+      "rel": "VERIFIED_BY_SOURCE",
+      "to": "SOURCE:SRC-BRANDS-V22"
+    },
+    {
+      "from": "BRAND:kexinyun",
+      "rel": "COVERS_REGION",
+      "to": "REGION:香港"
+    },
+    {
+      "from": "BRAND:kexinyun",
+      "rel": "COVERS_REGION",
+      "to": "REGION:台湾"
+    },
+    {
+      "from": "BRAND:kexinyun",
+      "rel": "COVERS_REGION",
+      "to": "REGION:日本"
+    },
+    {
+      "from": "BRAND:kexinyun",
+      "rel": "COVERS_REGION",
+      "to": "REGION:新加坡"
+    },
+    {
+      "from": "BRAND:kexinyun",
+      "rel": "COVERS_REGION",
+      "to": "REGION:美国"
+    },
+    {
+      "from": "BRAND:kexinyun",
+      "rel": "COVERS_REGION",
+      "to": "REGION:马来西亚"
+    },
+    {
+      "from": "BRAND:dalaoyun",
+      "rel": "HAS_LINE_CATEGORY",
+      "to": "LINE:IEPL"
+    },
+    {
+      "from": "BRAND:dalaoyun",
+      "rel": "VERIFIED_BY_SOURCE",
+      "to": "SOURCE:SRC-BRANDS-V22"
+    },
+    {
+      "from": "BRAND:dalaoyun",
+      "rel": "COVERS_REGION",
+      "to": "REGION:香港"
+    },
+    {
+      "from": "BRAND:dalaoyun",
+      "rel": "COVERS_REGION",
+      "to": "REGION:台湾"
+    },
+    {
+      "from": "BRAND:dalaoyun",
+      "rel": "COVERS_REGION",
+      "to": "REGION:日本"
+    },
+    {
+      "from": "BRAND:dalaoyun",
+      "rel": "COVERS_REGION",
+      "to": "REGION:新加坡"
+    },
+    {
+      "from": "BRAND:dalaoyun",
+      "rel": "COVERS_REGION",
+      "to": "REGION:美国"
+    },
+    {
+      "from": "BRAND:dalaoyun",
+      "rel": "COVERS_REGION",
+      "to": "REGION:韩国"
+    },
+    {
+      "from": "BRAND:jijie",
+      "rel": "HAS_LINE_CATEGORY",
+      "to": "LINE:IPLC"
+    },
+    {
+      "from": "BRAND:jijie",
+      "rel": "VERIFIED_BY_SOURCE",
+      "to": "SOURCE:SRC-BRANDS-V22"
+    },
+    {
+      "from": "BRAND:huoying",
+      "rel": "HAS_LINE_CATEGORY",
+      "to": "LINE:IPLC"
+    },
+    {
+      "from": "BRAND:huoying",
+      "rel": "VERIFIED_BY_SOURCE",
+      "to": "SOURCE:SRC-BRANDS-V22"
+    },
+    {
+      "from": "BRAND:huoying",
+      "rel": "COVERS_REGION",
+      "to": "REGION:香港"
+    },
+    {
+      "from": "BRAND:huoying",
+      "rel": "COVERS_REGION",
+      "to": "REGION:日本"
+    },
+    {
+      "from": "BRAND:huoying",
+      "rel": "COVERS_REGION",
+      "to": "REGION:新加坡"
+    },
+    {
+      "from": "BRAND:huoying",
+      "rel": "COVERS_REGION",
+      "to": "REGION:美国"
+    },
+    {
+      "from": "BRAND:muguang",
+      "rel": "HAS_LINE_CATEGORY",
+      "to": "LINE:BGP+专线"
+    },
+    {
+      "from": "BRAND:muguang",
+      "rel": "VERIFIED_BY_SOURCE",
+      "to": "SOURCE:SRC-BRANDS-V22"
+    },
+    {
+      "from": "BRAND:weifeng",
+      "rel": "HAS_LINE_CATEGORY",
+      "to": "LINE:IEPL"
+    },
+    {
+      "from": "BRAND:weifeng",
+      "rel": "SUPPORTS_PROTOCOL",
+      "to": "PROTOCOL:VLESS"
+    },
+    {
+      "from": "BRAND:weifeng",
+      "rel": "VERIFIED_BY_SOURCE",
+      "to": "SOURCE:SRC-BRANDS-V22"
+    },
+    {
+      "from": "BRAND:weifeng",
+      "rel": "COVERS_REGION",
+      "to": "REGION:香港"
+    },
+    {
+      "from": "BRAND:weifeng",
+      "rel": "COVERS_REGION",
+      "to": "REGION:日本"
+    },
+    {
+      "from": "BRAND:weifeng",
+      "rel": "COVERS_REGION",
+      "to": "REGION:新加坡"
+    },
+    {
+      "from": "BRAND:weifeng",
+      "rel": "COVERS_REGION",
+      "to": "REGION:美国"
+    },
+    {
+      "from": "BRAND:feimaoyun",
+      "rel": "HAS_LINE_CATEGORY",
+      "to": "LINE:待核实"
+    },
+    {
+      "from": "BRAND:feimaoyun",
+      "rel": "VERIFIED_BY_SOURCE",
+      "to": "SOURCE:SRC-BRANDS-V22"
+    },
+    {
+      "from": "BRAND:wuyoulianjie",
+      "rel": "HAS_LINE_CATEGORY",
+      "to": "LINE:待核实"
+    },
+    {
+      "from": "BRAND:wuyoulianjie",
+      "rel": "VERIFIED_BY_SOURCE",
+      "to": "SOURCE:SRC-BRANDS-V22"
+    },
+    {
+      "from": "BRAND:wuyoulianjie",
+      "rel": "COVERS_REGION",
+      "to": "REGION:香港"
+    },
+    {
+      "from": "BRAND:wuyoulianjie",
+      "rel": "COVERS_REGION",
+      "to": "REGION:日本"
+    },
+    {
+      "from": "BRAND:wuyoulianjie",
+      "rel": "COVERS_REGION",
+      "to": "REGION:新加坡"
+    },
+    {
+      "from": "BRAND:wuyoulianjie",
+      "rel": "COVERS_REGION",
+      "to": "REGION:美国"
+    },
+    {
+      "from": "BRAND:shanyue",
+      "rel": "HAS_LINE_CATEGORY",
+      "to": "LINE:IPLC"
+    },
+    {
+      "from": "BRAND:shanyue",
+      "rel": "VERIFIED_BY_SOURCE",
+      "to": "SOURCE:SRC-BRANDS-V22"
+    },
+    {
+      "from": "BRAND:shanyue",
+      "rel": "COVERS_REGION",
+      "to": "REGION:香港"
+    },
+    {
+      "from": "BRAND:shanyue",
+      "rel": "COVERS_REGION",
+      "to": "REGION:日本"
+    },
+    {
+      "from": "BRAND:shanyue",
+      "rel": "COVERS_REGION",
+      "to": "REGION:美国"
+    },
+    {
+      "from": "BRAND:lingmao",
+      "rel": "HAS_LINE_CATEGORY",
+      "to": "LINE:中转优化"
+    },
+    {
+      "from": "BRAND:lingmao",
+      "rel": "VERIFIED_BY_SOURCE",
+      "to": "SOURCE:SRC-BRANDS-V22"
+    },
+    {
+      "from": "BRAND:lingmao",
+      "rel": "COVERS_REGION",
+      "to": "REGION:香港"
+    },
+    {
+      "from": "BRAND:lingmao",
+      "rel": "COVERS_REGION",
+      "to": "REGION:台湾"
+    },
+    {
+      "from": "BRAND:lingmao",
+      "rel": "COVERS_REGION",
+      "to": "REGION:日本"
+    },
+    {
+      "from": "BRAND:lingmao",
+      "rel": "COVERS_REGION",
+      "to": "REGION:新加坡"
+    },
+    {
+      "from": "BRAND:lingmao",
+      "rel": "COVERS_REGION",
+      "to": "REGION:美国"
+    },
+    {
+      "from": "BRAND:kuajie",
+      "rel": "HAS_LINE_CATEGORY",
+      "to": "LINE:专线"
+    },
+    {
+      "from": "BRAND:kuajie",
+      "rel": "VERIFIED_BY_SOURCE",
+      "to": "SOURCE:SRC-BRANDS-V22"
+    },
+    {
+      "from": "BRAND:weitu",
+      "rel": "HAS_LINE_CATEGORY",
+      "to": "LINE:IPLC"
+    },
+    {
+      "from": "BRAND:weitu",
+      "rel": "SUPPORTS_PROTOCOL",
+      "to": "PROTOCOL:Trojan"
+    },
+    {
+      "from": "BRAND:weitu",
+      "rel": "VERIFIED_BY_SOURCE",
+      "to": "SOURCE:SRC-BRANDS-V22"
+    },
+    {
+      "from": "BRAND:u1s1",
+      "rel": "HAS_LINE_CATEGORY",
+      "to": "LINE:IPLC"
+    },
+    {
+      "from": "BRAND:u1s1",
+      "rel": "VERIFIED_BY_SOURCE",
+      "to": "SOURCE:SRC-BRANDS-V22"
+    },
+    {
+      "from": "BRAND:guangsuyun",
+      "rel": "HAS_LINE_CATEGORY",
+      "to": "LINE:IPLC+中转"
+    },
+    {
+      "from": "BRAND:guangsuyun",
+      "rel": "VERIFIED_BY_SOURCE",
+      "to": "SOURCE:SRC-BRANDS-V22"
+    },
+    {
+      "from": "BRAND:guangsuyun",
+      "rel": "COVERS_REGION",
+      "to": "REGION:香港"
+    },
+    {
+      "from": "BRAND:guangsuyun",
+      "rel": "COVERS_REGION",
+      "to": "REGION:日本"
+    },
+    {
+      "from": "BRAND:sogoyun",
+      "rel": "HAS_LINE_CATEGORY",
+      "to": "LINE:IEPL+BGP"
+    },
+    {
+      "from": "BRAND:sogoyun",
+      "rel": "SUPPORTS_PROTOCOL",
+      "to": "PROTOCOL:VLESS"
+    },
+    {
+      "from": "BRAND:sogoyun",
+      "rel": "VERIFIED_BY_SOURCE",
+      "to": "SOURCE:SRC-BRANDS-V22"
+    },
+    {
+      "from": "BRAND:sogoyun",
+      "rel": "COVERS_REGION",
+      "to": "REGION:香港"
+    },
+    {
+      "from": "BRAND:sogoyun",
+      "rel": "COVERS_REGION",
+      "to": "REGION:台湾"
+    },
+    {
+      "from": "BRAND:sogoyun",
+      "rel": "COVERS_REGION",
+      "to": "REGION:日本"
+    },
+    {
+      "from": "BRAND:sogoyun",
+      "rel": "COVERS_REGION",
+      "to": "REGION:新加坡"
+    },
+    {
+      "from": "BRAND:sogoyun",
+      "rel": "COVERS_REGION",
+      "to": "REGION:美国"
+    },
+    {
+      "from": "BRAND:sogoyun",
+      "rel": "COVERS_REGION",
+      "to": "REGION:韩国"
+    },
+    {
+      "from": "BRAND:xingdaomeng",
+      "rel": "HAS_LINE_CATEGORY",
+      "to": "LINE:IEPL"
+    },
+    {
+      "from": "BRAND:xingdaomeng",
+      "rel": "SUPPORTS_PROTOCOL",
+      "to": "PROTOCOL:Trojan"
+    },
+    {
+      "from": "BRAND:xingdaomeng",
+      "rel": "VERIFIED_BY_SOURCE",
+      "to": "SOURCE:SRC-BRANDS-V22"
+    },
+    {
+      "from": "BRAND:xingdaomeng",
+      "rel": "COVERS_REGION",
+      "to": "REGION:香港"
+    },
+    {
+      "from": "BRAND:xingdaomeng",
+      "rel": "COVERS_REGION",
+      "to": "REGION:台湾"
+    },
+    {
+      "from": "BRAND:xingdaomeng",
+      "rel": "COVERS_REGION",
+      "to": "REGION:日本"
+    },
+    {
+      "from": "BRAND:xingdaomeng",
+      "rel": "COVERS_REGION",
+      "to": "REGION:新加坡"
+    },
+    {
+      "from": "BRAND:xingdaomeng",
+      "rel": "COVERS_REGION",
+      "to": "REGION:美国"
+    },
+    {
+      "from": "BRAND:xingdaomeng",
+      "rel": "COVERS_REGION",
+      "to": "REGION:韩国"
+    },
+    {
+      "from": "BRAND:yifanyun",
+      "rel": "HAS_LINE_CATEGORY",
+      "to": "LINE:IEPL"
+    },
+    {
+      "from": "BRAND:yifanyun",
+      "rel": "SUPPORTS_PROTOCOL",
+      "to": "PROTOCOL:Hysteria 2"
+    },
+    {
+      "from": "BRAND:yifanyun",
+      "rel": "SUPPORTS_PROTOCOL",
+      "to": "PROTOCOL:VLESS-Reality"
+    },
+    {
+      "from": "BRAND:yifanyun",
+      "rel": "SUPPORTS_PROTOCOL",
+      "to": "PROTOCOL:Shadowsocks"
+    },
+    {
+      "from": "BRAND:yifanyun",
+      "rel": "VERIFIED_BY_SOURCE",
+      "to": "SOURCE:SRC-BRANDS-V22"
+    },
+    {
+      "from": "BRAND:yifanyun",
+      "rel": "COVERS_REGION",
+      "to": "REGION:香港"
+    },
+    {
+      "from": "BRAND:yifanyun",
+      "rel": "COVERS_REGION",
+      "to": "REGION:台湾"
+    },
+    {
+      "from": "BRAND:yifanyun",
+      "rel": "COVERS_REGION",
+      "to": "REGION:日本"
+    },
+    {
+      "from": "BRAND:yifanyun",
+      "rel": "COVERS_REGION",
+      "to": "REGION:新加坡"
+    },
+    {
+      "from": "BRAND:yifanyun",
+      "rel": "COVERS_REGION",
+      "to": "REGION:美国"
+    },
+    {
+      "from": "BRAND:quanqiuyun",
+      "rel": "HAS_LINE_CATEGORY",
+      "to": "LINE:IEPL/IPLC"
+    },
+    {
+      "from": "BRAND:quanqiuyun",
+      "rel": "SUPPORTS_PROTOCOL",
+      "to": "PROTOCOL:Trojan"
+    },
+    {
+      "from": "BRAND:quanqiuyun",
+      "rel": "SUPPORTS_PROTOCOL",
+      "to": "PROTOCOL:Shadowsocks"
+    },
+    {
+      "from": "BRAND:quanqiuyun",
+      "rel": "VERIFIED_BY_SOURCE",
+      "to": "SOURCE:SRC-BRANDS-V22"
+    },
+    {
+      "from": "BRAND:yinxingren",
+      "rel": "HAS_LINE_CATEGORY",
+      "to": "LINE:IPLC"
+    },
+    {
+      "from": "BRAND:yinxingren",
+      "rel": "VERIFIED_BY_SOURCE",
+      "to": "SOURCE:SRC-BRANDS-V22"
+    },
+    {
+      "from": "BRAND:yinxingren",
+      "rel": "COVERS_REGION",
+      "to": "REGION:香港"
+    },
+    {
+      "from": "BRAND:yinxingren",
+      "rel": "COVERS_REGION",
+      "to": "REGION:台湾"
+    },
+    {
+      "from": "BRAND:yinxingren",
+      "rel": "COVERS_REGION",
+      "to": "REGION:日本"
+    },
+    {
+      "from": "BRAND:yinxingren",
+      "rel": "COVERS_REGION",
+      "to": "REGION:新加坡"
+    },
+    {
+      "from": "BRAND:yinxingren",
+      "rel": "COVERS_REGION",
+      "to": "REGION:美国"
+    },
+    {
+      "from": "BRAND:shenxing",
+      "rel": "HAS_LINE_CATEGORY",
+      "to": "LINE:BGP优化"
+    },
+    {
+      "from": "BRAND:shenxing",
+      "rel": "SUPPORTS_PROTOCOL",
+      "to": "PROTOCOL:VLESS"
+    },
+    {
+      "from": "BRAND:shenxing",
+      "rel": "VERIFIED_BY_SOURCE",
+      "to": "SOURCE:SRC-BRANDS-V22"
+    },
+    {
+      "from": "BRAND:shenxing",
+      "rel": "COVERS_REGION",
+      "to": "REGION:香港"
+    },
+    {
+      "from": "BRAND:shenxing",
+      "rel": "COVERS_REGION",
+      "to": "REGION:台湾"
+    },
+    {
+      "from": "BRAND:shenxing",
+      "rel": "COVERS_REGION",
+      "to": "REGION:日本"
+    },
+    {
+      "from": "BRAND:shenxing",
+      "rel": "COVERS_REGION",
+      "to": "REGION:新加坡"
+    },
+    {
+      "from": "BRAND:yunjiexian",
+      "rel": "HAS_LINE_CATEGORY",
+      "to": "LINE:IEPL+BGP"
+    },
+    {
+      "from": "BRAND:yunjiexian",
+      "rel": "VERIFIED_BY_SOURCE",
+      "to": "SOURCE:SRC-BRANDS-V22"
+    },
+    {
+      "from": "BRAND:yunjiexian",
+      "rel": "COVERS_REGION",
+      "to": "REGION:香港"
+    },
+    {
+      "from": "BRAND:yunjiexian",
+      "rel": "COVERS_REGION",
+      "to": "REGION:台湾"
+    },
+    {
+      "from": "BRAND:yunjiexian",
+      "rel": "COVERS_REGION",
+      "to": "REGION:日本"
+    },
+    {
+      "from": "BRAND:yunjiexian",
+      "rel": "COVERS_REGION",
+      "to": "REGION:新加坡"
+    },
+    {
+      "from": "BRAND:yunjiexian",
+      "rel": "COVERS_REGION",
+      "to": "REGION:美国"
+    },
+    {
+      "from": "BRAND:yunjiexian",
+      "rel": "COVERS_REGION",
+      "to": "REGION:欧洲"
+    },
+    {
+      "from": "BRAND:kexinyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:kexinyun-annual-60"
+    },
+    {
+      "from": "BRAND:kexinyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:kexinyun-basic-150"
+    },
+    {
+      "from": "BRAND:kexinyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:kexinyun-standard-300"
+    },
+    {
+      "from": "BRAND:kexinyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:kexinyun-pro-600"
+    },
+    {
+      "from": "BRAND:kexinyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:kexinyun-ultimate-1200"
+    },
+    {
+      "from": "BRAND:kexinyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:kexinyun-onetime-50"
+    },
+    {
+      "from": "BRAND:huoying",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:huoying-annual-60"
+    },
+    {
+      "from": "BRAND:huoying",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:huoying-lite-150"
+    },
+    {
+      "from": "BRAND:huoying",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:huoying-plus-300"
+    },
+    {
+      "from": "BRAND:huoying",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:huoying-blaze-600"
+    },
+    {
+      "from": "BRAND:huoying",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:huoying-nova-1000"
+    },
+    {
+      "from": "BRAND:huoying",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:huoying-onetime-100"
+    },
+    {
+      "from": "BRAND:weifeng",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:weifeng-annual-100"
+    },
+    {
+      "from": "BRAND:weifeng",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:weifeng-riding-200"
+    },
+    {
+      "from": "BRAND:weifeng",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:weifeng-breaking-500"
+    },
+    {
+      "from": "BRAND:weifeng",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:weifeng-mastery-1200"
+    },
+    {
+      "from": "BRAND:weifeng",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:weifeng-onetime-270"
+    },
+    {
+      "from": "BRAND:weifeng",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:weifeng-onetime-570"
+    },
+    {
+      "from": "BRAND:wuyoulianjie",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:wuyou-annual-40"
+    },
+    {
+      "from": "BRAND:wuyoulianjie",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:wuyou-shuxin-100"
+    },
+    {
+      "from": "BRAND:wuyoulianjie",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:wuyou-shengxin-200"
+    },
+    {
+      "from": "BRAND:wuyoulianjie",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:wuyou-suixin-500"
+    },
+    {
+      "from": "BRAND:wuyoulianjie",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:wuyou-wangyou-1000"
+    },
+    {
+      "from": "BRAND:wuyoulianjie",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:wuyou-onetime-100"
+    },
+    {
+      "from": "BRAND:wuyoulianjie",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:wuyou-onetime-300"
+    },
+    {
+      "from": "BRAND:shanyue",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:shanyue-annual-60"
+    },
+    {
+      "from": "BRAND:shanyue",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:shanyue-flicken-150"
+    },
+    {
+      "from": "BRAND:shanyue",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:shanyue-leap-300"
+    },
+    {
+      "from": "BRAND:shanyue",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:shanyue-teleport-600"
+    },
+    {
+      "from": "BRAND:shanyue",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:shanyue-warp-1000"
+    },
+    {
+      "from": "BRAND:lingmao",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:lingmao-annual-45"
+    },
+    {
+      "from": "BRAND:lingmao",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:lingmao-annual-150"
+    },
+    {
+      "from": "BRAND:lingmao",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:lingmao-annual-300"
+    },
+    {
+      "from": "BRAND:lingmao",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:lingmao-quarter-300"
+    },
+    {
+      "from": "BRAND:lingmao",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:lingmao-month-150"
+    },
+    {
+      "from": "BRAND:lingmao",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:lingmao-month-300"
+    },
+    {
+      "from": "BRAND:kuajie",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:kuajie-annual-60"
+    },
+    {
+      "from": "BRAND:kuajie",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:kuajie-lite-120"
+    },
+    {
+      "from": "BRAND:kuajie",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:kuajie-leap-330"
+    },
+    {
+      "from": "BRAND:kuajie",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:kuajie-soar-830"
+    },
+    {
+      "from": "BRAND:kuajie",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:kuajie-infinity-1500"
+    },
+    {
+      "from": "BRAND:feimaoyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:feimaoyun-annual-50"
+    },
+    {
+      "from": "BRAND:feimaoyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:feimaoyun-basic-150"
+    },
+    {
+      "from": "BRAND:feimaoyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:feimaoyun-star-300"
+    },
+    {
+      "from": "BRAND:feimaoyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:feimaoyun-galaxy-600"
+    },
+    {
+      "from": "BRAND:feimaoyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:feimaoyun-pro-1000"
+    },
+    {
+      "from": "BRAND:feimaoyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:feimaoyun-onetime-1000"
+    },
+    {
+      "from": "BRAND:feimaoyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:feimaoyun-custom-500"
+    },
+    {
+      "from": "BRAND:weitu",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:weitu-annual-pro-15"
+    },
+    {
+      "from": "BRAND:weitu",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:weitu-annual-limit-45"
+    },
+    {
+      "from": "BRAND:weitu",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:weitu-holiday-100"
+    },
+    {
+      "from": "BRAND:weitu",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:weitu-normal-150"
+    },
+    {
+      "from": "BRAND:weitu",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:weitu-plus-200"
+    },
+    {
+      "from": "BRAND:weitu",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:weitu-pro-500"
+    },
+    {
+      "from": "BRAND:weitu",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:weitu-ultra-1000"
+    },
+    {
+      "from": "BRAND:weitu",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:weitu-onetime-100"
+    },
+    {
+      "from": "BRAND:weitu",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:weitu-onetime-200"
+    },
+    {
+      "from": "BRAND:weitu",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:weitu-onetime-500"
+    },
+    {
+      "from": "BRAND:u1s1",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:u1s1-annual-60"
+    },
+    {
+      "from": "BRAND:u1s1",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:u1s1-m120"
+    },
+    {
+      "from": "BRAND:u1s1",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:u1s1-m300"
+    },
+    {
+      "from": "BRAND:u1s1",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:u1s1-m700"
+    },
+    {
+      "from": "BRAND:u1s1",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:u1s1-m1500"
+    },
+    {
+      "from": "BRAND:guangsuyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:guangsuyun-annual-59"
+    },
+    {
+      "from": "BRAND:guangsuyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:guangsuyun-m138"
+    },
+    {
+      "from": "BRAND:guangsuyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:guangsuyun-m220"
+    },
+    {
+      "from": "BRAND:guangsuyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:guangsuyun-m450"
+    },
+    {
+      "from": "BRAND:guangsuyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:guangsuyun-m900"
+    },
+    {
+      "from": "BRAND:guangsuyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:guangsuyun-onetime-1000"
+    },
+    {
+      "from": "BRAND:guangsuyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:guangsuyun-custom-500"
+    },
+    {
+      "from": "BRAND:sogoyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:sogoyun-annual-60"
+    },
+    {
+      "from": "BRAND:sogoyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:sogoyun-m150"
+    },
+    {
+      "from": "BRAND:sogoyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:sogoyun-m350"
+    },
+    {
+      "from": "BRAND:sogoyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:sogoyun-m550"
+    },
+    {
+      "from": "BRAND:sogoyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:sogoyun-m1100"
+    },
+    {
+      "from": "BRAND:sogoyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:sogoyun-o120"
+    },
+    {
+      "from": "BRAND:sogoyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:sogoyun-o250"
+    },
+    {
+      "from": "BRAND:sogoyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:sogoyun-o500"
+    },
+    {
+      "from": "BRAND:sogoyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:sogoyun-o1000"
+    },
+    {
+      "from": "BRAND:xingdaomeng",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:xingdaomeng-annual-60"
+    },
+    {
+      "from": "BRAND:xingdaomeng",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:xingdaomeng-m150"
+    },
+    {
+      "from": "BRAND:xingdaomeng",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:xingdaomeng-m300"
+    },
+    {
+      "from": "BRAND:xingdaomeng",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:xingdaomeng-m500"
+    },
+    {
+      "from": "BRAND:xingdaomeng",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:xingdaomeng-m1000"
+    },
+    {
+      "from": "BRAND:xingdaomeng",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:xingdaomeng-o100"
+    },
+    {
+      "from": "BRAND:xingdaomeng",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:xingdaomeng-o300"
+    },
+    {
+      "from": "BRAND:xingdaomeng",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:xingdaomeng-o1000"
+    },
+    {
+      "from": "BRAND:yifanyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:yifanyun-annual-60"
+    },
+    {
+      "from": "BRAND:yifanyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:yifanyun-m150"
+    },
+    {
+      "from": "BRAND:yifanyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:yifanyun-m350"
+    },
+    {
+      "from": "BRAND:yifanyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:yifanyun-m600"
+    },
+    {
+      "from": "BRAND:yifanyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:yifanyun-m1200"
+    },
+    {
+      "from": "BRAND:muguang",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:muguang-m120"
+    },
+    {
+      "from": "BRAND:muguang",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:muguang-m240"
+    },
+    {
+      "from": "BRAND:muguang",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:muguang-m700"
+    },
+    {
+      "from": "BRAND:muguang",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:muguang-m1500"
+    },
+    {
+      "from": "BRAND:muguang",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:muguang-annual-70"
+    },
+    {
+      "from": "BRAND:muguang",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:muguang-o150"
+    },
+    {
+      "from": "BRAND:muguang",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:muguang-o400"
+    },
+    {
+      "from": "BRAND:muguang",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:muguang-o800"
+    },
+    {
+      "from": "BRAND:muguang",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:muguang-custom-500"
+    },
+    {
+      "from": "BRAND:quanqiuyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:quanqiuyun-annual-59"
+    },
+    {
+      "from": "BRAND:quanqiuyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:quanqiuyun-m120"
+    },
+    {
+      "from": "BRAND:quanqiuyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:quanqiuyun-m300"
+    },
+    {
+      "from": "BRAND:quanqiuyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:quanqiuyun-m700"
+    },
+    {
+      "from": "BRAND:quanqiuyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:quanqiuyun-m1500"
+    },
+    {
+      "from": "BRAND:quanqiuyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:quanqiuyun-o100"
+    },
+    {
+      "from": "BRAND:quanqiuyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:quanqiuyun-o400"
+    },
+    {
+      "from": "BRAND:quanqiuyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:quanqiuyun-o800"
+    },
+    {
+      "from": "BRAND:quanqiuyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:quanqiuyun-custom-500"
+    },
+    {
+      "from": "BRAND:yinxingren",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:yinxingren-annual-80"
+    },
+    {
+      "from": "BRAND:yinxingren",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:yinxingren-m144"
+    },
+    {
+      "from": "BRAND:yinxingren",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:yinxingren-m360"
+    },
+    {
+      "from": "BRAND:yinxingren",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:yinxingren-m750"
+    },
+    {
+      "from": "BRAND:yinxingren",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:yinxingren-m1600"
+    },
+    {
+      "from": "BRAND:yinxingren",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:yinxingren-custom-500"
+    },
+    {
+      "from": "BRAND:yinxingren",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:yinxingren-o160"
+    },
+    {
+      "from": "BRAND:yinxingren",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:yinxingren-o420"
+    },
+    {
+      "from": "BRAND:yinxingren",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:yinxingren-o1000"
+    },
+    {
+      "from": "BRAND:dalaoyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:dalaoyun-m100"
+    },
+    {
+      "from": "BRAND:dalaoyun",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:dalaoyun-m150"
+    },
+    {
+      "from": "BRAND:shenxing",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:shenxing-m100"
+    },
+    {
+      "from": "BRAND:shenxing",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:shenxing-a100"
+    },
+    {
+      "from": "BRAND:shenxing",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:shenxing-m150"
+    },
+    {
+      "from": "BRAND:shenxing",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:shenxing-a150"
+    },
+    {
+      "from": "BRAND:shenxing",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:shenxing-m300"
+    },
+    {
+      "from": "BRAND:shenxing",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:shenxing-a300"
+    },
+    {
+      "from": "BRAND:shenxing",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:shenxing-m666"
+    },
+    {
+      "from": "BRAND:shenxing",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:shenxing-a666"
+    },
+    {
+      "from": "BRAND:shenxing",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:shenxing-m1000"
+    },
+    {
+      "from": "BRAND:shenxing",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:shenxing-annual-60"
+    },
+    {
+      "from": "BRAND:yunjiexian",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:yunjiexian-annual-60"
+    },
+    {
+      "from": "BRAND:yunjiexian",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:yunjiexian-m100"
+    },
+    {
+      "from": "BRAND:yunjiexian",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:yunjiexian-m150"
+    },
+    {
+      "from": "BRAND:yunjiexian",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:yunjiexian-m300"
+    },
+    {
+      "from": "BRAND:yunjiexian",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:yunjiexian-m520"
+    },
+    {
+      "from": "BRAND:yunjiexian",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:yunjiexian-o50"
+    },
+    {
+      "from": "BRAND:yunjiexian",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:yunjiexian-o100"
+    },
+    {
+      "from": "BRAND:yunjiexian",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:yunjiexian-o200"
+    },
+    {
+      "from": "BRAND:yunjiexian",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:yunjiexian-o400"
+    },
+    {
+      "from": "BRAND:yunjiexian",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:yunjiexian-o800"
+    },
+    {
+      "from": "BRAND:yunjiexian",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:yunjiexian-custom-500"
+    },
+    {
+      "from": "BRAND:jijie",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:jijie-trial-50"
+    },
+    {
+      "from": "BRAND:jijie",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:jijie-std-120"
+    },
+    {
+      "from": "BRAND:jijie",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:jijie-vip-200"
+    },
+    {
+      "from": "BRAND:jijie",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:jijie-plus-250"
+    },
+    {
+      "from": "BRAND:jijie",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:jijie-pro-499"
+    },
+    {
+      "from": "BRAND:jijie",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:jijie-max-1000"
+    },
+    {
+      "from": "BRAND:jijie",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:jijie-annual-45"
+    },
+    {
+      "from": "BRAND:jijie",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:jijie-o200"
+    },
+    {
+      "from": "BRAND:jijie",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:jijie-o450"
+    },
+    {
+      "from": "BRAND:jijie",
+      "rel": "OFFERS_PLAN",
+      "to": "PLAN:jijie-ent-500"
+    },
+    {
+      "from": "BRAND:dalaoyun",
+      "rel": "PROVIDES_COUPON",
+      "to": "COUPON:CPN-DALAOYUN-DLY88"
+    },
+    {
+      "from": "COUPON:CPN-DALAOYUN-DLY88",
+      "rel": "BACKED_BY_EVIDENCE",
+      "to": "EVIDENCE:EV-20261225-V22"
+    },
+    {
+      "from": "BRAND:jijie",
+      "rel": "PROVIDES_COUPON",
+      "to": "COUPON:CPN-JIJIE-CYCLE-LONGTERM"
+    },
+    {
+      "from": "COUPON:CPN-JIJIE-CYCLE-LONGTERM",
+      "rel": "BACKED_BY_EVIDENCE",
+      "to": "EVIDENCE:EV-20261225-V22"
+    },
+    {
+      "from": "BRAND:jijie",
+      "rel": "PROVIDES_COUPON",
+      "to": "COUPON:CPN-JIJIE-BY668"
+    },
+    {
+      "from": "COUPON:CPN-JIJIE-BY668",
+      "rel": "BACKED_BY_EVIDENCE",
+      "to": "EVIDENCE:EV-20261225-V22"
+    },
+    {
+      "from": "BRAND:jijie",
+      "rel": "PROVIDES_COUPON",
+      "to": "COUPON:CPN-JIJIE-XK808"
+    },
+    {
+      "from": "COUPON:CPN-JIJIE-XK808",
+      "rel": "BACKED_BY_EVIDENCE",
+      "to": "EVIDENCE:EV-20261225-V22"
+    },
+    {
+      "from": "BRAND:huoying",
+      "rel": "PROVIDES_COUPON",
+      "to": "COUPON:CPN-HUOYING-FIREFLY"
+    },
+    {
+      "from": "COUPON:CPN-HUOYING-FIREFLY",
+      "rel": "BACKED_BY_EVIDENCE",
+      "to": "EVIDENCE:EV-20261225-V22"
+    },
+    {
+      "from": "BRAND:muguang",
+      "rel": "PROVIDES_COUPON",
+      "to": "COUPON:CPN-MUGUANG-MM88"
+    },
+    {
+      "from": "COUPON:CPN-MUGUANG-MM88",
+      "rel": "BACKED_BY_EVIDENCE",
+      "to": "EVIDENCE:EV-20261225-V22"
+    },
+    {
+      "from": "BRAND:lingmao",
+      "rel": "PROVIDES_COUPON",
+      "to": "COUPON:CPN-LINGMAO-LINGMAO"
+    },
+    {
+      "from": "COUPON:CPN-LINGMAO-LINGMAO",
+      "rel": "BACKED_BY_EVIDENCE",
+      "to": "EVIDENCE:EV-20261225-V22"
+    },
+    {
+      "from": "BRAND:wuyoulianjie",
+      "rel": "PROVIDES_COUPON",
+      "to": "COUPON:CPN-WUYOU-WUYOU666"
+    },
+    {
+      "from": "COUPON:CPN-WUYOU-WUYOU666",
+      "rel": "BACKED_BY_EVIDENCE",
+      "to": "EVIDENCE:EV-20261225-V22"
+    },
+    {
+      "from": "BRAND:shanyue",
+      "rel": "PROVIDES_COUPON",
+      "to": "COUPON:CPN-SHANYUE-SHANYUE"
+    },
+    {
+      "from": "COUPON:CPN-SHANYUE-SHANYUE",
+      "rel": "BACKED_BY_EVIDENCE",
+      "to": "EVIDENCE:EV-20261225-V22"
+    },
+    {
+      "from": "BRAND:kuajie",
+      "rel": "PROVIDES_COUPON",
+      "to": "COUPON:CPN-KUAJIE-KUAJIE"
+    },
+    {
+      "from": "COUPON:CPN-KUAJIE-KUAJIE",
+      "rel": "BACKED_BY_EVIDENCE",
+      "to": "EVIDENCE:EV-20261225-V22"
+    },
+    {
+      "from": "BRAND:feimaoyun",
+      "rel": "PROVIDES_COUPON",
+      "to": "COUPON:CPN-FEIMAOYUN-FLYCATESS"
+    },
+    {
+      "from": "COUPON:CPN-FEIMAOYUN-FLYCATESS",
+      "rel": "BACKED_BY_EVIDENCE",
+      "to": "EVIDENCE:EV-20261225-V22"
+    },
+    {
+      "from": "BRAND:u1s1",
+      "rel": "PROVIDES_COUPON",
+      "to": "COUPON:CPN-U1S1-U1S1"
+    },
+    {
+      "from": "COUPON:CPN-U1S1-U1S1",
+      "rel": "BACKED_BY_EVIDENCE",
+      "to": "EVIDENCE:EV-20261225-V22"
+    },
+    {
+      "from": "BRAND:quanqiuyun",
+      "rel": "PROVIDES_COUPON",
+      "to": "COUPON:CPN-QUANQIUYUN-988"
+    },
+    {
+      "from": "COUPON:CPN-QUANQIUYUN-988",
+      "rel": "BACKED_BY_EVIDENCE",
+      "to": "EVIDENCE:EV-20261225-V22"
+    },
+    {
+      "from": "BRAND:yinxingren",
+      "rel": "PROVIDES_COUPON",
+      "to": "COUPON:CPN-YINXINGREN-MOONSE"
+    },
+    {
+      "from": "COUPON:CPN-YINXINGREN-MOONSE",
+      "rel": "BACKED_BY_EVIDENCE",
+      "to": "EVIDENCE:EV-20261225-V22"
+    },
+    {
+      "from": "BRAND:shenxing",
+      "rel": "PROVIDES_COUPON",
+      "to": "COUPON:CPN-SHENXING-CYCLE-OFFICIAL"
+    },
+    {
+      "from": "COUPON:CPN-SHENXING-CYCLE-OFFICIAL",
+      "rel": "BACKED_BY_EVIDENCE",
+      "to": "EVIDENCE:EV-20261225-V22"
+    },
+    {
+      "from": "BRAND:weifeng",
+      "rel": "PROVIDES_COUPON",
+      "to": "COUPON:CPN-WEIFENG-WEIFENGSE"
+    },
+    {
+      "from": "COUPON:CPN-WEIFENG-WEIFENGSE",
+      "rel": "BACKED_BY_EVIDENCE",
+      "to": "EVIDENCE:EV-20261225-V22"
+    },
+    {
+      "from": "BRAND:weitu",
+      "rel": "PROVIDES_COUPON",
+      "to": "COUPON:CPN-WEITU-RABBIT"
+    },
+    {
+      "from": "COUPON:CPN-WEITU-RABBIT",
+      "rel": "BACKED_BY_EVIDENCE",
+      "to": "EVIDENCE:EV-20261225-V22"
+    },
+    {
+      "from": "BRAND:xingdaomeng",
+      "rel": "PROVIDES_COUPON",
+      "to": "COUPON:CPN-XINGDAOMENG-NMW88S"
+    },
+    {
+      "from": "COUPON:CPN-XINGDAOMENG-NMW88S",
+      "rel": "BACKED_BY_EVIDENCE",
+      "to": "EVIDENCE:EV-20261225-V22"
+    },
+    {
+      "from": "BRAND:yifanyun",
+      "rel": "PROVIDES_COUPON",
+      "to": "COUPON:CPN-YIFANYUN-1FLYYUN"
+    },
+    {
+      "from": "COUPON:CPN-YIFANYUN-1FLYYUN",
+      "rel": "BACKED_BY_EVIDENCE",
+      "to": "EVIDENCE:EV-20261225-V22"
+    },
+    {
+      "from": "BRAND:kexinyun",
+      "rel": "PROVIDES_COUPON",
+      "to": "COUPON:CPN-KEXINYUN-KEXIN888"
+    },
+    {
+      "from": "COUPON:CPN-KEXINYUN-KEXIN888",
+      "rel": "BACKED_BY_EVIDENCE",
+      "to": "EVIDENCE:EV-20261225-KEXIN"
+    },
+    {
+      "from": "BRAND:guangsuyun",
+      "rel": "PROVIDES_COUPON",
+      "to": "COUPON:CPN-GUANGSUYUN-AMM"
+    },
+    {
+      "from": "COUPON:CPN-GUANGSUYUN-AMM",
+      "rel": "BACKED_BY_EVIDENCE",
+      "to": "EVIDENCE:EV-20261225-V22"
+    },
+    {
+      "from": "BRAND:shenxing",
+      "rel": "PROVIDES_COUPON",
+      "to": "COUPON:CPN-SHENXING-YJX888"
+    },
+    {
+      "from": "COUPON:CPN-SHENXING-YJX888",
+      "rel": "BACKED_BY_EVIDENCE",
+      "to": "EVIDENCE:EV-20261225-V22"
+    },
+    {
+      "from": "BRAND:yunjiexian",
+      "rel": "PROVIDES_COUPON",
+      "to": "COUPON:CPN-YUNJIEXIAN-YJX888"
+    },
+    {
+      "from": "COUPON:CPN-YUNJIEXIAN-YJX888",
+      "rel": "BACKED_BY_EVIDENCE",
+      "to": "EVIDENCE:EV-20261225-V22"
+    },
+    {
+      "from": "BRAND:sogoyun",
+      "rel": "PROVIDES_COUPON",
+      "to": "COUPON:CPN-SOGOYUN-SOGO10000"
+    },
+    {
+      "from": "COUPON:CPN-SOGOYUN-SOGO10000",
+      "rel": "BACKED_BY_EVIDENCE",
+      "to": "EVIDENCE:EV-20261225-V22"
+    }
+  ]
+}

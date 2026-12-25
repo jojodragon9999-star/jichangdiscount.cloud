@@ -1,0 +1,52 @@
+{
+  "/airport-coupon/": {
+    "sha256Prefix": "66e97040b66626d5",
+    "hanCount": 3045,
+    "file": "src/content/pillars/airport-coupon.md"
+  },
+  "/airport-discount-guide/": {
+    "sha256Prefix": "ec28f53b2fc6a4e4",
+    "hanCount": 6317,
+    "file": "src/content/pillars/airport-discount-guide.md"
+  },
+  "/airport-discount/": {
+    "sha256Prefix": "dbe782482510749b",
+    "hanCount": 13850,
+    "file": "src/content/pillars/airport-discount.md"
+  },
+  "/airport-promo-code/": {
+    "sha256Prefix": "6dc48722e5d65725",
+    "hanCount": 6075,
+    "file": "src/content/pillars/airport-promo-code.md"
+  },
+  "/guides/annual-vs-monthly-cost/": {
+    "sha256Prefix": "1319a0dc00a01bf1",
+    "hanCount": 1038,
+    "file": "src/content/guides/annual-vs-monthly-cost.md"
+  },
+  "/guides/coupon-not-working/": {
+    "sha256Prefix": "01ff5e204c2e8a6a",
+    "hanCount": 1038,
+    "file": "src/content/guides/coupon-not-working.md"
+  },
+  "/guides/iepl-vs-iplc-discount-value/": {
+    "sha256Prefix": "ee2ed545b6329a87",
+    "hanCount": 801,
+    "file": "src/content/guides/iepl-vs-iplc-discount-value.md"
+  },
+  "/guides/one-time-vs-recurring-traffic/": {
+    "sha256Prefix": "3e889ca9e54c7cc6",
+    "hanCount": 957,
+    "file": "src/content/guides/one-time-vs-recurring-traffic.md"
+  },
+  "/guides/proprietary-client-vs-subscription/": {
+    "sha256Prefix": "470b864f06588882",
+    "hanCount": 729,
+    "file": "src/content/guides/proprietary-client-vs-subscription.md"
+  },
+  "/guides/stacking-rules/": {
+    "sha256Prefix": "7a48b1d20964c83b",
+    "hanCount": 1044,
+    "file": "src/content/guides/stacking-rules.md"
+  }
+}

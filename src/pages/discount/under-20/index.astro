@@ -1,0 +1,154 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import DiscountTierBarChart from '../../../components/DiscountTierBarChart.astro';
+import SemanticLinkBox from '../../../components/SemanticLinkBox.astro';
+import { getComparableRecurringPlans } from '../../../lib/db';
+import { buildArticleSchema, buildFaqSchema } from '../../../lib/schema';
+
+const under20Plans = getComparableRecurringPlans()
+  .filter(
+    (r) =>
+      r.plan.billingCycle === 'monthly' &&
+      !r.plan.pricePendingReview &&
+      r.discountedPrice <= 20 &&
+      r.discountedPrice > 0
+  )
+  .sort((a, b) => a.discountedPrice - b.discountedPrice || (a.costPerGbDiscounted ?? 99) - (b.costPerGbDiscounted ?? 99));
+
+const chartData = under20Plans.slice(0, 10).map((r) => ({
+  label: `${r.brand.brandName} · ${r.plan.planName}`,
+  sublabel: `${r.plan.trafficGb}GB/月 · ${r.brand.lineCategory}`,
+  value: r.discountedPrice,
+  unit: ' 元/月',
+  href: `/airport/${r.brand.slug}/`,
+  note: `原价 ¥${r.plan.price}，折后名义单价约 ¥${r.costPerGbDiscounted?.toFixed(3)}/GB`,
+}));
+
+const faqs = [
+  {
+    question: '20 元以内的折后月付机场流量够日常用吗？',
+    answer: `本榜单实测收录的 ${under20Plans.length} 档 20 元以内月付方案中，绝大多数提供 100GB 至 150GB/月流量（如可信云基础版折后 ¥20 享 150GB、一翻云轻享版折后 ¥18 享 150GB、大佬云 150GB 档折后 ¥20），完全满足日常 AI 对话、科研检索与中度流媒体观看。`,
+  },
+  {
+    question: '为什么 20 元以内月付比直接买百元年付小包更适合首次尝鲜？',
+    answer: '因为绝大多数机场虚拟商品不支持退款。先花 15–20 元买单月档实测本地电信/联通/移动晚高峰表现与客户端兼容性，确认流畅后再转年付，能将全部试错风险控制在 20 元以内。',
+  },
+];
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '优惠专题', url: '/airport-discount/' },
+  { name: '20元以内月付优惠精选', url: '/discount/under-20/' },
+];
+---
+
+<BaseLayout
+  title={`20元以内机场优惠套餐精选（${under20Plans.length}档折后实算）｜便宜月付专线推荐 — 机场折扣`}
+  description="严格基于统一数据库复算全部折后月付不超过 20 元的已核验机场套餐，对比原价、优惠码、月流量、线路架构与名义每 GB 单价，助你 20 元内低风险试水专线。"
+  canonicalPath="/discount/under-20/"
+  breadcrumbs={breadcrumbs}
+  schemas={[
+    buildArticleSchema({
+      title: '20元以内机场优惠套餐精选：折后¥15–¥20月付专线实算榜',
+      description: '全库实算折后月实付不超过 20 元的已核验月付套餐横向对比。',
+      url: '/discount/under-20/',
+      datePublished: '2026-12-25',
+      dateModified: '2026-12-25',
+      keywords: ['20元以内机场优惠', '便宜月付机场优惠码', '15元机场折扣', '高性价比月付机场'],
+    }),
+    buildFaqSchema(faqs),
+  ]}
+>
+  <article class="container" style="padding-bottom:56px;">
+    <header class="glass-panel-gold" style="padding:26px; margin-bottom:26px;">
+      <div class="section-eyebrow">TIER 2 BUDGET CLUSTER · UNDER ¥20/MONTH VERIFIED DEALS</div>
+      <h1 class="section-title" style="font-size:clamp(1.65rem, 3vw, 2.25rem);">20元以内机场月付优惠精选榜（实算 {under20Plans.length} 档）</h1>
+      <div class="answer-first-box" style="margin:16px 0 0;">
+        <div class="answer-first-label">核心预算结论（Answer-First）</div>
+        <p style="margin:0; font-size:0.94rem; line-height:1.78;">
+          在已核验优惠码抵扣后，当前全库共有 <strong>{under20Plans.length} 档</strong>常规月付套餐落在 <strong>¥13.41 – ¥20.00/月</strong> 区间，其中包含全 IEPL 专线首推 <strong>可信云（<code>kexin888</code> 折后 ¥20/150GB）</strong>、<strong>大佬云（<code>dly88</code> 折后 ¥15.99/100GB 与 ¥20/150GB）</strong>、<strong>边缘节点标准档（<code>by668</code> 折后 ¥18.33/120GB）</strong> 与 <strong>光速云极速版（<code>AMM</code> 折后 ¥19.55/138GB）</strong>。全部严格排除标价待复核档位与一次性流量包。
+        </p>
+      </div>
+    </header>
+
+    <DiscountTierBarChart
+      title="20 元以内折后月付实付价对比（前 10 档，零基线）"
+      subtitle="按已核验优惠码折后月付实付价由低到高排列；不含年付折算月价与一次性流量包。"
+      data={chartData}
+      headingTag="h2"
+    />
+
+    <section style="margin:28px 0;">
+      <h2 class="section-title" style="font-size:1.35rem; margin-bottom:14px;">完整 20 元以内折后月付核价表</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>品牌与线路</th>
+              <th>月付套餐</th>
+              <th>月流量</th>
+              <th>原价</th>
+              <th>适用优惠码</th>
+              <th>折后实付</th>
+              <th>名义每GB</th>
+              <th>快捷入口</th>
+            </tr>
+          </thead>
+          <tbody>
+            {under20Plans.map((row) => (
+              <tr>
+                <td>
+                  <a href={`/airport/${row.brand.slug}/`} style="font-weight:700; color:var(--text-primary);">{row.brand.brandName}</a>
+                  <div style="font-size:0.74rem; color:var(--text-tertiary);">{row.brand.lineCategory}</div>
+                </td>
+                <td>{row.plan.planName}</td>
+                <td class="num">{row.plan.trafficGb} GB/月</td>
+                <td class="num">¥{row.plan.price}</td>
+                <td>
+                  {row.bestActiveCoupon?.couponCode && row.appliedDiscountOff > 0 ? (
+                    <button
+                      type="button"
+                      class="btn btn-gold btn-sm"
+                      data-copy-code={row.bestActiveCoupon.couponCode}
+                      data-copy-brand={row.brand.brandName}
+                      data-copy-url={row.brand.registrationUrl}
+                    >
+                      {row.bestActiveCoupon.couponCode} (-{row.appliedDiscountOff}%)
+                    </button>
+                  ) : (
+                    <span class="tag-chip">原价无码</span>
+                  )}
+                </td>
+                <td class="num" style="color:var(--emerald); font-weight:800;">¥{row.discountedPrice}/月</td>
+                <td class="num" style="color:var(--gold-bright);">¥{row.costPerGbDiscounted?.toFixed(3)}/GB</td>
+                <td>
+                  <a href={row.brand.registrationUrl} target="_blank" rel="nofollow sponsored noopener" class="btn btn-ice btn-sm">去核价 ↗</a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section style="margin-bottom:28px;">
+      <h2 class="section-title" style="font-size:1.3rem; margin-bottom:12px;">常见问题</h2>
+      <div style="display:grid; gap:10px;">
+        {faqs.map((f) => (
+          <details class="glass-panel" style="padding:16px 20px;">
+            <summary style="cursor:pointer; font-weight:700;">{f.question}</summary>
+            <p style="margin:10px 0 0; font-size:0.88rem; color:var(--text-secondary);">{f.answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <SemanticLinkBox
+      links={[
+        { title: '100元以内年付机场小包对比', href: '/discount/under-100-annual/', description: '如果月耗低于 60GB，看看百元内整年保活方案能省多少。', tag: '预算聚类' },
+        { title: '预算 + 流量一键反选器', href: '/tools/#tool-matcher', description: '自定义你的最高月预算与最低流量需求实时筛选。', tag: '智能工具' },
+        { title: '可信云 vs 大佬云 1v1 深度对比', href: '/compare/kexinyun-vs-dalaoyun/', description: '同为 IEPL 专线且 8 折，20 元以内该选谁？', tag: '品牌横评' },
+      ]}
+    />
+  </article>
+</BaseLayout>

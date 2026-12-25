@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import CouponTicketCard from '../../../components/CouponTicketCard.astro';
+import SemanticLinkBox from '../../../components/SemanticLinkBox.astro';
+import { getPendingCoupons, getUnverifiedCoupons, getExpiredCoupons, couponHistory } from '../../../lib/db';
+
+const pending = getPendingCoupons();
+const unverified = getUnverifiedCoupons();
+const expired = getExpiredCoupons();
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '优惠专题', url: '/airport-discount/' },
+  { name: '过期与待核验历史档案', url: '/discount/expired/' },
+];
+---
+
+<BaseLayout
+  title="过期优惠、待核验与未核实历史档案｜透明状态隔离记录 — 机场折扣"
+  description="公开归档机场折扣数据库中暂未通过核验（PENDING）、存在字符冲突（UNVERIFIED）以及已过期（EXPIRED）的优惠记录，严禁将其混入今日有效推荐榜。"
+  canonicalPath="/discount/expired/"
+  breadcrumbs={breadcrumbs}
+>
+  <article class="container" style="padding-bottom:56px;">
+    <header class="glass-panel" style="padding:26px; margin-bottom:26px;">
+      <div class="section-eyebrow">TIER 2 CLUSTER · PENDING, UNVERIFIED & EXPIRED ARCHIVE</div>
+      <h1 class="section-title" style="font-size:clamp(1.65rem, 3vw, 2.25rem);">过期、待核验与未核实优惠历史档案</h1>
+      <p class="section-subtitle">
+        透明呈现未达标核验与冲突记录是情报平台的底线：当前共隔离 <strong>{pending.length} 条 PENDING 待核验</strong>、<strong>{unverified.length} 条 UNVERIFIED 冲突记录</strong> 与 <strong>{expired.length} 条 EXPIRED 过期记录</strong>。
+      </p>
+    </header>
+
+    <section style="margin-bottom:32px;">
+      <h2 class="section-title" style="font-size:1.35rem; margin-bottom:14px;">一、待核验记录（PENDING · {pending.length} 条）</h2>
+      <p class="section-subtitle" style="margin-bottom:14px;">
+        存在折数未明、OCR 字符待核或首单价格待后台确认，请在结账页实测后再支付。
+      </p>
+      <div class="grid-3">
+        {pending.map((item) => <CouponTicketCard item={item} />)}
+      </div>
+    </section>
+
+    <section style="margin-bottom:32px;">
+      <h2 class="section-title" style="font-size:1.35rem; margin-bottom:14px;">二、未核实冲突记录（UNVERIFIED · {unverified.length} 条）</h2>
+      {unverified.length === 0 ? (
+        <div class="glass-panel" style="padding:20px; color:var(--text-secondary); font-size:0.9rem;">
+          当前已无未核实冲突记录：原 Sogo云 优惠码冲突已于 2026-12-25 复核确认为 <code>sogo10000</code>（9折）并正式升级至 <a href="/discount/verified/">已核验有效库</a>。
+        </div>
+      ) : (
+        <div class="grid-2">
+          {unverified.map((item) => <CouponTicketCard item={item} />)}
+        </div>
+      )}
+    </section>
+
+    <section class="glass-panel" style="padding:24px; margin-bottom:32px;">
+      <h2 style="margin:0 0 12px; font-size:1.2rem;">三、已过期/已撤销记录（EXPIRED / REVOKED · {expired.length} 条）与历史审计日志</h2>
+      {expired.length === 0 && (
+        <p style="font-size:0.88rem; color:var(--text-secondary); margin:0 0 16px;">
+          自 2026-12-25 首次采集基线起，尚无历史已核验优惠转为过期或撤销状态。本站绝不凭空编造过往已过期记录。
+        </p>
+      )}
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>记录日期</th>
+              <th>事件类型</th>
+              <th>涉及对象</th>
+              <th>变更摘要</th>
+            </tr>
+          </thead>
+          <tbody>
+            {couponHistory.map((h) => (
+              <tr>
+                <td class="num">{h.recordedAt}</td>
+                <td><code>{h.eventType}</code></td>
+                <td class="mono">{h.couponId}</td>
+                <td style="font-size:0.84rem; color:var(--text-secondary);">{h.summary}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <SemanticLinkBox
+      links={[
+        { title: '已核验有效优惠汇总（19条）', href: '/discount/verified/', description: '返回查看全部已核验可用优惠码。', tag: '有效数据库' },
+        { title: '机场优惠码是真的吗？防坑核验指南', href: '/airport-promo-code/', description: '了解本站四层数据核验与冲突保留规范。', tag: 'S+ 防坑' },
+        { title: '原创价格与历史优惠研究', href: '/research/', description: '查看首轮基线横截面数据与开源复算口径。', tag: '原创研究' },
+      ]}
+    />
+  </article>
+</BaseLayout>

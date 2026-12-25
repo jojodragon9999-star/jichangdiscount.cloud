@@ -1,0 +1,70 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('guides');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const allGuides = await getCollection('guides');
+const siblings = allGuides.filter((g) => g.id !== entry.id).slice(0, 3);
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '优惠攻略与排障库', url: '/guides/' },
+  { name: entry.data.title, url: entry.data.canonicalPath },
+];
+
+const relatedLinks = [
+  ...siblings.map((g) => ({
+    title: g.data.title,
+    href: g.data.canonicalPath,
+    description: g.data.description,
+    tag: '相关攻略',
+  })),
+  {
+    title: '2027机场优惠码大全（核心旗舰）',
+    href: '/airport-discount/',
+    description: '返回万字核心百科查阅全站 21 品牌数据库与预算决策矩阵。',
+    tag: 'S++ 旗舰',
+  },
+  {
+    title: '机场优惠券使用与排障完整教程',
+    href: '/airport-discount-guide/',
+    description: '6 步标准兑换流与 7 大报错根因排查。',
+    tag: 'S+ 教程',
+  },
+  {
+    title: '6大原创消费决策工具',
+    href: '/tools/',
+    description: '本地实时计算折后价、月均成本与名义每 GB 单价。',
+    tag: '决策工具',
+  },
+];
+---
+
+<ArticleLayout
+  title={entry.data.title}
+  seoTitle={entry.data.seoTitle}
+  description={entry.data.description}
+  canonicalPath={entry.data.canonicalPath}
+  grade={entry.data.grade}
+  primaryKeyword={entry.data.primaryKeyword}
+  secondaryKeywords={entry.data.secondaryKeywords}
+  answerFirst={entry.data.answerFirst}
+  publishedAt={entry.data.publishedAt}
+  updatedAt={entry.data.updatedAt}
+  evidenceIds={entry.data.evidenceIds}
+  headings={headings}
+  breadcrumbs={breadcrumbs}
+  faqs={entry.data.faqs}
+  relatedLinks={relatedLinks}
+>
+  <Content />
+</ArticleLayout>

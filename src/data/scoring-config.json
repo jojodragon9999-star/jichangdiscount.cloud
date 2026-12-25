@@ -1,0 +1,43 @@
+{
+  "algorithmVersion": "1.0.0",
+  "updatedAt": "2026-12-25",
+  "totalPoints": 100,
+  "commercialIndependence": true,
+  "weights": {
+    "discountStrength": {
+      "label": "优惠力度",
+      "maxScore": 25,
+      "rule": "7折(30% OFF)=25分；75折=22分；78折=20分；8折=18分；85折=14分；9折=11分；折扣未明(null)=4分"
+    },
+    "applicableScope": {
+      "label": "适用套餐范围",
+      "maxScore": 20,
+      "rule": "全套餐/未列排除=20分；仅排除年付小包或单档=15分；排除多档或仅限单档=10分；适用范围待核实=6分"
+    },
+    "userRestrictions": {
+      "label": "用户限制友好度",
+      "maxScore": 10,
+      "rule": "新老用户均无特别限制=10分；未明确限制(需核验)=7分；明确仅限新用户/首单=5分"
+    },
+    "dataCompleteness": {
+      "label": "信息完整度",
+      "maxScore": 15,
+      "rule": "按优惠码、折扣、套餐表、线路/协议、节点、客户端与排除条件完整度逐项给分（每项2-3分，满分15分）"
+    },
+    "verificationCredibility": {
+      "label": "核验可信度",
+      "maxScore": 20,
+      "rule": "ACTIVE(已核对授权资料)=16分（若另有官方多周期公开价佐证最高18分；未实地结账实测前不授予20分满分）；PENDING=8分；UNVERIFIED=3分；EXPIRED/REVOKED=0分"
+    },
+    "planValueRatio": {
+      "label": "实际套餐性价比",
+      "maxScore": 10,
+      "rule": "基于可用周期套餐折后名义每GB成本与月均门槛综合计算；缺失有效周期价或未明折扣给4分基准分"
+    }
+  },
+  "notes": [
+    "任何未完成真实结账实测的优惠不授予核验可信度 20/20 满分，体现审慎核验原则。",
+    "商业推广费用、佣金比例、主推标识及合作顺序不进入本算法任何字段。",
+    "权重可在 src/data/scoring-config.json 中统一维护，并通过 npm run research:recalculate 复算全站得分。"
+  ]
+}

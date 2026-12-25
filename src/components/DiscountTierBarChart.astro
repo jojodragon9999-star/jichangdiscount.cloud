@@ -1,0 +1,79 @@
+---
+export interface BarDatum {
+  label: string;
+  sublabel?: string;
+  value: number;
+  unit: string;
+  href?: string;
+  note?: string;
+}
+
+export interface Props {
+  title: string;
+  subtitle: string;
+  data: BarDatum[];
+  observedAt?: string;
+  sourceLabel?: string;
+  maxValue?: number;
+  headingTag?: 'h2' | 'h3';
+}
+
+const {
+  title,
+  subtitle,
+  data,
+  observedAt = '2026-12-25',
+  sourceLabel = '本站统一套餐与优惠数据库复算（整理/制图：机场折扣 jichangdiscount.cloud）',
+  maxValue,
+  headingTag = 'h2',
+} = Astro.props;
+
+const computedMax = maxValue ?? Math.max(...data.map((d) => d.value), 1);
+---
+
+<figure class="glass-panel" style="margin:24px 0; padding:22px;">
+  <figcaption style="margin-bottom:16px;">
+    <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:center;">
+      <span class="section-eyebrow" style="margin:0;">ZERO-BASELINE DATA VISUALIZATION</span>
+      <span class="num" style="font-size:0.76rem; color:var(--text-tertiary);">口径日期：{observedAt}</span>
+    </div>
+    {headingTag === 'h3' ? (
+      <h3 style="margin:6px 0 4px; font-size:1.12rem; color:var(--text-primary);">{title}</h3>
+    ) : (
+      <h2 style="margin:6px 0 4px; font-size:1.18rem; color:var(--text-primary); border:0; padding:0;">{title}</h2>
+    )}
+    <p style="margin:0; font-size:0.86rem; color:var(--text-secondary);">{subtitle}</p>
+  </figcaption>
+
+  <div style="display:grid; gap:12px;">
+    {data.map((row) => {
+      const widthPct = Math.max(2, Math.min(100, (row.value / computedMax) * 100));
+      return (
+        <div style="display:grid; gap:5px;">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; gap:10px; font-size:0.88rem;">
+            <div>
+              {row.href ? (
+                <a href={row.href} style="color:var(--text-primary); font-weight:700;">{row.label}</a>
+              ) : (
+                <strong style="color:var(--text-primary);">{row.label}</strong>
+              )}
+              {row.sublabel && <span style="color:var(--text-tertiary); font-size:0.8rem; margin-left:8px;">{row.sublabel}</span>}
+            </div>
+            <span class="num" style="color:var(--gold-bright); font-weight:700; white-space:nowrap;">
+              {row.value}{row.unit}
+            </span>
+          </div>
+          <div style="height:10px; border-radius:999px; background:rgba(255,255,255,0.06); overflow:hidden;">
+            <div style={`width:${widthPct.toFixed(1)}%; height:100%; border-radius:999px; background:linear-gradient(90deg, #6cc4ff, #e3be76);`}></div>
+          </div>
+          {row.note && <div style="font-size:0.75rem; color:var(--text-tertiary);">{row.note}</div>}
+        </div>
+      );
+    })}
+  </div>
+
+  <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border-subtle); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:0.75rem; color:var(--text-tertiary);">
+    <span>来源：{sourceLabel}</span>
+    <span>零基线刻度 · 仅展示可复算记录</span>
+  </div>
+</figure>

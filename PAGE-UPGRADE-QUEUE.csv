@@ -1,0 +1,7 @@
+url,currentGrade,priority,upgradeAction,state
+"/airport/dalaoyun/","T","P0","待补充结账页实测折数/唯一字符/完整套餐价格表","NEEDS_VERIFICATION"
+"/airport/guangsuyun/","T","P0","待补充结账页实测折数/唯一字符/完整套餐价格表","NEEDS_VERIFICATION"
+"/airport/kexinyun/","T","P0","待补充结账页实测折数/唯一字符/完整套餐价格表","NEEDS_VERIFICATION"
+"/airport/sogoyun/","T","P0","待补充结账页实测折数/唯一字符/完整套餐价格表","NEEDS_VERIFICATION"
+"/discount/limited-time/","A","P1","待品牌公布2027春节/618明确起止日期后补充活动倒计时与历史对比","QUEUED"
+"/research/","S","P1","待采集第2个时间点真实价格快照后生成历史价格变动阶梯图","QUEUED"

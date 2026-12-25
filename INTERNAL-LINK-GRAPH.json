@@ -1,0 +1,3749 @@
+{
+  "generatedAt": "2026-12-25",
+  "totalPages": 58,
+  "totalMainSemanticEdges": 623,
+  "brokenCount": 0,
+  "orphanCount": 0,
+  "brokenLinks": [],
+  "orphans": [],
+  "edges": [
+    {
+      "from": "/404.html",
+      "to": "/",
+      "anchor": "返回优惠情报首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/404.html",
+      "to": "/discount/verified/",
+      "anchor": "查看已核验有效优惠",
+      "status": "VALID"
+    },
+    {
+      "from": "/404.html",
+      "to": "/search/",
+      "anchor": "打开全站搜索",
+      "status": "VALID"
+    },
+    {
+      "from": "/404.html",
+      "to": "/sitemap/",
+      "anchor": "浏览网站地图",
+      "status": "VALID"
+    },
+    {
+      "from": "/about/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/affiliate-disclosure/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/dalaoyun/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/dalaoyun/",
+      "to": "/airports/",
+      "anchor": "机场优惠品牌库",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/dalaoyun/",
+      "to": "/tools/",
+      "anchor": "套餐优惠比较器",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/dalaoyun/",
+      "to": "/airport/kexinyun/",
+      "anchor": "同级品牌对比 可信云优惠码与套餐折后价档案 IEPL 架构，专属优惠码 kexin888 享 8 折（基础版 ¥25/月",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/dalaoyun/",
+      "to": "/airport/weifeng/",
+      "anchor": "同级品牌对比 微风网络优惠码与套餐折后价档案 IEPL 架构，优惠码 weifengse 享 9 折（10% OFF），",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/dalaoyun/",
+      "to": "/airport/xingdaomeng/",
+      "anchor": "同级品牌对比 星岛梦优惠码与套餐折后价档案 IEPL 架构，优惠码 nmw88s 享 9 折（10% OFF），覆盖月付",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/dalaoyun/",
+      "to": "/airport-discount/",
+      "anchor": "核心旗舰 2027 机场优惠码大全（核心旗舰百科） 横评 21 个优惠品牌、折扣机制、核验方法与预算决策框架。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/dalaoyun/",
+      "to": "/airport-discount-ranking/",
+      "anchor": "折扣排行 机场折扣排行榜（7折至9折分条件实算） 查看各品牌客观 100 分评分与年付/月付适用条件对照。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/feimaoyun/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/feimaoyun/",
+      "to": "/airports/",
+      "anchor": "机场优惠品牌库",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/feimaoyun/",
+      "to": "/tools/",
+      "anchor": "套餐优惠比较器",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/feimaoyun/",
+      "to": "/airport/wuyoulianjie/",
+      "anchor": "同级品牌对比 无忧链接优惠码与套餐折后价档案 待核实 架构，优惠码 wuyou666 享 8 折（20% OFF），舒心",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/feimaoyun/",
+      "to": "/airport/kexinyun/",
+      "anchor": "同级品牌对比 可信云优惠码与套餐折后价档案 IEPL 架构，专属优惠码 kexin888 享 8 折（基础版 ¥25/月",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/feimaoyun/",
+      "to": "/airport/dalaoyun/",
+      "anchor": "同级品牌对比 大佬云优惠码与套餐折后价档案 IEPL 架构，优惠码 dly88 享 8 折（20% OFF）：100GB",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/feimaoyun/",
+      "to": "/airport-discount/",
+      "anchor": "核心旗舰 2027 机场优惠码大全（核心旗舰百科） 横评 21 个优惠品牌、折扣机制、核验方法与预算决策框架。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/feimaoyun/",
+      "to": "/airport-discount-ranking/",
+      "anchor": "折扣排行 机场折扣排行榜（7折至9折分条件实算） 查看各品牌客观 100 分评分与年付/月付适用条件对照。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/guangsuyun/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/guangsuyun/",
+      "to": "/airports/",
+      "anchor": "机场优惠品牌库",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/guangsuyun/",
+      "to": "/tools/",
+      "anchor": "套餐优惠比较器",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/guangsuyun/",
+      "to": "/airport/kexinyun/",
+      "anchor": "同级品牌对比 可信云优惠码与套餐折后价档案 IEPL 架构，专属优惠码 kexin888 享 8 折（基础版 ¥25/月",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/guangsuyun/",
+      "to": "/airport/dalaoyun/",
+      "anchor": "同级品牌对比 大佬云优惠码与套餐折后价档案 IEPL 架构，优惠码 dly88 享 8 折（20% OFF）：100GB",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/guangsuyun/",
+      "to": "/airport/jijie/",
+      "anchor": "同级品牌对比 边缘节点（极界）优惠码与套餐折后价档案 IPLC 架构，优惠结构最清晰：分套餐提供 by668（78折）与",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/guangsuyun/",
+      "to": "/airport-discount/",
+      "anchor": "核心旗舰 2027 机场优惠码大全（核心旗舰百科） 横评 21 个优惠品牌、折扣机制、核验方法与预算决策框架。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/guangsuyun/",
+      "to": "/airport-discount-ranking/",
+      "anchor": "折扣排行 机场折扣排行榜（7折至9折分条件实算） 查看各品牌客观 100 分评分与年付/月付适用条件对照。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/huoying/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/huoying/",
+      "to": "/airports/",
+      "anchor": "机场优惠品牌库",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/huoying/",
+      "to": "/tools/",
+      "anchor": "套餐优惠比较器",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/huoying/",
+      "to": "/airport/jijie/",
+      "anchor": "同级品牌对比 边缘节点（极界）优惠码与套餐折后价档案 IPLC 架构，优惠结构最清晰：分套餐提供 by668（78折）与",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/huoying/",
+      "to": "/airport/shanyue/",
+      "anchor": "同级品牌对比 闪跃优惠码与套餐折后价档案 IPLC 架构，优惠码 shanyue 享部分套餐 8 折（20% OFF），",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/huoying/",
+      "to": "/airport/weitu/",
+      "anchor": "同级品牌对比 唯兔云优惠码与套餐折后价档案 IPLC 架构，优惠码 rabbit 享 9 折（10% OFF），覆盖多档",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/huoying/",
+      "to": "/airport-discount/",
+      "anchor": "核心旗舰 2027 机场优惠码大全（核心旗舰百科） 横评 21 个优惠品牌、折扣机制、核验方法与预算决策框架。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/huoying/",
+      "to": "/airport-discount-ranking/",
+      "anchor": "折扣排行 机场折扣排行榜（7折至9折分条件实算） 查看各品牌客观 100 分评分与年付/月付适用条件对照。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/jijie/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/jijie/",
+      "to": "/airports/",
+      "anchor": "机场优惠品牌库",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/jijie/",
+      "to": "/tools/",
+      "anchor": "套餐优惠比较器",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/jijie/",
+      "to": "/airport/huoying/",
+      "anchor": "同级品牌对比 火萤（Firefly）优惠码与套餐折后价档案 IPLC 架构，优惠码 firefly 享 8 折（20% ",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/jijie/",
+      "to": "/airport/shanyue/",
+      "anchor": "同级品牌对比 闪跃优惠码与套餐折后价档案 IPLC 架构，优惠码 shanyue 享部分套餐 8 折（20% OFF），",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/jijie/",
+      "to": "/airport/weitu/",
+      "anchor": "同级品牌对比 唯兔云优惠码与套餐折后价档案 IPLC 架构，优惠码 rabbit 享 9 折（10% OFF），覆盖多档",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/jijie/",
+      "to": "/airport-discount/",
+      "anchor": "核心旗舰 2027 机场优惠码大全（核心旗舰百科） 横评 21 个优惠品牌、折扣机制、核验方法与预算决策框架。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/jijie/",
+      "to": "/airport-discount-ranking/",
+      "anchor": "折扣排行 机场折扣排行榜（7折至9折分条件实算） 查看各品牌客观 100 分评分与年付/月付适用条件对照。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/kexinyun/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/kexinyun/",
+      "to": "/airports/",
+      "anchor": "机场优惠品牌库",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/kexinyun/",
+      "to": "/tools/",
+      "anchor": "套餐优惠比较器",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/kexinyun/",
+      "to": "/airport/dalaoyun/",
+      "anchor": "同级品牌对比 大佬云优惠码与套餐折后价档案 IEPL 架构，优惠码 dly88 享 8 折（20% OFF）：100GB",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/kexinyun/",
+      "to": "/airport/weifeng/",
+      "anchor": "同级品牌对比 微风网络优惠码与套餐折后价档案 IEPL 架构，优惠码 weifengse 享 9 折（10% OFF），",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/kexinyun/",
+      "to": "/airport/xingdaomeng/",
+      "anchor": "同级品牌对比 星岛梦优惠码与套餐折后价档案 IEPL 架构，优惠码 nmw88s 享 9 折（10% OFF），覆盖月付",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/kexinyun/",
+      "to": "/airport-discount/",
+      "anchor": "核心旗舰 2027 机场优惠码大全（核心旗舰百科） 横评 21 个优惠品牌、折扣机制、核验方法与预算决策框架。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/kexinyun/",
+      "to": "/airport-discount-ranking/",
+      "anchor": "折扣排行 机场折扣排行榜（7折至9折分条件实算） 查看各品牌客观 100 分评分与年付/月付适用条件对照。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/kuajie/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/kuajie/",
+      "to": "/airports/",
+      "anchor": "机场优惠品牌库",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/kuajie/",
+      "to": "/tools/",
+      "anchor": "套餐优惠比较器",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/kuajie/",
+      "to": "/airport/kexinyun/",
+      "anchor": "同级品牌对比 可信云优惠码与套餐折后价档案 IEPL 架构，专属优惠码 kexin888 享 8 折（基础版 ¥25/月",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/kuajie/",
+      "to": "/airport/dalaoyun/",
+      "anchor": "同级品牌对比 大佬云优惠码与套餐折后价档案 IEPL 架构，优惠码 dly88 享 8 折（20% OFF）：100GB",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/kuajie/",
+      "to": "/airport/jijie/",
+      "anchor": "同级品牌对比 边缘节点（极界）优惠码与套餐折后价档案 IPLC 架构，优惠结构最清晰：分套餐提供 by668（78折）与",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/kuajie/",
+      "to": "/airport-discount/",
+      "anchor": "核心旗舰 2027 机场优惠码大全（核心旗舰百科） 横评 21 个优惠品牌、折扣机制、核验方法与预算决策框架。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/kuajie/",
+      "to": "/airport-discount-ranking/",
+      "anchor": "折扣排行 机场折扣排行榜（7折至9折分条件实算） 查看各品牌客观 100 分评分与年付/月付适用条件对照。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/lingmao/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/lingmao/",
+      "to": "/airports/",
+      "anchor": "机场优惠品牌库",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/lingmao/",
+      "to": "/tools/",
+      "anchor": "套餐优惠比较器",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/lingmao/",
+      "to": "/airport/kexinyun/",
+      "anchor": "同级品牌对比 可信云优惠码与套餐折后价档案 IEPL 架构，专属优惠码 kexin888 享 8 折（基础版 ¥25/月",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/lingmao/",
+      "to": "/airport/dalaoyun/",
+      "anchor": "同级品牌对比 大佬云优惠码与套餐折后价档案 IEPL 架构，优惠码 dly88 享 8 折（20% OFF）：100GB",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/lingmao/",
+      "to": "/airport/jijie/",
+      "anchor": "同级品牌对比 边缘节点（极界）优惠码与套餐折后价档案 IPLC 架构，优惠结构最清晰：分套餐提供 by668（78折）与",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/lingmao/",
+      "to": "/airport-discount/",
+      "anchor": "核心旗舰 2027 机场优惠码大全（核心旗舰百科） 横评 21 个优惠品牌、折扣机制、核验方法与预算决策框架。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/lingmao/",
+      "to": "/airport-discount-ranking/",
+      "anchor": "折扣排行 机场折扣排行榜（7折至9折分条件实算） 查看各品牌客观 100 分评分与年付/月付适用条件对照。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/muguang/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/muguang/",
+      "to": "/airports/",
+      "anchor": "机场优惠品牌库",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/muguang/",
+      "to": "/tools/",
+      "anchor": "套餐优惠比较器",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/muguang/",
+      "to": "/airport/kexinyun/",
+      "anchor": "同级品牌对比 可信云优惠码与套餐折后价档案 IEPL 架构，专属优惠码 kexin888 享 8 折（基础版 ¥25/月",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/muguang/",
+      "to": "/airport/dalaoyun/",
+      "anchor": "同级品牌对比 大佬云优惠码与套餐折后价档案 IEPL 架构，优惠码 dly88 享 8 折（20% OFF）：100GB",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/muguang/",
+      "to": "/airport/jijie/",
+      "anchor": "同级品牌对比 边缘节点（极界）优惠码与套餐折后价档案 IPLC 架构，优惠结构最清晰：分套餐提供 by668（78折）与",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/muguang/",
+      "to": "/airport-discount/",
+      "anchor": "核心旗舰 2027 机场优惠码大全（核心旗舰百科） 横评 21 个优惠品牌、折扣机制、核验方法与预算决策框架。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/muguang/",
+      "to": "/airport-discount-ranking/",
+      "anchor": "折扣排行 机场折扣排行榜（7折至9折分条件实算） 查看各品牌客观 100 分评分与年付/月付适用条件对照。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/quanqiuyun/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/quanqiuyun/",
+      "to": "/airports/",
+      "anchor": "机场优惠品牌库",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/quanqiuyun/",
+      "to": "/tools/",
+      "anchor": "套餐优惠比较器",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/quanqiuyun/",
+      "to": "/airport/kexinyun/",
+      "anchor": "同级品牌对比 可信云优惠码与套餐折后价档案 IEPL 架构，专属优惠码 kexin888 享 8 折（基础版 ¥25/月",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/quanqiuyun/",
+      "to": "/airport/dalaoyun/",
+      "anchor": "同级品牌对比 大佬云优惠码与套餐折后价档案 IEPL 架构，优惠码 dly88 享 8 折（20% OFF）：100GB",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/quanqiuyun/",
+      "to": "/airport/jijie/",
+      "anchor": "同级品牌对比 边缘节点（极界）优惠码与套餐折后价档案 IPLC 架构，优惠结构最清晰：分套餐提供 by668（78折）与",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/quanqiuyun/",
+      "to": "/airport-discount/",
+      "anchor": "核心旗舰 2027 机场优惠码大全（核心旗舰百科） 横评 21 个优惠品牌、折扣机制、核验方法与预算决策框架。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/quanqiuyun/",
+      "to": "/airport-discount-ranking/",
+      "anchor": "折扣排行 机场折扣排行榜（7折至9折分条件实算） 查看各品牌客观 100 分评分与年付/月付适用条件对照。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/shanyue/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/shanyue/",
+      "to": "/airports/",
+      "anchor": "机场优惠品牌库",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/shanyue/",
+      "to": "/tools/",
+      "anchor": "套餐优惠比较器",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/shanyue/",
+      "to": "/airport/jijie/",
+      "anchor": "同级品牌对比 边缘节点（极界）优惠码与套餐折后价档案 IPLC 架构，优惠结构最清晰：分套餐提供 by668（78折）与",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/shanyue/",
+      "to": "/airport/huoying/",
+      "anchor": "同级品牌对比 火萤（Firefly）优惠码与套餐折后价档案 IPLC 架构，优惠码 firefly 享 8 折（20% ",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/shanyue/",
+      "to": "/airport/weitu/",
+      "anchor": "同级品牌对比 唯兔云优惠码与套餐折后价档案 IPLC 架构，优惠码 rabbit 享 9 折（10% OFF），覆盖多档",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/shanyue/",
+      "to": "/airport-discount/",
+      "anchor": "核心旗舰 2027 机场优惠码大全（核心旗舰百科） 横评 21 个优惠品牌、折扣机制、核验方法与预算决策框架。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/shanyue/",
+      "to": "/airport-discount-ranking/",
+      "anchor": "折扣排行 机场折扣排行榜（7折至9折分条件实算） 查看各品牌客观 100 分评分与年付/月付适用条件对照。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/shenxing/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/shenxing/",
+      "to": "/airports/",
+      "anchor": "机场优惠品牌库",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/shenxing/",
+      "to": "/tools/",
+      "anchor": "套餐优惠比较器",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/shenxing/",
+      "to": "/airport/kexinyun/",
+      "anchor": "同级品牌对比 可信云优惠码与套餐折后价档案 IEPL 架构，专属优惠码 kexin888 享 8 折（基础版 ¥25/月",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/shenxing/",
+      "to": "/airport/dalaoyun/",
+      "anchor": "同级品牌对比 大佬云优惠码与套餐折后价档案 IEPL 架构，优惠码 dly88 享 8 折（20% OFF）：100GB",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/shenxing/",
+      "to": "/airport/jijie/",
+      "anchor": "同级品牌对比 边缘节点（极界）优惠码与套餐折后价档案 IPLC 架构，优惠结构最清晰：分套餐提供 by668（78折）与",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/shenxing/",
+      "to": "/airport-discount/",
+      "anchor": "核心旗舰 2027 机场优惠码大全（核心旗舰百科） 横评 21 个优惠品牌、折扣机制、核验方法与预算决策框架。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/shenxing/",
+      "to": "/airport-discount-ranking/",
+      "anchor": "折扣排行 机场折扣排行榜（7折至9折分条件实算） 查看各品牌客观 100 分评分与年付/月付适用条件对照。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/sogoyun/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/sogoyun/",
+      "to": "/airports/",
+      "anchor": "机场优惠品牌库",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/sogoyun/",
+      "to": "/tools/",
+      "anchor": "套餐优惠比较器",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/sogoyun/",
+      "to": "/airport/yunjiexian/",
+      "anchor": "同级品牌对比 云界线优惠码与套餐折后价档案 IEPL+BGP 架构，BGP + IEPL 高速专线、全节点 1 倍倍率、",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/sogoyun/",
+      "to": "/airport/kexinyun/",
+      "anchor": "同级品牌对比 可信云优惠码与套餐折后价档案 IEPL 架构，专属优惠码 kexin888 享 8 折（基础版 ¥25/月",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/sogoyun/",
+      "to": "/airport/dalaoyun/",
+      "anchor": "同级品牌对比 大佬云优惠码与套餐折后价档案 IEPL 架构，优惠码 dly88 享 8 折（20% OFF）：100GB",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/sogoyun/",
+      "to": "/airport-discount/",
+      "anchor": "核心旗舰 2027 机场优惠码大全（核心旗舰百科） 横评 21 个优惠品牌、折扣机制、核验方法与预算决策框架。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/sogoyun/",
+      "to": "/airport-discount-ranking/",
+      "anchor": "折扣排行 机场折扣排行榜（7折至9折分条件实算） 查看各品牌客观 100 分评分与年付/月付适用条件对照。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/u1s1/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/u1s1/",
+      "to": "/airports/",
+      "anchor": "机场优惠品牌库",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/u1s1/",
+      "to": "/tools/",
+      "anchor": "套餐优惠比较器",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/u1s1/",
+      "to": "/airport/jijie/",
+      "anchor": "同级品牌对比 边缘节点（极界）优惠码与套餐折后价档案 IPLC 架构，优惠结构最清晰：分套餐提供 by668（78折）与",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/u1s1/",
+      "to": "/airport/huoying/",
+      "anchor": "同级品牌对比 火萤（Firefly）优惠码与套餐折后价档案 IPLC 架构，优惠码 firefly 享 8 折（20% ",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/u1s1/",
+      "to": "/airport/shanyue/",
+      "anchor": "同级品牌对比 闪跃优惠码与套餐折后价档案 IPLC 架构，优惠码 shanyue 享部分套餐 8 折（20% OFF），",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/u1s1/",
+      "to": "/airport-discount/",
+      "anchor": "核心旗舰 2027 机场优惠码大全（核心旗舰百科） 横评 21 个优惠品牌、折扣机制、核验方法与预算决策框架。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/u1s1/",
+      "to": "/airport-discount-ranking/",
+      "anchor": "折扣排行 机场折扣排行榜（7折至9折分条件实算） 查看各品牌客观 100 分评分与年付/月付适用条件对照。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/weifeng/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/weifeng/",
+      "to": "/airports/",
+      "anchor": "机场优惠品牌库",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/weifeng/",
+      "to": "/tools/",
+      "anchor": "套餐优惠比较器",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/weifeng/",
+      "to": "/airport/kexinyun/",
+      "anchor": "同级品牌对比 可信云优惠码与套餐折后价档案 IEPL 架构，专属优惠码 kexin888 享 8 折（基础版 ¥25/月",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/weifeng/",
+      "to": "/airport/dalaoyun/",
+      "anchor": "同级品牌对比 大佬云优惠码与套餐折后价档案 IEPL 架构，优惠码 dly88 享 8 折（20% OFF）：100GB",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/weifeng/",
+      "to": "/airport/xingdaomeng/",
+      "anchor": "同级品牌对比 星岛梦优惠码与套餐折后价档案 IEPL 架构，优惠码 nmw88s 享 9 折（10% OFF），覆盖月付",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/weifeng/",
+      "to": "/airport-discount/",
+      "anchor": "核心旗舰 2027 机场优惠码大全（核心旗舰百科） 横评 21 个优惠品牌、折扣机制、核验方法与预算决策框架。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/weifeng/",
+      "to": "/airport-discount-ranking/",
+      "anchor": "折扣排行 机场折扣排行榜（7折至9折分条件实算） 查看各品牌客观 100 分评分与年付/月付适用条件对照。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/weitu/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/weitu/",
+      "to": "/airports/",
+      "anchor": "机场优惠品牌库",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/weitu/",
+      "to": "/tools/",
+      "anchor": "套餐优惠比较器",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/weitu/",
+      "to": "/airport/jijie/",
+      "anchor": "同级品牌对比 边缘节点（极界）优惠码与套餐折后价档案 IPLC 架构，优惠结构最清晰：分套餐提供 by668（78折）与",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/weitu/",
+      "to": "/airport/huoying/",
+      "anchor": "同级品牌对比 火萤（Firefly）优惠码与套餐折后价档案 IPLC 架构，优惠码 firefly 享 8 折（20% ",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/weitu/",
+      "to": "/airport/shanyue/",
+      "anchor": "同级品牌对比 闪跃优惠码与套餐折后价档案 IPLC 架构，优惠码 shanyue 享部分套餐 8 折（20% OFF），",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/weitu/",
+      "to": "/airport-discount/",
+      "anchor": "核心旗舰 2027 机场优惠码大全（核心旗舰百科） 横评 21 个优惠品牌、折扣机制、核验方法与预算决策框架。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/weitu/",
+      "to": "/airport-discount-ranking/",
+      "anchor": "折扣排行 机场折扣排行榜（7折至9折分条件实算） 查看各品牌客观 100 分评分与年付/月付适用条件对照。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/wuyoulianjie/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/wuyoulianjie/",
+      "to": "/airports/",
+      "anchor": "机场优惠品牌库",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/wuyoulianjie/",
+      "to": "/tools/",
+      "anchor": "套餐优惠比较器",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/wuyoulianjie/",
+      "to": "/airport/feimaoyun/",
+      "anchor": "同级品牌对比 飞猫云优惠码与套餐折后价档案 待核实 架构，优惠码 flycatess 享 8 折（20% OFF），基础",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/wuyoulianjie/",
+      "to": "/airport/kexinyun/",
+      "anchor": "同级品牌对比 可信云优惠码与套餐折后价档案 IEPL 架构，专属优惠码 kexin888 享 8 折（基础版 ¥25/月",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/wuyoulianjie/",
+      "to": "/airport/dalaoyun/",
+      "anchor": "同级品牌对比 大佬云优惠码与套餐折后价档案 IEPL 架构，优惠码 dly88 享 8 折（20% OFF）：100GB",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/wuyoulianjie/",
+      "to": "/airport-discount/",
+      "anchor": "核心旗舰 2027 机场优惠码大全（核心旗舰百科） 横评 21 个优惠品牌、折扣机制、核验方法与预算决策框架。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/wuyoulianjie/",
+      "to": "/airport-discount-ranking/",
+      "anchor": "折扣排行 机场折扣排行榜（7折至9折分条件实算） 查看各品牌客观 100 分评分与年付/月付适用条件对照。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/xingdaomeng/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/xingdaomeng/",
+      "to": "/airports/",
+      "anchor": "机场优惠品牌库",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/xingdaomeng/",
+      "to": "/tools/",
+      "anchor": "套餐优惠比较器",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/xingdaomeng/",
+      "to": "/airport/kexinyun/",
+      "anchor": "同级品牌对比 可信云优惠码与套餐折后价档案 IEPL 架构，专属优惠码 kexin888 享 8 折（基础版 ¥25/月",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/xingdaomeng/",
+      "to": "/airport/dalaoyun/",
+      "anchor": "同级品牌对比 大佬云优惠码与套餐折后价档案 IEPL 架构，优惠码 dly88 享 8 折（20% OFF）：100GB",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/xingdaomeng/",
+      "to": "/airport/weifeng/",
+      "anchor": "同级品牌对比 微风网络优惠码与套餐折后价档案 IEPL 架构，优惠码 weifengse 享 9 折（10% OFF），",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/xingdaomeng/",
+      "to": "/airport-discount/",
+      "anchor": "核心旗舰 2027 机场优惠码大全（核心旗舰百科） 横评 21 个优惠品牌、折扣机制、核验方法与预算决策框架。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/xingdaomeng/",
+      "to": "/airport-discount-ranking/",
+      "anchor": "折扣排行 机场折扣排行榜（7折至9折分条件实算） 查看各品牌客观 100 分评分与年付/月付适用条件对照。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/yifanyun/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/yifanyun/",
+      "to": "/airports/",
+      "anchor": "机场优惠品牌库",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/yifanyun/",
+      "to": "/tools/",
+      "anchor": "套餐优惠比较器",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/yifanyun/",
+      "to": "/airport/kexinyun/",
+      "anchor": "同级品牌对比 可信云优惠码与套餐折后价档案 IEPL 架构，专属优惠码 kexin888 享 8 折（基础版 ¥25/月",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/yifanyun/",
+      "to": "/airport/dalaoyun/",
+      "anchor": "同级品牌对比 大佬云优惠码与套餐折后价档案 IEPL 架构，优惠码 dly88 享 8 折（20% OFF）：100GB",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/yifanyun/",
+      "to": "/airport/weifeng/",
+      "anchor": "同级品牌对比 微风网络优惠码与套餐折后价档案 IEPL 架构，优惠码 weifengse 享 9 折（10% OFF），",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/yifanyun/",
+      "to": "/airport-discount/",
+      "anchor": "核心旗舰 2027 机场优惠码大全（核心旗舰百科） 横评 21 个优惠品牌、折扣机制、核验方法与预算决策框架。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/yifanyun/",
+      "to": "/airport-discount-ranking/",
+      "anchor": "折扣排行 机场折扣排行榜（7折至9折分条件实算） 查看各品牌客观 100 分评分与年付/月付适用条件对照。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/yinxingren/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/yinxingren/",
+      "to": "/airports/",
+      "anchor": "机场优惠品牌库",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/yinxingren/",
+      "to": "/tools/",
+      "anchor": "套餐优惠比较器",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/yinxingren/",
+      "to": "/airport/jijie/",
+      "anchor": "同级品牌对比 边缘节点（极界）优惠码与套餐折后价档案 IPLC 架构，优惠结构最清晰：分套餐提供 by668（78折）与",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/yinxingren/",
+      "to": "/airport/huoying/",
+      "anchor": "同级品牌对比 火萤（Firefly）优惠码与套餐折后价档案 IPLC 架构，优惠码 firefly 享 8 折（20% ",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/yinxingren/",
+      "to": "/airport/shanyue/",
+      "anchor": "同级品牌对比 闪跃优惠码与套餐折后价档案 IPLC 架构，优惠码 shanyue 享部分套餐 8 折（20% OFF），",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/yinxingren/",
+      "to": "/airport-discount/",
+      "anchor": "核心旗舰 2027 机场优惠码大全（核心旗舰百科） 横评 21 个优惠品牌、折扣机制、核验方法与预算决策框架。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/yinxingren/",
+      "to": "/airport-discount-ranking/",
+      "anchor": "折扣排行 机场折扣排行榜（7折至9折分条件实算） 查看各品牌客观 100 分评分与年付/月付适用条件对照。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/yunjiexian/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/yunjiexian/",
+      "to": "/airports/",
+      "anchor": "机场优惠品牌库",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/yunjiexian/",
+      "to": "/tools/",
+      "anchor": "套餐优惠比较器",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/yunjiexian/",
+      "to": "/airport/sogoyun/",
+      "anchor": "同级品牌对比 Sogo云优惠码与套餐折后价档案 IEPL+BGP 架构，已核实专属优惠码 sogo10000 享 9 折",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/yunjiexian/",
+      "to": "/airport/kexinyun/",
+      "anchor": "同级品牌对比 可信云优惠码与套餐折后价档案 IEPL 架构，专属优惠码 kexin888 享 8 折（基础版 ¥25/月",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/yunjiexian/",
+      "to": "/airport/dalaoyun/",
+      "anchor": "同级品牌对比 大佬云优惠码与套餐折后价档案 IEPL 架构，优惠码 dly88 享 8 折（20% OFF）：100GB",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/yunjiexian/",
+      "to": "/airport-discount/",
+      "anchor": "核心旗舰 2027 机场优惠码大全（核心旗舰百科） 横评 21 个优惠品牌、折扣机制、核验方法与预算决策框架。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport/yunjiexian/",
+      "to": "/airport-discount-ranking/",
+      "anchor": "折扣排行 机场折扣排行榜（7折至9折分条件实算） 查看各品牌客观 100 分评分与年付/月付适用条件对照。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-coupon/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-coupon/",
+      "to": "/tools/",
+      "anchor": "打开折扣计算器",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-coupon/",
+      "to": "/airport-discount-ranking/",
+      "anchor": "查看折扣排行榜",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-coupon/",
+      "to": "/discount/verified/",
+      "anchor": "今日已核验优惠数据库",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-coupon/",
+      "to": "/discount/monthly/",
+      "anchor": "月付折扣专区",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-coupon/",
+      "to": "/discount/annual/",
+      "anchor": "年付优惠专区",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-coupon/",
+      "to": "/discount/new-user/",
+      "anchor": "新人专享专区",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-coupon/",
+      "to": "/airport-discount/",
+      "anchor": "S++ 旗舰 2027机场优惠码大全（核心旗舰） 13,000+ 汉字完整百科：21 品牌数据库、预算决策与核验方法。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-coupon/",
+      "to": "/guides/one-time-vs-recurring-traffic/",
+      "anchor": "三级专题 一次性不限时流量包 vs 周期月付怎么选？ 拆解静态每 GB 单价与备用流量防坑口径。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount/",
+      "to": "/tools/",
+      "anchor": "打开折扣计算器",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount/",
+      "to": "/airport-discount-ranking/",
+      "anchor": "查看折扣排行榜",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount/",
+      "to": "/discount/verified/",
+      "anchor": "查看全部 22 条有效优惠 →",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount/",
+      "to": "/airport/jijie/",
+      "anchor": "边缘节点（极界）",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount/",
+      "to": "/airport/yinxingren/",
+      "anchor": "隐形人",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount/",
+      "to": "/airport/quanqiuyun/",
+      "anchor": "全球云",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount/",
+      "to": "/airport/dalaoyun/",
+      "anchor": "大佬云",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount/",
+      "to": "/airport/kuajie/",
+      "anchor": "跨界云",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount/",
+      "to": "/airport-discount-guide/",
+      "anchor": "S+ 教程 机场优惠券怎么用？复制、兑换与失效排障教程 6 步标准结账兑换流程与 7 大常见报错定位指南。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount/",
+      "to": "/airport-promo-code/",
+      "anchor": "S+ 防坑 机场优惠码是真的吗？核验方法与防坑清单 拆解虚标原价、过期假码与不可退款风险。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount/",
+      "to": "/discount/annual/",
+      "anchor": "二级专题 年付优惠专区：用码年付 vs 周期直降 对比百元级年付小包排除规则与官方年付/三年付直降。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount/",
+      "to": "/research/",
+      "anchor": "原创研究 原创价格研究与历史优惠档案 查看 2026-12-25 基线横截面统计与开源复算口径。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount-guide/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount-guide/",
+      "to": "/tools/",
+      "anchor": "打开折扣计算器",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount-guide/",
+      "to": "/airport-discount-ranking/",
+      "anchor": "查看折扣排行榜",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount-guide/",
+      "to": "/airport-discount/",
+      "anchor": "S++ 旗舰 2027机场优惠码大全（核心旗舰指南） 回到万字核心百科查看全站 21 个品牌优惠规则与预算模型。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount-guide/",
+      "to": "/guides/coupon-not-working/",
+      "anchor": "三级排障 优惠码输入后无效或价格无变化怎么办？ 按报错文案快速定位年付排除、空格与废单阻塞。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount-guide/",
+      "to": "/guides/stacking-rules/",
+      "anchor": "三级规则 优惠码能重复使用或叠加年付折扣吗？ 厘清首单码、通用码与官方多年付直降的叠加边界。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount-guide/",
+      "to": "/airport-promo-code/",
+      "anchor": "S+ 防坑 机场优惠码是真的吗？防坑核验方法 识别虚标原价、过期假码与不退款风险。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount-guide/",
+      "to": "/discount/verified/",
+      "anchor": "二级专题 已核验有效优惠码汇总 直接获取状态为 ACTIVE 的全部 19 条优惠记录。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount-ranking/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount-ranking/",
+      "to": "/airport/yinxingren/",
+      "anchor": "隐形人（moonse）",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount-ranking/",
+      "to": "/airport/quanqiuyun/",
+      "anchor": "全球云（988）",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount-ranking/",
+      "to": "/airport/dalaoyun/",
+      "anchor": "大佬云（dly88）",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount-ranking/",
+      "to": "/airport/jijie/",
+      "anchor": "边缘节点（极界）（周期官折）",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount-ranking/",
+      "to": "/airport/kuajie/",
+      "anchor": "跨界云（kuajie）",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount-ranking/",
+      "to": "/airport/feimaoyun/",
+      "anchor": "飞猫云（flycatess）",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount-ranking/",
+      "to": "/airport/shenxing/",
+      "anchor": "神行（周期官折）",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount-ranking/",
+      "to": "/airport/guangsuyun/",
+      "anchor": "光速云（AMM）",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount-ranking/",
+      "to": "/airport/huoying/",
+      "anchor": "火萤（Firefly）（firefly）",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount-ranking/",
+      "to": "/airport/wuyoulianjie/",
+      "anchor": "无忧链接（wuyou666）",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount-ranking/",
+      "to": "/airport/kexinyun/",
+      "anchor": "可信云",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount-ranking/",
+      "to": "/airport/muguang/",
+      "anchor": "暮光加速",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount-ranking/",
+      "to": "/airport/u1s1/",
+      "anchor": "U1S1",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount-ranking/",
+      "to": "/airport/weifeng/",
+      "anchor": "微风网络",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount-ranking/",
+      "to": "/airport/lingmao/",
+      "anchor": "灵猫网络",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount-ranking/",
+      "to": "/airport/sogoyun/",
+      "anchor": "Sogo云",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount-ranking/",
+      "to": "/airport/yifanyun/",
+      "anchor": "一翻云",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount-ranking/",
+      "to": "/airport/shanyue/",
+      "anchor": "闪跃",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount-ranking/",
+      "to": "/airport/xingdaomeng/",
+      "anchor": "星岛梦",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount-ranking/",
+      "to": "/airport/weitu/",
+      "anchor": "唯兔云",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount-ranking/",
+      "to": "/airport/yunjiexian/",
+      "anchor": "云界线",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount-ranking/",
+      "to": "/airport-discount/",
+      "anchor": "S++ 旗舰 2027机场优惠码大全（核心旗舰） 系统掌握 21 品牌价格模型、客户端政策与风险防坑。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount-ranking/",
+      "to": "/tools/",
+      "anchor": "决策工具 套餐优惠比较器与计算器 把榜单上心仪的套餐拉进同一面板精确比算每 GB 成本。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-discount-ranking/",
+      "to": "/discount/annual/",
+      "anchor": "二级专题 年付优惠专区（长周期直降对照） 深度对比神行、灵猫与边缘节点的长周期省钱路径。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-promo-code/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-promo-code/",
+      "to": "/tools/",
+      "anchor": "打开折扣计算器",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-promo-code/",
+      "to": "/airport-discount-ranking/",
+      "anchor": "查看折扣排行榜",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-promo-code/",
+      "to": "/verification-methodology/",
+      "anchor": "平台规范 数据核验方法与客观 100 分评分细则 查阅本站五态生命周期、评分权重与数据审计规范。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-promo-code/",
+      "to": "/discount/expired/",
+      "anchor": "二级专题 过期、待核验与未核实历史档案 查看 Sogo云 字符冲突与可信云/光速云等 6 条待核隔离记录。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-promo-code/",
+      "to": "/affiliate-disclosure/",
+      "anchor": "透明披露 优惠合作与佣金透明披露 了解本站如何实现商业合作与客观评分完全解耦。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-promo-code/",
+      "to": "/airport-discount/",
+      "anchor": "S++ 旗舰 2027机场优惠码大全（万字核心旗舰） 阅读全站 21 个达标收录品牌的横向对比与消费建议。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airport-promo-code/",
+      "to": "/airport-discount-guide/",
+      "anchor": "S+ 教程 机场优惠券使用教程与失效排障 6 步标准兑换与 7 类报错排查。",
+      "status": "VALID"
+    },
+    {
+      "from": "/airports/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/airports/",
+      "to": "/airport/kexinyun/",
+      "anchor": "可信云",
+      "status": "VALID"
+    },
+    {
+      "from": "/airports/",
+      "to": "/airport/dalaoyun/",
+      "anchor": "大佬云",
+      "status": "VALID"
+    },
+    {
+      "from": "/airports/",
+      "to": "/airport/jijie/",
+      "anchor": "边缘节点（极界）",
+      "status": "VALID"
+    },
+    {
+      "from": "/airports/",
+      "to": "/airport/huoying/",
+      "anchor": "火萤（Firefly）",
+      "status": "VALID"
+    },
+    {
+      "from": "/airports/",
+      "to": "/airport/muguang/",
+      "anchor": "暮光加速",
+      "status": "VALID"
+    },
+    {
+      "from": "/airports/",
+      "to": "/airport/weifeng/",
+      "anchor": "微风网络",
+      "status": "VALID"
+    },
+    {
+      "from": "/airports/",
+      "to": "/airport/feimaoyun/",
+      "anchor": "飞猫云",
+      "status": "VALID"
+    },
+    {
+      "from": "/airports/",
+      "to": "/airport/wuyoulianjie/",
+      "anchor": "无忧链接",
+      "status": "VALID"
+    },
+    {
+      "from": "/airports/",
+      "to": "/airport/shanyue/",
+      "anchor": "闪跃",
+      "status": "VALID"
+    },
+    {
+      "from": "/airports/",
+      "to": "/airport/lingmao/",
+      "anchor": "灵猫网络",
+      "status": "VALID"
+    },
+    {
+      "from": "/airports/",
+      "to": "/airport/kuajie/",
+      "anchor": "跨界云",
+      "status": "VALID"
+    },
+    {
+      "from": "/airports/",
+      "to": "/airport/weitu/",
+      "anchor": "唯兔云",
+      "status": "VALID"
+    },
+    {
+      "from": "/airports/",
+      "to": "/airport/u1s1/",
+      "anchor": "U1S1",
+      "status": "VALID"
+    },
+    {
+      "from": "/airports/",
+      "to": "/airport/guangsuyun/",
+      "anchor": "光速云",
+      "status": "VALID"
+    },
+    {
+      "from": "/airports/",
+      "to": "/airport/sogoyun/",
+      "anchor": "Sogo云",
+      "status": "VALID"
+    },
+    {
+      "from": "/airports/",
+      "to": "/airport/xingdaomeng/",
+      "anchor": "星岛梦",
+      "status": "VALID"
+    },
+    {
+      "from": "/airports/",
+      "to": "/airport/yifanyun/",
+      "anchor": "一翻云",
+      "status": "VALID"
+    },
+    {
+      "from": "/airports/",
+      "to": "/airport/quanqiuyun/",
+      "anchor": "全球云",
+      "status": "VALID"
+    },
+    {
+      "from": "/airports/",
+      "to": "/airport/yinxingren/",
+      "anchor": "隐形人",
+      "status": "VALID"
+    },
+    {
+      "from": "/airports/",
+      "to": "/airport/shenxing/",
+      "anchor": "神行",
+      "status": "VALID"
+    },
+    {
+      "from": "/airports/",
+      "to": "/airport/yunjiexian/",
+      "anchor": "云界线",
+      "status": "VALID"
+    },
+    {
+      "from": "/compare/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/compare/",
+      "to": "/tools/",
+      "anchor": "套餐优惠比较器",
+      "status": "VALID"
+    },
+    {
+      "from": "/compare/",
+      "to": "/compare/kexinyun-vs-dalaoyun/",
+      "anchor": "可信云 (8折) VS 大佬云 (8折) 可信云 vs 大佬云：同为 IEPL 专线与 8 折优惠，套餐价格与节点怎么选",
+      "status": "VALID"
+    },
+    {
+      "from": "/compare/",
+      "to": "/compare/kexinyun-vs-jijie/",
+      "anchor": "可信云 (8折) VS 边缘节点（极界） (三年付75折 / 两年付8折 / 年付85折) 可信云 vs 边缘节点（极界",
+      "status": "VALID"
+    },
+    {
+      "from": "/compare/",
+      "to": "/compare/kexinyun-vs-huoying/",
+      "anchor": "可信云 (8折) VS 火萤（Firefly） (8折) 可信云 vs 火萤（Firefly）：IEPL vs IPLC",
+      "status": "VALID"
+    },
+    {
+      "from": "/compare/",
+      "to": "/compare/shenxing-vs-lingmao/",
+      "anchor": "神行 (官方年付约8折 / 半年付约85折 / 季付约9折) VS 灵猫网络 (8折) 神行 vs 灵猫网络：官方年付直",
+      "status": "VALID"
+    },
+    {
+      "from": "/compare/",
+      "to": "/airport-discount-ranking/",
+      "anchor": "核心排行 机场折扣排行榜（客观 100 分全榜） 查看全部 22 条已核验有效优惠的六维得分排行。",
+      "status": "VALID"
+    },
+    {
+      "from": "/compare/",
+      "to": "/discount/under-20/",
+      "anchor": "预算聚类 20元以内月付优惠精选榜 锁定折后 ¥15–¥20 区间的高性价比月付专线。",
+      "status": "VALID"
+    },
+    {
+      "from": "/compare/kexinyun-vs-dalaoyun/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/compare/kexinyun-vs-dalaoyun/",
+      "to": "/compare/",
+      "anchor": "品牌 1v1 横评",
+      "status": "VALID"
+    },
+    {
+      "from": "/compare/kexinyun-vs-dalaoyun/",
+      "to": "/airport/kexinyun/",
+      "anchor": "可信云",
+      "status": "VALID"
+    },
+    {
+      "from": "/compare/kexinyun-vs-dalaoyun/",
+      "to": "/airport/dalaoyun/",
+      "anchor": "大佬云",
+      "status": "VALID"
+    },
+    {
+      "from": "/compare/kexinyun-vs-dalaoyun/",
+      "to": "/compare/kexinyun-vs-jijie/",
+      "anchor": "1v1 横评 可信云 vs 边缘节点（极界）：8折全 IEPL 专线 vs 78折/三年75折阶梯优惠横评 两者均标称全",
+      "status": "VALID"
+    },
+    {
+      "from": "/compare/kexinyun-vs-dalaoyun/",
+      "to": "/compare/kexinyun-vs-huoying/",
+      "anchor": "1v1 横评 可信云 vs 火萤（Firefly）：IEPL vs IPLC，150GB 月付折后同为 ¥20 怎么选？",
+      "status": "VALID"
+    },
+    {
+      "from": "/compare/kexinyun-vs-dalaoyun/",
+      "to": "/tools/",
+      "anchor": "智能工具 预算 + 流量一键反选器 输入月预算与月流量，一键筛出全库 21 个品牌达标档位。",
+      "status": "VALID"
+    },
+    {
+      "from": "/compare/kexinyun-vs-huoying/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/compare/kexinyun-vs-huoying/",
+      "to": "/compare/",
+      "anchor": "品牌 1v1 横评",
+      "status": "VALID"
+    },
+    {
+      "from": "/compare/kexinyun-vs-huoying/",
+      "to": "/airport/kexinyun/",
+      "anchor": "可信云",
+      "status": "VALID"
+    },
+    {
+      "from": "/compare/kexinyun-vs-huoying/",
+      "to": "/airport/huoying/",
+      "anchor": "火萤（Firefly）",
+      "status": "VALID"
+    },
+    {
+      "from": "/compare/kexinyun-vs-huoying/",
+      "to": "/compare/kexinyun-vs-dalaoyun/",
+      "anchor": "1v1 横评 可信云 vs 大佬云：同为 IEPL 专线与 8 折优惠，套餐价格与节点怎么选？ 可信云（kexin888",
+      "status": "VALID"
+    },
+    {
+      "from": "/compare/kexinyun-vs-huoying/",
+      "to": "/compare/kexinyun-vs-jijie/",
+      "anchor": "1v1 横评 可信云 vs 边缘节点（极界）：8折全 IEPL 专线 vs 78折/三年75折阶梯优惠横评 两者均标称全",
+      "status": "VALID"
+    },
+    {
+      "from": "/compare/kexinyun-vs-huoying/",
+      "to": "/tools/",
+      "anchor": "智能工具 预算 + 流量一键反选器 输入月预算与月流量，一键筛出全库 21 个品牌达标档位。",
+      "status": "VALID"
+    },
+    {
+      "from": "/compare/kexinyun-vs-jijie/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/compare/kexinyun-vs-jijie/",
+      "to": "/compare/",
+      "anchor": "品牌 1v1 横评",
+      "status": "VALID"
+    },
+    {
+      "from": "/compare/kexinyun-vs-jijie/",
+      "to": "/airport/kexinyun/",
+      "anchor": "可信云",
+      "status": "VALID"
+    },
+    {
+      "from": "/compare/kexinyun-vs-jijie/",
+      "to": "/airport/jijie/",
+      "anchor": "边缘节点（极界）",
+      "status": "VALID"
+    },
+    {
+      "from": "/compare/kexinyun-vs-jijie/",
+      "to": "/compare/kexinyun-vs-dalaoyun/",
+      "anchor": "1v1 横评 可信云 vs 大佬云：同为 IEPL 专线与 8 折优惠，套餐价格与节点怎么选？ 可信云（kexin888",
+      "status": "VALID"
+    },
+    {
+      "from": "/compare/kexinyun-vs-jijie/",
+      "to": "/compare/kexinyun-vs-huoying/",
+      "anchor": "1v1 横评 可信云 vs 火萤（Firefly）：IEPL vs IPLC，150GB 月付折后同为 ¥20 怎么选？",
+      "status": "VALID"
+    },
+    {
+      "from": "/compare/kexinyun-vs-jijie/",
+      "to": "/tools/",
+      "anchor": "智能工具 预算 + 流量一键反选器 输入月预算与月流量，一键筛出全库 21 个品牌达标档位。",
+      "status": "VALID"
+    },
+    {
+      "from": "/compare/shenxing-vs-lingmao/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/compare/shenxing-vs-lingmao/",
+      "to": "/compare/",
+      "anchor": "品牌 1v1 横评",
+      "status": "VALID"
+    },
+    {
+      "from": "/compare/shenxing-vs-lingmao/",
+      "to": "/airport/shenxing/",
+      "anchor": "神行",
+      "status": "VALID"
+    },
+    {
+      "from": "/compare/shenxing-vs-lingmao/",
+      "to": "/airport/lingmao/",
+      "anchor": "灵猫网络",
+      "status": "VALID"
+    },
+    {
+      "from": "/compare/shenxing-vs-lingmao/",
+      "to": "/compare/kexinyun-vs-dalaoyun/",
+      "anchor": "1v1 横评 可信云 vs 大佬云：同为 IEPL 专线与 8 折优惠，套餐价格与节点怎么选？ 可信云（kexin888",
+      "status": "VALID"
+    },
+    {
+      "from": "/compare/shenxing-vs-lingmao/",
+      "to": "/compare/kexinyun-vs-jijie/",
+      "anchor": "1v1 横评 可信云 vs 边缘节点（极界）：8折全 IEPL 专线 vs 78折/三年75折阶梯优惠横评 两者均标称全",
+      "status": "VALID"
+    },
+    {
+      "from": "/compare/shenxing-vs-lingmao/",
+      "to": "/tools/",
+      "anchor": "智能工具 预算 + 流量一键反选器 输入月预算与月流量，一键筛出全库 21 个品牌达标档位。",
+      "status": "VALID"
+    },
+    {
+      "from": "/disclaimer/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/annual/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/annual/",
+      "to": "/airport-discount/",
+      "anchor": "优惠专题",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/annual/",
+      "to": "/airport/jijie/",
+      "anchor": "边缘节点（极界）",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/annual/",
+      "to": "/airport/shenxing/",
+      "anchor": "神行",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/annual/",
+      "to": "/airport/feimaoyun/",
+      "anchor": "飞猫云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/annual/",
+      "to": "/airport/kexinyun/",
+      "anchor": "可信云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/annual/",
+      "to": "/airport/kuajie/",
+      "anchor": "跨界云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/annual/",
+      "to": "/airport/wuyoulianjie/",
+      "anchor": "无忧链接",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/annual/",
+      "to": "/airport/quanqiuyun/",
+      "anchor": "全球云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/annual/",
+      "to": "/airport/weitu/",
+      "anchor": "唯兔云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/annual/",
+      "to": "/airport/guangsuyun/",
+      "anchor": "光速云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/annual/",
+      "to": "/airport/lingmao/",
+      "anchor": "灵猫网络",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/annual/",
+      "to": "/airport/yinxingren/",
+      "anchor": "隐形人",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/annual/",
+      "to": "/airport/sogoyun/",
+      "anchor": "Sogo云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/annual/",
+      "to": "/airport/yifanyun/",
+      "anchor": "一翻云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/annual/",
+      "to": "/airport/huoying/",
+      "anchor": "火萤（Firefly）",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/annual/",
+      "to": "/airport/shanyue/",
+      "anchor": "闪跃",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/annual/",
+      "to": "/airport/u1s1/",
+      "anchor": "U1S1",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/annual/",
+      "to": "/airport/xingdaomeng/",
+      "anchor": "星岛梦",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/annual/",
+      "to": "/airport/yunjiexian/",
+      "anchor": "云界线",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/annual/",
+      "to": "/airport/muguang/",
+      "anchor": "暮光加速",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/annual/",
+      "to": "/airport/weifeng/",
+      "anchor": "微风网络",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/annual/",
+      "to": "/guides/annual-vs-monthly-cost/",
+      "anchor": "三级深度 年付优惠值得买吗？年付与月付真实成本与风险拆解 量化测算多周期预付回本线与服务存续风险。",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/annual/",
+      "to": "/guides/stacking-rules/",
+      "anchor": "三级规则 优惠码与年付折扣能叠加吗？ 拆解折上折互斥规则与续费边界。",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/annual/",
+      "to": "/tools/",
+      "anchor": "决策工具 套餐优惠比较器 把不同品牌年付档与月付档放进同一张表对比。",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/expired/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/expired/",
+      "to": "/airport-discount/",
+      "anchor": "优惠专题",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/expired/",
+      "to": "/airport/shenxing/",
+      "anchor": "神行",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/expired/",
+      "to": "/airport/yunjiexian/",
+      "anchor": "云界线",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/expired/",
+      "to": "/discount/verified/",
+      "anchor": "已核验有效库",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/expired/",
+      "to": "/airport-promo-code/",
+      "anchor": "S+ 防坑 机场优惠码是真的吗？防坑核验指南 了解本站四层数据核验与冲突保留规范。",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/expired/",
+      "to": "/research/",
+      "anchor": "原创研究 原创价格与历史优惠研究 查看首轮基线横截面数据与开源复算口径。",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/limited-time/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/limited-time/",
+      "to": "/airport-discount/",
+      "anchor": "优惠专题",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/limited-time/",
+      "to": "/airport/jijie/",
+      "anchor": "边缘节点（极界）",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/limited-time/",
+      "to": "/airport/weitu/",
+      "anchor": "唯兔云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/limited-time/",
+      "to": "/airport/kexinyun/",
+      "anchor": "可信云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/limited-time/",
+      "to": "/discount/expired/",
+      "anchor": "过期与历史档案页",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/limited-time/",
+      "to": "/discount/verified/",
+      "anchor": "有效数据库 已核验有效优惠汇总 直接获取全部 22 条当前有效的优惠码与长周期折扣。",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/limited-time/",
+      "to": "/airport-promo-code/",
+      "anchor": "S+ 防坑 机场优惠码是真的吗？防坑核验指南 识破伪造倒计时与过期假码套路。",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/monthly/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/monthly/",
+      "to": "/airport-discount/",
+      "anchor": "优惠专题",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/monthly/",
+      "to": "/airport/weitu/",
+      "anchor": "唯兔云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/monthly/",
+      "to": "/airport/wuyoulianjie/",
+      "anchor": "无忧链接",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/monthly/",
+      "to": "/airport/dalaoyun/",
+      "anchor": "大佬云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/monthly/",
+      "to": "/airport/kuajie/",
+      "anchor": "跨界云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/monthly/",
+      "to": "/airport/u1s1/",
+      "anchor": "U1S1",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/monthly/",
+      "to": "/airport/muguang/",
+      "anchor": "暮光加速",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/monthly/",
+      "to": "/airport/quanqiuyun/",
+      "anchor": "全球云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/monthly/",
+      "to": "/airport/yifanyun/",
+      "anchor": "一翻云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/monthly/",
+      "to": "/airport/jijie/",
+      "anchor": "边缘节点（极界）",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/monthly/",
+      "to": "/airport/shanyue/",
+      "anchor": "闪跃",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/monthly/",
+      "to": "/airport/yinxingren/",
+      "anchor": "隐形人",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/monthly/",
+      "to": "/airport/guangsuyun/",
+      "anchor": "光速云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/monthly/",
+      "to": "/airport/kexinyun/",
+      "anchor": "可信云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/monthly/",
+      "to": "/airport/huoying/",
+      "anchor": "火萤（Firefly）",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/monthly/",
+      "to": "/airport/lingmao/",
+      "anchor": "灵猫网络",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/monthly/",
+      "to": "/airport/feimaoyun/",
+      "anchor": "飞猫云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/monthly/",
+      "to": "/airport/sogoyun/",
+      "anchor": "Sogo云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/monthly/",
+      "to": "/airport/xingdaomeng/",
+      "anchor": "星岛梦",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/monthly/",
+      "to": "/airport/weifeng/",
+      "anchor": "微风网络",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/monthly/",
+      "to": "/discount/annual/",
+      "anchor": "二级专题 年付优惠专区（长周期对比） 月付试用满意后，查看如何转为年付进一步省钱。",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/monthly/",
+      "to": "/tools/",
+      "anchor": "决策工具 套餐优惠比较器 挑选最多 3 个月付或年付档位并排比算。",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/monthly/",
+      "to": "/airport-discount-ranking/",
+      "anchor": "核心排行 机场折扣排行榜 查看各品牌客观 100 分完整排名。",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/new-user/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/new-user/",
+      "to": "/airport-discount/",
+      "anchor": "优惠专题",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/new-user/",
+      "to": "/airport/kexinyun/",
+      "anchor": "可信云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/new-user/",
+      "to": "/airport/shenxing/",
+      "anchor": "神行",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/new-user/",
+      "to": "/airport/yunjiexian/",
+      "anchor": "云界线",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/new-user/",
+      "to": "/airport/jijie/",
+      "anchor": "边缘节点（极界）",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/new-user/",
+      "to": "/airport/yinxingren/",
+      "anchor": "隐形人",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/new-user/",
+      "to": "/airport/quanqiuyun/",
+      "anchor": "全球云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/new-user/",
+      "to": "/airport/dalaoyun/",
+      "anchor": "大佬云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/new-user/",
+      "to": "/airport/kuajie/",
+      "anchor": "跨界云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/new-user/",
+      "to": "/airport/feimaoyun/",
+      "anchor": "飞猫云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/new-user/",
+      "to": "/discount/monthly/",
+      "anchor": "二级专题 月付折扣与低门槛方案专区 集中对比 13–25 元已核验折后月付档位与每 GB 单价。",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/new-user/",
+      "to": "/airport-discount-guide/",
+      "anchor": "S+ 教程 机场优惠码使用与排障完整教程 解决首单废单阻塞、输入无效与空格误差。",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-100-annual/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-100-annual/",
+      "to": "/discount/annual/",
+      "anchor": "年付优惠专区",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-100-annual/",
+      "to": "/airport/feimaoyun/",
+      "anchor": "飞猫云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-100-annual/",
+      "to": "/airport/jijie/",
+      "anchor": "边缘节点（极界）",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-100-annual/",
+      "to": "/airport/kexinyun/",
+      "anchor": "可信云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-100-annual/",
+      "to": "/airport/kuajie/",
+      "anchor": "跨界云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-100-annual/",
+      "to": "/airport/wuyoulianjie/",
+      "anchor": "无忧链接",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-100-annual/",
+      "to": "/airport/quanqiuyun/",
+      "anchor": "全球云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-100-annual/",
+      "to": "/airport/weitu/",
+      "anchor": "唯兔云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-100-annual/",
+      "to": "/airport/guangsuyun/",
+      "anchor": "光速云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-100-annual/",
+      "to": "/airport/lingmao/",
+      "anchor": "灵猫网络",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-100-annual/",
+      "to": "/airport/yinxingren/",
+      "anchor": "隐形人",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-100-annual/",
+      "to": "/airport/sogoyun/",
+      "anchor": "Sogo云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-100-annual/",
+      "to": "/airport/yifanyun/",
+      "anchor": "一翻云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-100-annual/",
+      "to": "/airport/huoying/",
+      "anchor": "火萤（Firefly）",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-100-annual/",
+      "to": "/airport/shanyue/",
+      "anchor": "闪跃",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-100-annual/",
+      "to": "/airport/u1s1/",
+      "anchor": "U1S1",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-100-annual/",
+      "to": "/airport/xingdaomeng/",
+      "anchor": "星岛梦",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-100-annual/",
+      "to": "/airport/shenxing/",
+      "anchor": "神行",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-100-annual/",
+      "to": "/airport/yunjiexian/",
+      "anchor": "云界线",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-100-annual/",
+      "to": "/guides/annual-vs-monthly-cost/",
+      "anchor": "深度指南 机场年付优惠值得买吗？回本周期测算 量化拆解年付回本月份数与不可退款风控底线。",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-100-annual/",
+      "to": "/discount/under-20/",
+      "anchor": "预算聚类 20元以内月付优惠精选榜 担心年付踩坑？先花 15–20 元按月实测晚高峰。",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-20/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-20/",
+      "to": "/airport-discount/",
+      "anchor": "优惠专题",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-20/",
+      "to": "/airport/weitu/",
+      "anchor": "唯兔云 · 节假日限时开启",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-20/",
+      "to": "/airport/jijie/",
+      "anchor": "边缘节点（极界） · 限时体验月付小包",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-20/",
+      "to": "/airport/wuyoulianjie/",
+      "anchor": "无忧链接 · 舒心链接",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-20/",
+      "to": "/airport/dalaoyun/",
+      "anchor": "大佬云 · 起步档月付（100GB）",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-20/",
+      "to": "/airport/kuajie/",
+      "anchor": "跨界云 · 轻云 Lite",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-20/",
+      "to": "/airport/u1s1/",
+      "anchor": "U1S1 · 普通人真够了包",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-20/",
+      "to": "/airport/muguang/",
+      "anchor": "暮光加速 · 基础版",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-20/",
+      "to": "/airport/quanqiuyun/",
+      "anchor": "全球云 · BGP智能优化入门方案",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-20/",
+      "to": "/airport/yifanyun/",
+      "anchor": "一翻云 · 轻享版",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-20/",
+      "to": "/airport/shanyue/",
+      "anchor": "闪跃",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-20/",
+      "to": "/airport/yinxingren/",
+      "anchor": "隐形人",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-20/",
+      "to": "/airport/guangsuyun/",
+      "anchor": "光速云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-20/",
+      "to": "/airport/shenxing/",
+      "anchor": "神行",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-20/",
+      "to": "/airport/yunjiexian/",
+      "anchor": "云界线",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-20/",
+      "to": "/airport/kexinyun/",
+      "anchor": "可信云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-20/",
+      "to": "/airport/huoying/",
+      "anchor": "火萤（Firefly）",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-20/",
+      "to": "/airport/lingmao/",
+      "anchor": "灵猫网络",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-20/",
+      "to": "/airport/feimaoyun/",
+      "anchor": "飞猫云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-20/",
+      "to": "/discount/under-100-annual/",
+      "anchor": "预算聚类 100元以内年付机场小包对比 如果月耗低于 60GB，看看百元内整年保活方案能省多少。",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-20/",
+      "to": "/tools/",
+      "anchor": "智能工具 预算 + 流量一键反选器 自定义你的最高月预算与最低流量需求实时筛选。",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/under-20/",
+      "to": "/compare/kexinyun-vs-dalaoyun/",
+      "anchor": "品牌横评 可信云 vs 大佬云 1v1 深度对比 同为 IEPL 专线且 8 折，20 元以内该选谁？",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/verified/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/verified/",
+      "to": "/airport-discount/",
+      "anchor": "优惠专题",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/verified/",
+      "to": "/discount/expired/",
+      "anchor": "历史与待核验档案页",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/verified/",
+      "to": "/airport/jijie/",
+      "anchor": "边缘节点（极界）",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/verified/",
+      "to": "/airport/yinxingren/",
+      "anchor": "隐形人",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/verified/",
+      "to": "/airport/quanqiuyun/",
+      "anchor": "全球云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/verified/",
+      "to": "/airport/dalaoyun/",
+      "anchor": "大佬云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/verified/",
+      "to": "/airport/kuajie/",
+      "anchor": "跨界云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/verified/",
+      "to": "/airport/feimaoyun/",
+      "anchor": "飞猫云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/verified/",
+      "to": "/airport/shenxing/",
+      "anchor": "神行",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/verified/",
+      "to": "/airport/huoying/",
+      "anchor": "火萤（Firefly）",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/verified/",
+      "to": "/airport/wuyoulianjie/",
+      "anchor": "无忧链接",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/verified/",
+      "to": "/airport/kexinyun/",
+      "anchor": "可信云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/verified/",
+      "to": "/airport/muguang/",
+      "anchor": "暮光加速",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/verified/",
+      "to": "/airport/u1s1/",
+      "anchor": "U1S1",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/verified/",
+      "to": "/airport/lingmao/",
+      "anchor": "灵猫网络",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/verified/",
+      "to": "/airport/shanyue/",
+      "anchor": "闪跃",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/verified/",
+      "to": "/airport/guangsuyun/",
+      "anchor": "光速云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/verified/",
+      "to": "/airport/weifeng/",
+      "anchor": "微风网络",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/verified/",
+      "to": "/airport/sogoyun/",
+      "anchor": "Sogo云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/verified/",
+      "to": "/airport/yifanyun/",
+      "anchor": "一翻云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/verified/",
+      "to": "/airport/xingdaomeng/",
+      "anchor": "星岛梦",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/verified/",
+      "to": "/airport/weitu/",
+      "anchor": "唯兔云",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/verified/",
+      "to": "/verification-methodology/",
+      "anchor": "平台规范 数据核验方法与评分细则 了解 ACTIVE / PENDING / UNVERIFIED 状态判定口径。",
+      "status": "VALID"
+    },
+    {
+      "from": "/discount/verified/",
+      "to": "/tools/",
+      "anchor": "决策工具 机场折扣计算器与比较器 本地测算任意折后价与跨品牌名义单价。",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/annual-vs-monthly-cost/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/annual-vs-monthly-cost/",
+      "to": "/guides/",
+      "anchor": "优惠攻略与排障库",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/annual-vs-monthly-cost/",
+      "to": "/tools/",
+      "anchor": "打开折扣计算器",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/annual-vs-monthly-cost/",
+      "to": "/airport-discount-ranking/",
+      "anchor": "查看折扣排行榜",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/annual-vs-monthly-cost/",
+      "to": "/discount/annual/",
+      "anchor": "年付优惠专区",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/annual-vs-monthly-cost/",
+      "to": "/discount/under-100-annual/",
+      "anchor": "百元以内年付小包对比",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/annual-vs-monthly-cost/",
+      "to": "/guides/coupon-not-working/",
+      "anchor": "相关攻略 机场优惠码输入后无效或价格没有变化怎么办？7步排查与解决清单 针对结账时提示优惠券不存在、不适用于此套餐或点击",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/annual-vs-monthly-cost/",
+      "to": "/guides/one-time-vs-recurring-traffic/",
+      "anchor": "相关攻略 一次性不限时流量包 vs 周期月付/年付怎么选？静态每GB成本全核算 拒绝把一次性流量包混入周期套餐比较：用本",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/annual-vs-monthly-cost/",
+      "to": "/guides/stacking-rules/",
+      "anchor": "相关攻略 机场优惠码可以重复使用或与年付折扣叠加吗？真实计费规则拆解 厘清机场优惠码能否多次复购使用、老用户续费规则，以",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/annual-vs-monthly-cost/",
+      "to": "/airport-discount/",
+      "anchor": "S++ 旗舰 2027机场优惠码大全（核心旗舰） 返回万字核心百科查阅全站 21 品牌数据库与预算决策矩阵。",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/annual-vs-monthly-cost/",
+      "to": "/airport-discount-guide/",
+      "anchor": "S+ 教程 机场优惠券使用与排障完整教程 6 步标准兑换流与 7 大报错根因排查。",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/coupon-not-working/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/coupon-not-working/",
+      "to": "/guides/",
+      "anchor": "优惠攻略与排障库",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/coupon-not-working/",
+      "to": "/tools/",
+      "anchor": "打开折扣计算器",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/coupon-not-working/",
+      "to": "/airport-discount-ranking/",
+      "anchor": "查看折扣排行榜",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/coupon-not-working/",
+      "to": "/discount/verified/",
+      "anchor": "已核验有效优惠数据库",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/coupon-not-working/",
+      "to": "/guides/annual-vs-monthly-cost/",
+      "anchor": "相关攻略 机场年付优惠值得买吗？年付与月付真实成本、回本线与风险量化分析 结合神行、灵猫、边缘节点与可信云等真实套餐数据",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/coupon-not-working/",
+      "to": "/guides/one-time-vs-recurring-traffic/",
+      "anchor": "相关攻略 一次性不限时流量包 vs 周期月付/年付怎么选？静态每GB成本全核算 拒绝把一次性流量包混入周期套餐比较：用本",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/coupon-not-working/",
+      "to": "/guides/stacking-rules/",
+      "anchor": "相关攻略 机场优惠码可以重复使用或与年付折扣叠加吗？真实计费规则拆解 厘清机场优惠码能否多次复购使用、老用户续费规则，以",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/coupon-not-working/",
+      "to": "/airport-discount/",
+      "anchor": "S++ 旗舰 2027机场优惠码大全（核心旗舰） 返回万字核心百科查阅全站 21 品牌数据库与预算决策矩阵。",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/coupon-not-working/",
+      "to": "/airport-discount-guide/",
+      "anchor": "S+ 教程 机场优惠券使用与排障完整教程 6 步标准兑换流与 7 大报错根因排查。",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/iepl-vs-iplc-discount-value/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/iepl-vs-iplc-discount-value/",
+      "to": "/guides/",
+      "anchor": "优惠攻略与排障库",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/iepl-vs-iplc-discount-value/",
+      "to": "/tools/",
+      "anchor": "打开折扣计算器",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/iepl-vs-iplc-discount-value/",
+      "to": "/airport-discount-ranking/",
+      "anchor": "查看折扣排行榜",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/iepl-vs-iplc-discount-value/",
+      "to": "/guides/proprietary-client-vs-subscription/",
+      "anchor": "专属客户端 vs 第三方订阅选型指南",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/iepl-vs-iplc-discount-value/",
+      "to": "/compare/kexinyun-vs-dalaoyun/",
+      "anchor": "可信云 vs 大佬云",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/iepl-vs-iplc-discount-value/",
+      "to": "/compare/kexinyun-vs-jijie/",
+      "anchor": "可信云 vs 边缘节点（极界）",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/iepl-vs-iplc-discount-value/",
+      "to": "/discount/under-20/",
+      "anchor": "20元以内月付优惠精选榜",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/iepl-vs-iplc-discount-value/",
+      "to": "/guides/annual-vs-monthly-cost/",
+      "anchor": "相关攻略 机场年付优惠值得买吗？年付与月付真实成本、回本线与风险量化分析 结合神行、灵猫、边缘节点与可信云等真实套餐数据",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/iepl-vs-iplc-discount-value/",
+      "to": "/guides/coupon-not-working/",
+      "anchor": "相关攻略 机场优惠码输入后无效或价格没有变化怎么办？7步排查与解决清单 针对结账时提示优惠券不存在、不适用于此套餐或点击",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/iepl-vs-iplc-discount-value/",
+      "to": "/guides/one-time-vs-recurring-traffic/",
+      "anchor": "相关攻略 一次性不限时流量包 vs 周期月付/年付怎么选？静态每GB成本全核算 拒绝把一次性流量包混入周期套餐比较：用本",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/iepl-vs-iplc-discount-value/",
+      "to": "/airport-discount/",
+      "anchor": "S++ 旗舰 2027机场优惠码大全（核心旗舰） 返回万字核心百科查阅全站 21 品牌数据库与预算决策矩阵。",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/iepl-vs-iplc-discount-value/",
+      "to": "/airport-discount-guide/",
+      "anchor": "S+ 教程 机场优惠券使用与排障完整教程 6 步标准兑换流与 7 大报错根因排查。",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/",
+      "to": "/guides/annual-vs-monthly-cost/",
+      "anchor": "A 级专题 机场年付优惠值得买吗 机场年付优惠值得买吗？年付与月付真实成本、回本线与风险量化分析 结合神行、灵猫、边缘节",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/",
+      "to": "/guides/coupon-not-working/",
+      "anchor": "A 级专题 机场优惠码为什么无效 机场优惠码输入后无效或价格没有变化怎么办？7步排查与解决清单 针对结账时提示优惠券不存",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/",
+      "to": "/guides/one-time-vs-recurring-traffic/",
+      "anchor": "A 级专题 机场一次性不限时流量包 一次性不限时流量包 vs 周期月付/年付怎么选？静态每GB成本全核算 拒绝把一次性流",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/",
+      "to": "/guides/stacking-rules/",
+      "anchor": "A 级专题 机场优惠码和套餐折扣可以叠加吗 机场优惠码可以重复使用或与年付折扣叠加吗？真实计费规则拆解 厘清机场优惠码能",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/",
+      "to": "/guides/iepl-vs-iplc-discount-value/",
+      "anchor": "A 级专题 IEPL和IPLC专线机场优惠 IEPL 与 IPLC 专线机场优惠怎么选？不同线路架构的折后性价比深度研究",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/",
+      "to": "/guides/proprietary-client-vs-subscription/",
+      "anchor": "A 级专题 专属客户端和第三方订阅机场怎么选 专属客户端 vs 第三方订阅机场：拿到 8 折优惠码前必看的设备兼容清单 ",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/one-time-vs-recurring-traffic/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/one-time-vs-recurring-traffic/",
+      "to": "/guides/",
+      "anchor": "优惠攻略与排障库",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/one-time-vs-recurring-traffic/",
+      "to": "/tools/",
+      "anchor": "打开折扣计算器",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/one-time-vs-recurring-traffic/",
+      "to": "/airport-discount-ranking/",
+      "anchor": "查看折扣排行榜",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/one-time-vs-recurring-traffic/",
+      "to": "/guides/annual-vs-monthly-cost/",
+      "anchor": "相关攻略 机场年付优惠值得买吗？年付与月付真实成本、回本线与风险量化分析 结合神行、灵猫、边缘节点与可信云等真实套餐数据",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/one-time-vs-recurring-traffic/",
+      "to": "/guides/coupon-not-working/",
+      "anchor": "相关攻略 机场优惠码输入后无效或价格没有变化怎么办？7步排查与解决清单 针对结账时提示优惠券不存在、不适用于此套餐或点击",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/one-time-vs-recurring-traffic/",
+      "to": "/guides/stacking-rules/",
+      "anchor": "相关攻略 机场优惠码可以重复使用或与年付折扣叠加吗？真实计费规则拆解 厘清机场优惠码能否多次复购使用、老用户续费规则，以",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/one-time-vs-recurring-traffic/",
+      "to": "/airport-discount/",
+      "anchor": "S++ 旗舰 2027机场优惠码大全（核心旗舰） 返回万字核心百科查阅全站 21 品牌数据库与预算决策矩阵。",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/one-time-vs-recurring-traffic/",
+      "to": "/airport-discount-guide/",
+      "anchor": "S+ 教程 机场优惠券使用与排障完整教程 6 步标准兑换流与 7 大报错根因排查。",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/proprietary-client-vs-subscription/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/proprietary-client-vs-subscription/",
+      "to": "/guides/",
+      "anchor": "优惠攻略与排障库",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/proprietary-client-vs-subscription/",
+      "to": "/tools/",
+      "anchor": "打开折扣计算器",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/proprietary-client-vs-subscription/",
+      "to": "/airport-discount-ranking/",
+      "anchor": "查看折扣排行榜",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/proprietary-client-vs-subscription/",
+      "to": "/guides/annual-vs-monthly-cost/",
+      "anchor": "相关攻略 机场年付优惠值得买吗？年付与月付真实成本、回本线与风险量化分析 结合神行、灵猫、边缘节点与可信云等真实套餐数据",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/proprietary-client-vs-subscription/",
+      "to": "/guides/coupon-not-working/",
+      "anchor": "相关攻略 机场优惠码输入后无效或价格没有变化怎么办？7步排查与解决清单 针对结账时提示优惠券不存在、不适用于此套餐或点击",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/proprietary-client-vs-subscription/",
+      "to": "/guides/one-time-vs-recurring-traffic/",
+      "anchor": "相关攻略 一次性不限时流量包 vs 周期月付/年付怎么选？静态每GB成本全核算 拒绝把一次性流量包混入周期套餐比较：用本",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/proprietary-client-vs-subscription/",
+      "to": "/airport-discount/",
+      "anchor": "S++ 旗舰 2027机场优惠码大全（核心旗舰） 返回万字核心百科查阅全站 21 品牌数据库与预算决策矩阵。",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/proprietary-client-vs-subscription/",
+      "to": "/airport-discount-guide/",
+      "anchor": "S+ 教程 机场优惠券使用与排障完整教程 6 步标准兑换流与 7 大报错根因排查。",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/stacking-rules/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/stacking-rules/",
+      "to": "/guides/",
+      "anchor": "优惠攻略与排障库",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/stacking-rules/",
+      "to": "/tools/",
+      "anchor": "打开折扣计算器",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/stacking-rules/",
+      "to": "/airport-discount-ranking/",
+      "anchor": "查看折扣排行榜",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/stacking-rules/",
+      "to": "/discount/annual/",
+      "anchor": "官方年付直降方案",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/stacking-rules/",
+      "to": "/guides/annual-vs-monthly-cost/",
+      "anchor": "相关攻略 机场年付优惠值得买吗？年付与月付真实成本、回本线与风险量化分析 结合神行、灵猫、边缘节点与可信云等真实套餐数据",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/stacking-rules/",
+      "to": "/guides/coupon-not-working/",
+      "anchor": "相关攻略 机场优惠码输入后无效或价格没有变化怎么办？7步排查与解决清单 针对结账时提示优惠券不存在、不适用于此套餐或点击",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/stacking-rules/",
+      "to": "/guides/one-time-vs-recurring-traffic/",
+      "anchor": "相关攻略 一次性不限时流量包 vs 周期月付/年付怎么选？静态每GB成本全核算 拒绝把一次性流量包混入周期套餐比较：用本",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/stacking-rules/",
+      "to": "/airport-discount/",
+      "anchor": "S++ 旗舰 2027机场优惠码大全（核心旗舰） 返回万字核心百科查阅全站 21 品牌数据库与预算决策矩阵。",
+      "status": "VALID"
+    },
+    {
+      "from": "/guides/stacking-rules/",
+      "to": "/airport-discount-guide/",
+      "anchor": "S+ 教程 机场优惠券使用与排障完整教程 6 步标准兑换流与 7 大报错根因排查。",
+      "status": "VALID"
+    },
+    {
+      "from": "/",
+      "to": "/discount/under-20/",
+      "anchor": "20元以内月付精选",
+      "status": "VALID"
+    },
+    {
+      "from": "/",
+      "to": "/compare/",
+      "anchor": "热门品牌 1v1 横评",
+      "status": "VALID"
+    },
+    {
+      "from": "/",
+      "to": "/tools/",
+      "anchor": "预算反选 & 计算器",
+      "status": "VALID"
+    },
+    {
+      "from": "/",
+      "to": "/airport-discount/",
+      "anchor": "阅读万字旗舰指南",
+      "status": "VALID"
+    },
+    {
+      "from": "/",
+      "to": "/airport/kexinyun/",
+      "anchor": "查看可信云档案",
+      "status": "VALID"
+    },
+    {
+      "from": "/",
+      "to": "/airport/jijie/",
+      "anchor": "完整档案",
+      "status": "VALID"
+    },
+    {
+      "from": "/",
+      "to": "/discount/verified/",
+      "anchor": "查看全部核验记录 →",
+      "status": "VALID"
+    },
+    {
+      "from": "/",
+      "to": "/airport/yinxingren/",
+      "anchor": "隐形人",
+      "status": "VALID"
+    },
+    {
+      "from": "/",
+      "to": "/airport/quanqiuyun/",
+      "anchor": "全球云",
+      "status": "VALID"
+    },
+    {
+      "from": "/",
+      "to": "/airport/dalaoyun/",
+      "anchor": "大佬云",
+      "status": "VALID"
+    },
+    {
+      "from": "/",
+      "to": "/airport/kuajie/",
+      "anchor": "跨界云",
+      "status": "VALID"
+    },
+    {
+      "from": "/",
+      "to": "/airport/feimaoyun/",
+      "anchor": "飞猫云",
+      "status": "VALID"
+    },
+    {
+      "from": "/",
+      "to": "/airport/shenxing/",
+      "anchor": "神行",
+      "status": "VALID"
+    },
+    {
+      "from": "/",
+      "to": "/airport/huoying/",
+      "anchor": "火萤（Firefly）",
+      "status": "VALID"
+    },
+    {
+      "from": "/",
+      "to": "/airport/wuyoulianjie/",
+      "anchor": "无忧链接",
+      "status": "VALID"
+    },
+    {
+      "from": "/",
+      "to": "/airport/muguang/",
+      "anchor": "暮光加速",
+      "status": "VALID"
+    },
+    {
+      "from": "/",
+      "to": "/airport/u1s1/",
+      "anchor": "U1S1",
+      "status": "VALID"
+    },
+    {
+      "from": "/",
+      "to": "/airport/lingmao/",
+      "anchor": "灵猫网络",
+      "status": "VALID"
+    },
+    {
+      "from": "/",
+      "to": "/airport/shanyue/",
+      "anchor": "闪跃",
+      "status": "VALID"
+    },
+    {
+      "from": "/",
+      "to": "/airport/guangsuyun/",
+      "anchor": "光速云",
+      "status": "VALID"
+    },
+    {
+      "from": "/",
+      "to": "/airport/weifeng/",
+      "anchor": "微风网络",
+      "status": "VALID"
+    },
+    {
+      "from": "/",
+      "to": "/airport/sogoyun/",
+      "anchor": "Sogo云",
+      "status": "VALID"
+    },
+    {
+      "from": "/",
+      "to": "/airport/yifanyun/",
+      "anchor": "一翻云",
+      "status": "VALID"
+    },
+    {
+      "from": "/",
+      "to": "/airport/xingdaomeng/",
+      "anchor": "星岛梦",
+      "status": "VALID"
+    },
+    {
+      "from": "/",
+      "to": "/airport/weitu/",
+      "anchor": "唯兔云",
+      "status": "VALID"
+    },
+    {
+      "from": "/",
+      "to": "/airport-discount-ranking/",
+      "anchor": "查看完整排行榜与评分算法 →",
+      "status": "VALID"
+    },
+    {
+      "from": "/",
+      "to": "/discount/limited-time/",
+      "anchor": "限时活动追踪页 →",
+      "status": "VALID"
+    },
+    {
+      "from": "/",
+      "to": "/discount/expired/",
+      "anchor": "历史与待核验档案",
+      "status": "VALID"
+    },
+    {
+      "from": "/",
+      "to": "/discount/new-user/",
+      "anchor": "进入新人专享专题 →",
+      "status": "VALID"
+    },
+    {
+      "from": "/",
+      "to": "/airport/yunjiexian/",
+      "anchor": "云界线",
+      "status": "VALID"
+    },
+    {
+      "from": "/",
+      "to": "/discount/annual/",
+      "anchor": "查看年付专题深度对比 →",
+      "status": "VALID"
+    },
+    {
+      "from": "/",
+      "to": "/airports/",
+      "anchor": "独立完整品牌库页 →",
+      "status": "VALID"
+    },
+    {
+      "from": "/",
+      "to": "/airport-discount-guide/",
+      "anchor": "查看完整图文教程 →",
+      "status": "VALID"
+    },
+    {
+      "from": "/",
+      "to": "/airport-promo-code/",
+      "anchor": "S+ 防坑支柱 机场优惠码是真的吗？核验方法与消费防坑 拆解虚标原价、过期假码与不可退款风险的实操辨别法。",
+      "status": "VALID"
+    },
+    {
+      "from": "/",
+      "to": "/guides/coupon-not-working/",
+      "anchor": "长尾排障 优惠码输入后无效或价格无变化怎么办？ 排查年付排除、大小写空格、已用限额与周期冲突。",
+      "status": "VALID"
+    },
+    {
+      "from": "/",
+      "to": "/guides/stacking-rules/",
+      "anchor": "规则解析 优惠码可以重复使用或叠加年付折扣吗？ 分清续费折扣、首单折扣与长期付款自带折的真实边界。",
+      "status": "VALID"
+    },
+    {
+      "from": "/",
+      "to": "/guides/iepl-vs-iplc-discount-value/",
+      "anchor": "四级线路研究 IEPL 与 IPLC 专线机场优惠性价比研究 实算专线与中转架构的折后每 GB 差距。",
+      "status": "VALID"
+    },
+    {
+      "from": "/",
+      "to": "/guides/proprietary-client-vs-subscription/",
+      "anchor": "四级设备兼容 专属客户端 vs 第三方订阅选型清单 用 8 折码下单前先核对软路由与多端适配。",
+      "status": "VALID"
+    },
+    {
+      "from": "/",
+      "to": "/research/",
+      "anchor": "进入原创研究与历史档案 →",
+      "status": "VALID"
+    },
+    {
+      "from": "/privacy/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/research/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/research/",
+      "to": "/airport/lingmao/",
+      "anchor": "灵猫网络 · 灵猫年付 Big",
+      "status": "VALID"
+    },
+    {
+      "from": "/research/",
+      "to": "/airport/kuajie/",
+      "anchor": "跨界云 · FF Infinity",
+      "status": "VALID"
+    },
+    {
+      "from": "/research/",
+      "to": "/airport/yifanyun/",
+      "anchor": "一翻云 · 尊享版",
+      "status": "VALID"
+    },
+    {
+      "from": "/research/",
+      "to": "/airport/shenxing/",
+      "anchor": "神行 · 尊享包（官方年付折）",
+      "status": "VALID"
+    },
+    {
+      "from": "/research/",
+      "to": "/airport/yinxingren/",
+      "anchor": "隐形人 · 星耀风暴365天",
+      "status": "VALID"
+    },
+    {
+      "from": "/research/",
+      "to": "/airport/weifeng/",
+      "anchor": "微风网络 · 御风 Mastery",
+      "status": "VALID"
+    },
+    {
+      "from": "/research/",
+      "to": "/tools/",
+      "anchor": "决策工具 6大原创消费决策工具 亲自在本地浏览器复算折后价、月均与每 GB 成本。",
+      "status": "VALID"
+    },
+    {
+      "from": "/research/",
+      "to": "/airport-discount-ranking/",
+      "anchor": "核心排行 机场折扣排行榜（100分客观实算） 查阅全部 19 条已核验记录的六维得分明细。",
+      "status": "VALID"
+    },
+    {
+      "from": "/research/",
+      "to": "/airport-discount/",
+      "anchor": "S++ 旗舰 2027机场优惠码大全（核心旗舰） 阅读万字深度指南与四类预算决策矩阵。",
+      "status": "VALID"
+    },
+    {
+      "from": "/search/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/search/",
+      "to": "/sitemap/",
+      "anchor": "HTML 网站地图",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/sitemap-index.xml",
+      "anchor": "/sitemap-index.xml",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/airport-discount/",
+      "anchor": "2027机场优惠码大全（S++ 万字核心旗舰）",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/airport-discount-ranking/",
+      "anchor": "机场折扣排行榜（S+ 客观 100 分实算）",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/airport-discount-guide/",
+      "anchor": "机场优惠券怎么用？复制、兑换与排障教程（S+）",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/airport-promo-code/",
+      "anchor": "机场优惠码是真的吗？真伪核验与防坑指南（S+）",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/airport-coupon/",
+      "anchor": "机场优惠券大全：优惠码与长周期折扣区别（S）",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/airports/",
+      "anchor": "机场优惠品牌库（21个达标收录品牌）",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/tools/",
+      "anchor": "6大原创消费决策工具（计算器/比较器/收藏夹）",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/research/",
+      "anchor": "原创价格研究与历史数据资产",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/discount/under-20/",
+      "anchor": "20元以内月付优惠精选榜",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/discount/under-100-annual/",
+      "anchor": "100元以内年付小包对比榜",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/discount/new-user/",
+      "anchor": "新人专享与首单优惠专区",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/discount/annual/",
+      "anchor": "年付 / 两年付 / 三年付优惠专区",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/discount/limited-time/",
+      "anchor": "限时优惠与节假日活动追踪",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/discount/monthly/",
+      "anchor": "月付折扣与低门槛试错方案",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/discount/verified/",
+      "anchor": "已核验有效优惠数据库（ACTIVE）",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/discount/expired/",
+      "anchor": "过期、待核验与未核实历史档案",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/compare/",
+      "anchor": "热门机场品牌 1v1 横评中心",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/compare/kexinyun-vs-dalaoyun/",
+      "anchor": "可信云 vs 大佬云：同为 IEPL 专线与 8 折优惠，套餐价格与节点怎么选？",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/compare/kexinyun-vs-jijie/",
+      "anchor": "可信云 vs 边缘节点（极界）：8折全 IEPL 专线 vs 78折/三年75折阶梯优惠横评",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/compare/kexinyun-vs-huoying/",
+      "anchor": "可信云 vs 火萤（Firefly）：IEPL vs IPLC，150GB 月付折后同为 ¥20 怎么选？",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/compare/shenxing-vs-lingmao/",
+      "anchor": "神行 vs 灵猫网络：官方年付直降 vs 低价年付包实算对比",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/guides/",
+      "anchor": "优惠攻略与长尾排障索引",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/guides/annual-vs-monthly-cost/",
+      "anchor": "机场年付优惠值得买吗？年付与月付真实成本、回本线与风险量化分析",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/guides/coupon-not-working/",
+      "anchor": "机场优惠码输入后无效或价格没有变化怎么办？7步排查与解决清单",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/guides/one-time-vs-recurring-traffic/",
+      "anchor": "一次性不限时流量包 vs 周期月付/年付怎么选？静态每GB成本全核算",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/guides/stacking-rules/",
+      "anchor": "机场优惠码可以重复使用或与年付折扣叠加吗？真实计费规则拆解",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/guides/iepl-vs-iplc-discount-value/",
+      "anchor": "IEPL 与 IPLC 专线机场优惠怎么选？不同线路架构的折后性价比深度研究",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/guides/proprietary-client-vs-subscription/",
+      "anchor": "专属客户端 vs 第三方订阅机场：拿到 8 折优惠码前必看的设备兼容清单",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/airport/kexinyun/",
+      "anchor": "可信云优惠码与套餐档案 /airport/kexinyun/",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/airport/dalaoyun/",
+      "anchor": "大佬云优惠码与套餐档案 /airport/dalaoyun/",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/airport/jijie/",
+      "anchor": "边缘节点（极界）优惠码与套餐档案 /airport/jijie/",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/airport/huoying/",
+      "anchor": "火萤（Firefly）优惠码与套餐档案 /airport/huoying/",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/airport/muguang/",
+      "anchor": "暮光加速优惠码与套餐档案 /airport/muguang/",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/airport/weifeng/",
+      "anchor": "微风网络优惠码与套餐档案 /airport/weifeng/",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/airport/feimaoyun/",
+      "anchor": "飞猫云优惠码与套餐档案 /airport/feimaoyun/",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/airport/wuyoulianjie/",
+      "anchor": "无忧链接优惠码与套餐档案 /airport/wuyoulianjie/",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/airport/shanyue/",
+      "anchor": "闪跃优惠码与套餐档案 /airport/shanyue/",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/airport/lingmao/",
+      "anchor": "灵猫网络优惠码与套餐档案 /airport/lingmao/",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/airport/kuajie/",
+      "anchor": "跨界云优惠码与套餐档案 /airport/kuajie/",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/airport/weitu/",
+      "anchor": "唯兔云优惠码与套餐档案 /airport/weitu/",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/airport/u1s1/",
+      "anchor": "U1S1优惠码与套餐档案 /airport/u1s1/",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/airport/guangsuyun/",
+      "anchor": "光速云优惠码与套餐档案 /airport/guangsuyun/",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/airport/sogoyun/",
+      "anchor": "Sogo云优惠码与套餐档案 /airport/sogoyun/",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/airport/xingdaomeng/",
+      "anchor": "星岛梦优惠码与套餐档案 /airport/xingdaomeng/",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/airport/yifanyun/",
+      "anchor": "一翻云优惠码与套餐档案 /airport/yifanyun/",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/airport/quanqiuyun/",
+      "anchor": "全球云优惠码与套餐档案 /airport/quanqiuyun/",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/airport/yinxingren/",
+      "anchor": "隐形人优惠码与套餐档案 /airport/yinxingren/",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/airport/shenxing/",
+      "anchor": "神行优惠码与套餐档案 /airport/shenxing/",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/airport/yunjiexian/",
+      "anchor": "云界线优惠码与套餐档案 /airport/yunjiexian/",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/about/",
+      "anchor": "关于机场折扣",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/verification-methodology/",
+      "anchor": "数据核验与评分说明",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/affiliate-disclosure/",
+      "anchor": "优惠合作披露",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/privacy/",
+      "anchor": "隐私政策",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/disclaimer/",
+      "anchor": "免责声明",
+      "status": "VALID"
+    },
+    {
+      "from": "/sitemap/",
+      "to": "/search/",
+      "anchor": "全站搜索（noindex）",
+      "status": "VALID"
+    },
+    {
+      "from": "/tools/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    },
+    {
+      "from": "/verification-methodology/",
+      "to": "/",
+      "anchor": "首页",
+      "status": "VALID"
+    }
+  ]
+}

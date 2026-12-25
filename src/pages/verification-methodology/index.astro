@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { scoringConfig } from '../../lib/db';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '数据核验与评分说明', url: '/verification-methodology/' },
+];
+---
+
+<BaseLayout
+  title="数据核验说明与客观100分优惠评分方法 — 机场折扣"
+  description="公开机场折扣五态优惠生命周期（ACTIVE/PENDING/UNVERIFIED/EXPIRED/REVOKED）、来源证据登记规范及可配置的 100 分客观评分算法。"
+  canonicalPath="/verification-methodology/"
+  breadcrumbs={breadcrumbs}
+>
+  <article class="container" style="padding-bottom:56px;">
+    <div class="glass-panel prose" style="padding:28px 30px;">
+      <div class="section-eyebrow">DATA VERIFICATION & SCORING METHODOLOGY</div>
+      <h1 style="margin-top:6px;">数据核验规范与独立优惠评分说明</h1>
+      <h2>一、五态优惠生命周期定义</h2>
+      <ul>
+        <li><code>ACTIVE</code>（已核验有效）：已核对明确授权来源，字符无冲突且具备可复算折扣规则。</li>
+        <li><code>PENDING</code>（待核验）：已录入真实线索，但折数未明、OCR 字符待核或首单价需后台确认。</li>
+        <li><code>UNVERIFIED</code>（未核实）：原始资料本身存在冲突无法确定唯一值，禁止展示于今日有效榜。</li>
+        <li><code>EXPIRED</code>（已过期）：超过明确截止日期或经核实已结束，自动移出有效推荐区并归档历史。</li>
+        <li><code>REVOKED</code>（已撤销）：品牌方提前终止或调整规则导致作废。</li>
+      </ul>
+
+      <h2>二、独立 100 分客观评分权重（v{scoringConfig.algorithmVersion}）</h2>
+      <ul>
+        {Object.values(scoringConfig.weights).map((w) => (
+          <li><strong>{w.label}（{w.maxScore}%）</strong>：{w.rule}</li>
+        ))}
+      </ul>
+
+      <h2>三、计算复算与防造假纪律</h2>
+      <p>
+        所有折后价、月均折算价、名义每 GB 成本与 100 分客观评分均通过代码自动计算，并可通过 <code>npm run research:recalculate</code> 与 <code>npm run data:validate</code> 复核。一次性流量包绝不混入周期套餐折算月均；所有历史记录严格从首次实际采集日期（2026-12-25）起算。
+      </p>
+    </div>
+  </article>
+</BaseLayout>

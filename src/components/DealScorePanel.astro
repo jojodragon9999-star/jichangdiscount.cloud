@@ -1,0 +1,58 @@
+---
+import type { ScoreBreakdown } from '../lib/types';
+
+export interface Props {
+  score: ScoreBreakdown;
+  brandName: string;
+  couponLabel: string;
+}
+
+const { score, brandName, couponLabel } = Astro.props;
+const dimensions = [
+  { label: '优惠力度', val: score.discountStrength, max: 25, color: 'var(--gold-primary)' },
+  { label: '适用范围', val: score.applicableScope, max: 20, color: 'var(--ice-blue)' },
+  { label: '核验可信度', val: score.verificationCredibility, max: 20, color: 'var(--emerald)' },
+  { label: '信息完整度', val: score.dataCompleteness, max: 15, color: '#93c5fd' },
+  { label: '用户限制友好', val: score.userRestrictions, max: 10, color: '#c4b5fd' },
+  { label: '套餐性价比', val: score.planValueRatio, max: 10, color: '#fcd34d' },
+];
+---
+
+<section class="glass-panel" style="padding:22px;">
+  <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:14px; flex-wrap:wrap; margin-bottom:16px;">
+    <div>
+      <div class="section-eyebrow" style="margin-bottom:4px;">OBJECTIVE DEAL SCORING ENGINE · v1.0</div>
+      <h3 style="margin:0; font-size:1.12rem;">{brandName} · {couponLabel} 独立客观评分拆解</h3>
+    </div>
+    <div style="text-align:right;">
+      <span class="discount-figure" style="font-size:2.1rem;">{score.total}</span>
+      <span class="num" style="color:var(--text-secondary); font-size:0.9rem;"> / 100</span>
+    </div>
+  </div>
+
+  <div style="display:grid; gap:10px; margin-bottom:16px;">
+    {dimensions.map((d) => {
+      const pct = Math.round((d.val / d.max) * 100);
+      return (
+        <div>
+          <div style="display:flex; justify-content:space-between; font-size:0.84rem; margin-bottom:4px;">
+            <span style="color:var(--text-secondary);">{d.label}</span>
+            <span class="num" style="color:var(--text-primary); font-weight:700;">{d.val} / {d.max}</span>
+          </div>
+          <div style="height:8px; border-radius:999px; background:rgba(255,255,255,0.06); overflow:hidden;">
+            <div style={`width:${pct}%; height:100%; border-radius:999px; background:${d.color};`}></div>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+
+  <ul style="margin:0; padding-left:1.2em; font-size:0.83rem; color:var(--text-secondary); line-height:1.65;">
+    {score.reasons.map((reason) => (
+      <li>{reason}</li>
+    ))}
+  </ul>
+  <p style="margin:12px 0 0; font-size:0.76rem; color:var(--text-tertiary);">
+    评分口径说明：商业推广费用、佣金与合作关系不参与任何维度计分；未完成实地结账复测前不授予核验可信度 20/20 满分。
+  </p>
+</section>

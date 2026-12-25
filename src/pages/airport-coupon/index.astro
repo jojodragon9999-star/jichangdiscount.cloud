@@ -1,0 +1,72 @@
+---
+import { getEntry, render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+
+const entry = await getEntry('pillars', 'airport-coupon');
+if (!entry) throw new Error('Missing pillar airport-coupon');
+const { Content, headings } = await render(entry);
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '机场优惠券分类与策略', url: '/airport-coupon/' },
+];
+
+const relatedLinks = [
+  {
+    title: '2027机场优惠码大全（核心旗舰）',
+    href: '/airport-discount/',
+    description: '13,000+ 汉字完整百科：21 品牌数据库、预算决策与核验方法。',
+    tag: 'S++ 旗舰',
+  },
+  {
+    title: '年付 / 两年付 / 三年付优惠专区',
+    href: '/discount/annual/',
+    description: '把用码年付小包与长周期官折放进同一张对照表。',
+    tag: '二级专题',
+  },
+  {
+    title: '月付折扣与低门槛试错方案',
+    href: '/discount/monthly/',
+    description: '精选 15–25 元已核验折后月付档位。',
+    tag: '二级专题',
+  },
+  {
+    title: '一次性不限时流量包 vs 周期月付怎么选？',
+    href: '/guides/one-time-vs-recurring-traffic/',
+    description: '拆解静态每 GB 单价与备用流量防坑口径。',
+    tag: '三级专题',
+  },
+  {
+    title: '新人专享与首单优惠专区',
+    href: '/discount/new-user/',
+    description: '仅展示具备真实资料来源的新人码与首单线索。',
+    tag: '二级专题',
+  },
+  {
+    title: '套餐优惠比较器与计算器',
+    href: '/tools/',
+    description: '本地实时测算不同周期的折后月均与名义每 GB 单价。',
+    tag: '决策工具',
+  },
+];
+---
+
+<ArticleLayout
+  title={entry.data.title}
+  seoTitle={entry.data.seoTitle}
+  description={entry.data.description}
+  canonicalPath={entry.data.canonicalPath}
+  grade={entry.data.grade}
+  primaryKeyword={entry.data.primaryKeyword}
+  secondaryKeywords={entry.data.secondaryKeywords}
+  answerFirst={entry.data.answerFirst}
+  publishedAt={entry.data.publishedAt}
+  updatedAt={entry.data.updatedAt}
+  evidenceIds={entry.data.evidenceIds}
+  headings={headings}
+  breadcrumbs={breadcrumbs}
+  faqs={entry.data.faqs}
+  relatedLinks={relatedLinks}
+>
+  <Content />
+</ArticleLayout>

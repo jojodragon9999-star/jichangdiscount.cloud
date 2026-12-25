@@ -1,0 +1,62 @@
+# jichangdiscount.cloud Apache 静态站点配置
+# 部署前请确认宿主机已启用 mod_rewrite、mod_headers、mod_deflate、mod_expires、mod_mime
+
+Options -Indexes +FollowSymLinks
+DirectoryIndex index.html
+
+<IfModule mod_mime.c>
+  AddType application/wasm .wasm
+  AddType application/javascript .mjs .js
+  AddType text/css .css
+  AddType image/svg+xml .svg
+  AddType application/json .json
+  AddType text/plain .pf_meta .pf_fragment .pf_index .pf_filter
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 强制 HTTPS 与规范裸域（jichangdiscount.cloud）
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\.jichangdiscount\.cloud$ [NC]
+  RewriteRule ^ https://jichangdiscount.cloud%{REQUEST_URI} [R=301,L]
+
+  # 规范末尾斜杠（非实体文件且非带扩展名静态资源）
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_URI} !/$
+  RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]{1,8}$
+  RewriteRule ^(.*)$ https://jichangdiscount.cloud/$1/ [R=301,L]
+
+  # 预留历史别名 301 规则（确保单跳无链式重定向）
+  RewriteRule ^airport/bianyuan/?$ https://jichangdiscount.cloud/airport/jijie/ [R=301,L]
+  RewriteRule ^airport/firefly/?$ https://jichangdiscount.cloud/airport/huoying/ [R=301,L]
+</IfModule>
+
+# 真实 404 页面
+ErrorDocument 404 /404.html
+
+# 安全与内容响应头
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# Gzip / Brotli 压缩
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json application/xml image/svg+xml application/wasm
+</IfModule>
+
+# 静态资源缓存策略
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 10 minutes"
+  ExpiresByType application/json "access plus 1 hour"
+  ExpiresByType text/css "access plus 30 days"
+  ExpiresByType application/javascript "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType application/wasm "access plus 7 days"
+</IfModule>

@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import CouponTicketCard from '../../../components/CouponTicketCard.astro';
+import SemanticLinkBox from '../../../components/SemanticLinkBox.astro';
+import { enrichedCoupons, getActiveCoupons } from '../../../lib/db';
+import { buildArticleSchema } from '../../../lib/schema';
+
+const newUserSpecific = enrichedCoupons.filter(
+  (c) => c.couponId === 'CPN-KEXINYUN-KEXIN888' || c.newUserOnly === true || c.usageConditions.includes('首单')
+);
+const starterFriendlyActive = getActiveCoupons()
+  .filter((c) => c.discountType === 'coupon_percent' && (c.discountedPrice ?? 99) <= 20)
+  .slice(0, 6);
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '优惠专题', url: '/airport-discount/' },
+  { name: '新人专享优惠', url: '/discount/new-user/' },
+];
+---
+
+<BaseLayout
+  title="机场新人优惠与首单优惠码专区｜真实资料核验与新手试错指南 — 机场折扣"
+  description="汇总具备明确资料来源的机场新人优惠码、首单优惠与20元以内低门槛已核验月付折扣，绝不把未核实折数夸大为首单立减。"
+  canonicalPath="/discount/new-user/"
+  breadcrumbs={breadcrumbs}
+  schemas={[
+    buildArticleSchema({
+      title: '机场新人专享优惠与首单折扣指南',
+      description: '真实收录的新人专属优惠码、首单复核状态及低门槛月付试错方案对比。',
+      url: '/discount/new-user/',
+      datePublished: '2026-12-25',
+      dateModified: '2026-12-25',
+      keywords: ['机场新人优惠', '机场首单优惠', '新人专属优惠码'],
+    }),
+  ]}
+>
+  <article class="container" style="padding-bottom:56px;">
+    <header class="glass-panel-gold" style="padding:26px; margin-bottom:26px;">
+      <div class="section-eyebrow">TIER 2 CLUSTER · NEW USER & FIRST-ORDER DEALS</div>
+      <h1 class="section-title" style="font-size:clamp(1.65rem, 3vw, 2.25rem);">机场新人专享与首单优惠专区</h1>
+      <div class="answer-first-box" style="margin:16px 0 0;">
+        <div class="answer-first-label">核心结论（Answer-First）</div>
+        <p style="margin:0; font-size:0.94rem;">
+          本站坚持「必须有真实资料才发布新人优惠」。新用户首单可优先使用已核验全 IEPL 专线首推 <strong>可信云 <code>kexin888</code>（8折，基础版 ¥25 → ¥20/月，新老同享）</strong>，另收录标注首单待复核的 <strong>神行 <code>yjx888</code></strong> 与 <strong>云界线 <code>yjx888</code></strong>。下方亦同步列出 20 元以内已核验月付试水方案。
+        </p>
+      </div>
+    </header>
+
+    <section style="margin-bottom:32px;">
+      <h2 class="section-title" style="font-size:1.35rem; margin-bottom:14px;">一、明确标注新人/首单属性的优惠记录（{newUserSpecific.length} 条）</h2>
+      <div class="grid-3">
+        {newUserSpecific.map((item) => <CouponTicketCard item={item} />)}
+      </div>
+    </section>
+
+    <section style="margin-bottom:32px;">
+      <h2 class="section-title" style="font-size:1.35rem; margin-bottom:10px;">二、新手首次试水推荐：20 元以内已核验折后月付档</h2>
+      <p class="section-subtitle" style="margin-bottom:16px;">
+        对首次接触某家机场的新手而言，用已核验通用优惠码买一单 15–20 元月付实测晚高峰，往往比盲目冲高额首单年付更稳妥。
+      </p>
+      <div class="grid-3">
+        {starterFriendlyActive.map((item) => <CouponTicketCard item={item} compact={true} />)}
+      </div>
+    </section>
+
+    <section class="glass-panel prose" style="padding:26px;">
+      <h2 style="margin-top:0;">新人优惠与老用户优惠的核心区别及防坑提示</h2>
+      <p>
+        新人专属优惠码通常通过系统检测「当前账号已支付订单数等于 0」触发资格，只在第一笔账单生效，次月续费将恢复套餐原价。使用新人码时要特别留意三点：第一，如果此前点击下单后未完成支付就退出了收银台，请先前往「我的订单」取消待支付废单，否则可能被系统误判为非首单；第二，切勿因为首单折扣就跳过月付测试直接买不可退款年付；第三，不要通过批量注册多个小号反复套取首单优惠，以免触发服务商风控导致连带封号。
+      </p>
+    </section>
+
+    <SemanticLinkBox
+      links={[
+        { title: '月付折扣与低门槛方案专区', href: '/discount/monthly/', description: '集中对比 13–25 元已核验折后月付档位与每 GB 单价。', tag: '二级专题' },
+        { title: '机场优惠码使用与排障完整教程', href: '/airport-discount-guide/', description: '解决首单废单阻塞、输入无效与空格误差。', tag: 'S+ 教程' },
+        { title: '2027机场优惠码大全（核心旗舰）', href: '/airport-discount/', description: '回到全站万字百科系统了解 21 品牌优惠模型。', tag: 'S++ 旗舰' },
+      ]}
+    />
+  </article>
+</BaseLayout>

@@ -1,0 +1,11 @@
+canonicalPath,grade,actualHan,answerFirstPresent,faqPresent,evidenceLinked,duplicateCheck,qaStatus
+"/airport-coupon/","S","3045","YES","YES","YES","UNIQUE","PASS"
+"/airport-discount-guide/","S+","6317","YES","YES","YES","UNIQUE","PASS"
+"/airport-discount/","S++","13850","YES","YES","YES","UNIQUE","PASS"
+"/airport-promo-code/","S+","6075","YES","YES","YES","UNIQUE","PASS"
+"/guides/annual-vs-monthly-cost/","A","1038","YES","YES","YES","UNIQUE","PASS"
+"/guides/coupon-not-working/","A","1038","YES","YES","YES","UNIQUE","PASS"
+"/guides/iepl-vs-iplc-discount-value/","A","801","YES","YES","YES","UNIQUE","PASS"
+"/guides/one-time-vs-recurring-traffic/","A","957","YES","YES","YES","UNIQUE","PASS"
+"/guides/proprietary-client-vs-subscription/","A","729","YES","YES","YES","UNIQUE","PASS"
+"/guides/stacking-rules/","A","1044","YES","YES","YES","UNIQUE","PASS"

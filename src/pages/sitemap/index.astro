@@ -1,0 +1,91 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import comparisons from '../../data/comparisons.json';
+import { brands } from '../../lib/db';
+
+const guides = await getCollection('guides');
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: 'HTML 网站地图', url: '/sitemap/' },
+];
+---
+
+<BaseLayout
+  title="HTML 网站地图｜全站多级页面与 21 个机场优惠档案索引 — 机场折扣"
+  description="浏览 jichangdiscount.cloud 全站所有核心支柱、二级优惠专题、三级攻略排障、原创研究、决策工具与 21 个达标收录机场品牌独立页面。"
+  canonicalPath="/sitemap/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="container" style="padding-bottom:56px;">
+    <header class="glass-panel" style="padding:24px; margin-bottom:24px;">
+      <div class="section-eyebrow">HTML SITEMAP · FULL SITE INDEX</div>
+      <h1 class="section-title" style="font-size:1.85rem;">机场折扣全站 HTML 网站地图</h1>
+      <p class="section-subtitle">
+        XML 网站地图请访问 <a href="/sitemap-index.xml">/sitemap-index.xml</a>。以下列出全站全部可索引规范页面。
+      </p>
+    </header>
+
+    <div class="grid-2" style="margin-bottom:24px;">
+      <div class="glass-panel" style="padding:22px;">
+        <h2 style="margin:0 0 12px; font-size:1.15rem; color:var(--gold-bright);">一级核心支柱与功能入口</h2>
+        <ul style="margin:0; padding-left:1.2em; line-height:1.9;">
+          <li><a href="/">首页｜机场优惠码大全（实时情报中心）</a></li>
+          <li><a href="/airport-discount/">2027机场优惠码大全（S++ 万字核心旗舰）</a></li>
+          <li><a href="/airport-discount-ranking/">机场折扣排行榜（S+ 客观 100 分实算）</a></li>
+          <li><a href="/airport-discount-guide/">机场优惠券怎么用？复制、兑换与排障教程（S+）</a></li>
+          <li><a href="/airport-promo-code/">机场优惠码是真的吗？真伪核验与防坑指南（S+）</a></li>
+          <li><a href="/airport-coupon/">机场优惠券大全：优惠码与长周期折扣区别（S）</a></li>
+          <li><a href="/airports/">机场优惠品牌库（21个达标收录品牌）</a></li>
+          <li><a href="/tools/">6大原创消费决策工具（计算器/比较器/收藏夹）</a></li>
+          <li><a href="/research/">原创价格研究与历史数据资产</a></li>
+        </ul>
+      </div>
+
+      <div class="glass-panel" style="padding:22px;">
+        <h2 style="margin:0 0 12px; font-size:1.15rem; color:var(--ice-blue);">二级优惠专题、1v1 横评与三/四级知识库</h2>
+        <ul style="margin:0; padding-left:1.2em; line-height:1.9;">
+          <li><a href="/discount/under-20/">20元以内月付优惠精选榜</a></li>
+          <li><a href="/discount/under-100-annual/">100元以内年付小包对比榜</a></li>
+          <li><a href="/discount/new-user/">新人专享与首单优惠专区</a></li>
+          <li><a href="/discount/annual/">年付 / 两年付 / 三年付优惠专区</a></li>
+          <li><a href="/discount/limited-time/">限时优惠与节假日活动追踪</a></li>
+          <li><a href="/discount/monthly/">月付折扣与低门槛试错方案</a></li>
+          <li><a href="/discount/verified/">已核验有效优惠数据库（ACTIVE）</a></li>
+          <li><a href="/discount/expired/">过期、待核验与未核实历史档案</a></li>
+          <li><a href="/compare/">热门机场品牌 1v1 横评中心</a></li>
+          {comparisons.map((c) => (
+            <li><a href={`/compare/${c.slug}/`}>{c.title}</a></li>
+          ))}
+          <li><a href="/guides/">优惠攻略与长尾排障索引</a></li>
+          {guides.map((g) => (
+            <li><a href={g.data.canonicalPath}>{g.data.title}</a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="glass-panel" style="padding:22px; margin-bottom:24px;">
+      <h2 style="margin:0 0 12px; font-size:1.15rem; color:var(--emerald);">21 个达标收录机场独立优惠详情页</h2>
+      <div class="grid-3">
+        {brands.map((b) => (
+          <a href={`/airport/${b.slug}/`} style="padding:10px 14px; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid var(--border-subtle); color:var(--text-primary); font-size:0.9rem;">
+            {b.brandName}优惠码与套餐档案 <span style="color:var(--text-tertiary); font-size:0.78rem;">/airport/{b.slug}/</span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div class="glass-panel" style="padding:22px;">
+      <h2 style="margin:0 0 10px; font-size:1.1rem;">平台治理与合规说明页</h2>
+      <div style="display:flex; flex-wrap:wrap; gap:12px;">
+        <a href="/about/">关于机场折扣</a>
+        <a href="/verification-methodology/">数据核验与评分说明</a>
+        <a href="/affiliate-disclosure/">优惠合作披露</a>
+        <a href="/privacy/">隐私政策</a>
+        <a href="/disclaimer/">免责声明</a>
+        <a href="/search/">全站搜索（noindex）</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

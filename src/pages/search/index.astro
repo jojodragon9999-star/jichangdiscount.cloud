@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { enrichedCoupons } from '../../lib/db';
+
+const quickIndex = enrichedCoupons.map((c) => ({
+  brandName: c.brandName,
+  slug: c.brand.slug,
+  code: c.couponCode ?? '',
+  discountLabel: c.discountLabel,
+  status: c.verificationStatus,
+  line: c.brand.lineCategory,
+}));
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '全站全文搜索（Pagefind）', url: '/search/' },
+];
+---
+
+<BaseLayout
+  title="全站全文搜索｜检索机场品牌、优惠码、教程与研究 — 机场折扣"
+  description="使用 Pagefind 静态全文检索与优惠码即时索引，快速查找 jichangdiscount.cloud 全站 21 个机场档案、优惠码、排障指南与价格研究。"
+  canonicalPath="/search/"
+  breadcrumbs={breadcrumbs}
+  noindex={true}
+  pagefindIgnore={true}
+>
+  <section class="container" style="padding-bottom:56px;">
+    <header class="glass-panel-gold" style="padding:26px; margin-bottom:24px;">
+      <div class="section-eyebrow">PAGEFIND FULL-TEXT SEARCH + INSTANT COUPON INDEX</div>
+      <h1 class="section-title" style="font-size:clamp(1.6rem, 3vw, 2.2rem);">全站全文搜索与优惠码速查</h1>
+      <p class="section-subtitle">
+        支持中文自然语言查询（如「年付小包不适用」「优惠码无效」「一次性流量包」）、品牌别名（如 Firefly、LightSpeed）及精准优惠码检索。
+      </p>
+    </header>
+
+    <div class="glass-panel" style="padding:24px; margin-bottom:24px;">
+      <h2 style="margin:0 0 12px; font-size:1.15rem;">Pagefind 静态全文检索引擎</h2>
+      <div id="pagefind-search-container"></div>
+      <noscript>
+        <p style="color:var(--text-secondary);">请启用 JavaScript 使用全文检索，或直接浏览 <a href="/sitemap/">HTML 网站地图</a>。</p>
+      </noscript>
+    </div>
+
+    <div class="glass-panel" style="padding:24px;">
+      <h2 style="margin:0 0 10px; font-size:1.15rem;">优惠码与品牌即时直达（离线/本地预览兜底）</h2>
+      <input id="quick-search-input" type="search" class="input-field" placeholder="即时过滤品牌名或优惠码（例：dly88、火萤、xk808、可信云）..." aria-label="即时过滤品牌和优惠码" />
+      <div id="quick-search-results" class="grid-3" style="margin-top:14px;"></div>
+    </div>
+  </section>
+
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <style is:global>
+    .pagefind-ui {
+      --pagefind-ui-scale: 0.95;
+      --pagefind-ui-primary: #e3be76;
+      --pagefind-ui-text: #e8edf5;
+      --pagefind-ui-background: #0d111b;
+      --pagefind-ui-border: rgba(232, 237, 245, 0.14);
+      --pagefind-ui-tag: #161c2c;
+      --pagefind-ui-border-radius: 12px;
+      --pagefind-ui-font: var(--font-sans);
+    }
+  </style>
+
+  <script is:inline define:vars={{ quickIndex }}>
+    (function () {
+      // Load Pagefind UI dynamically when built static index is present
+      const script = document.createElement('script');
+      script.src = '/pagefind/pagefind-ui.js';
+      script.onload = function () {
+        if (window.PagefindUI) {
+          new window.PagefindUI({
+            element: '#pagefind-search-container',
+            showSubResults: true,
+            showImages: false,
+            translations: {
+              placeholder: '输入关键词、品牌名或优惠码（例：年付、dly88、无效排查）...',
+              zero_results: '未找到与 [SEARCH_TERM] 相关的正文结果，请尝试下方品牌速查或缩短关键词。',
+              many_results: '共找到 [COUNT] 条与 [SEARCH_TERM] 相关的页面结果',
+              one_result: '找到 1 条与 [SEARCH_TERM] 相关的结果',
+            },
+          });
+          const params = new URLSearchParams(window.location.search);
+          const q = params.get('q');
+          if (q) {
+            const pfInput = document.querySelector('.pagefind-ui__search-input');
+            if (pfInput) {
+              pfInput.value = q;
+              pfInput.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+          }
+        }
+      };
+      script.onerror = function () {
+        const el = document.getElementById('pagefind-search-container');
+        if (el) {
+          el.innerHTML =
+            '<p style="color:var(--text-secondary); font-size:0.88rem; margin:0;">提示：Pagefind 静态全文索引需执行 <code>npm run build</code> 后在静态站点中启用；当前可直接使用下方实时优惠码索引。</p>';
+        }
+      };
+      document.head.appendChild(script);
+
+      // Instant fallback search
+      const qInput = document.getElementById('quick-search-input');
+      const qResults = document.getElementById('quick-search-results');
+
+      function renderQuick() {
+        if (!qResults) return;
+        const q = (qInput?.value || '').trim().toLowerCase();
+        const list = quickIndex.filter(
+          (item) =>
+            !q ||
+            item.brandName.toLowerCase().includes(q) ||
+            item.code.toLowerCase().includes(q) ||
+            item.line.toLowerCase().includes(q) ||
+            item.discountLabel.toLowerCase().includes(q)
+        );
+        if (list.length === 0) {
+          qResults.innerHTML = '<div style="color:var(--text-secondary); font-size:0.86rem;">未匹配到对应品牌或优惠码。</div>';
+          return;
+        }
+        qResults.innerHTML = list
+          .map(
+            (item) => `
+            <a href="/airport/${item.slug}/" style="padding:14px; border-radius:12px; background:rgba(255,255,255,0.03); border:1px solid var(--border-subtle); color:inherit; display:flex; flex-direction:column; gap:6px;">
+              <div style="display:flex; justify-content:space-between; gap:8px;">
+                <strong style="color:var(--text-primary);">${item.brandName}</strong>
+                <span class="tag-chip tag-chip-gold">${item.discountLabel}</span>
+              </div>
+              <div style="font-size:0.8rem; color:var(--text-secondary);">码：<code>${item.code || '无码/待核'}</code> · ${item.status} · ${item.line}</div>
+            </a>`
+          )
+          .join('');
+      }
+      qInput?.addEventListener('input', renderQuick);
+      renderQuick();
+    })();
+  </script>
+</BaseLayout>

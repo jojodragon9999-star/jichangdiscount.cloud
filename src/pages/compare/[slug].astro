@@ -1,0 +1,242 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CouponTicketCard from '../../components/CouponTicketCard.astro';
+import SemanticLinkBox from '../../components/SemanticLinkBox.astro';
+import comparisons from '../../data/comparisons.json';
+import { getBrandById, getCouponsForBrand, getPlansForBrand } from '../../lib/db';
+import { calculatePlanUnitMetrics, getCycleLabel } from '../../lib/calculator';
+import { buildArticleSchema, buildFaqSchema } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return comparisons.map((cmp) => ({
+    params: { slug: cmp.slug },
+    props: { cmp },
+  }));
+}
+
+const { cmp } = Astro.props;
+const brandA = getBrandById(cmp.brandA)!;
+const brandB = getBrandById(cmp.brandB)!;
+const couponsA = getCouponsForBrand(cmp.brandA);
+const couponsB = getCouponsForBrand(cmp.brandB);
+const bestA = [...couponsA].sort((a, b) => (b.score.total) - (a.score.total))[0];
+const bestB = [...couponsB].sort((a, b) => (b.score.total) - (a.score.total))[0];
+const plansA = getPlansForBrand(cmp.brandA).filter((p) => p.billingCycle === 'monthly' || p.billingCycle === 'annual');
+const plansB = getPlansForBrand(cmp.brandB).filter((p) => p.billingCycle === 'monthly' || p.billingCycle === 'annual');
+
+const activeOffA = couponsA.find((c) => c.verificationStatus === 'ACTIVE' && c.discountType === 'coupon_percent')?.discountValue ?? null;
+const activeOffB = couponsB.find((c) => c.verificationStatus === 'ACTIVE' && c.discountType === 'coupon_percent')?.discountValue ?? null;
+
+const otherComparisons = comparisons.filter((x) => x.slug !== cmp.slug).slice(0, 2);
+
+const faqs = [
+  {
+    question: `${brandA.brandName}和${brandB.brandName}哪家优惠后更便宜？`,
+    answer: cmp.answerFirst,
+  },
+  {
+    question: `${brandA.brandName}与${brandB.brandName}在客户端与线路架构上有什么区别？`,
+    answer: `${brandA.brandName}为「${brandA.lineType}」，客户端政策为「${brandA.clientSupport}」；${brandB.brandName}为「${brandB.lineType}」，客户端政策为「${brandB.clientSupport}」。下单前请确保符合个人设备习惯。`,
+  },
+];
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '品牌 1v1 横评', url: '/compare/' },
+  { name: `${brandA.brandName} vs ${brandB.brandName}`, url: `/compare/${cmp.slug}/` },
+];
+---
+
+<BaseLayout
+  title={cmp.seoTitle}
+  description={cmp.description}
+  canonicalPath={`/compare/${cmp.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schemas={[
+    buildArticleSchema({
+      title: cmp.title,
+      description: cmp.description,
+      url: `/compare/${cmp.slug}/`,
+      datePublished: '2026-12-25',
+      dateModified: '2026-12-25',
+      keywords: [cmp.primaryKeyword, `${brandA.brandName}优惠码`, `${brandB.brandName}优惠码`],
+    }),
+    buildFaqSchema(faqs),
+  ]}
+>
+  <article class="container" style="padding-bottom:56px;">
+    <header class="glass-panel-gold" style="padding:26px; margin-bottom:26px;">
+      <div class="section-eyebrow">TIER 3 1v1 COMPARISON · VERIFIED DATABASE RECALCULATION</div>
+      <h1 class="section-title" style="font-size:clamp(1.6rem, 3vw, 2.25rem);">{cmp.title}</h1>
+      <div class="answer-first-box" style="margin:16px 0 0;">
+        <div class="answer-first-label">核心横评结论（Answer-First）</div>
+        <p style="margin:0; font-size:0.95rem; line-height:1.78;">{cmp.answerFirst}</p>
+      </div>
+    </header>
+
+    <!-- 优惠券实体并排对比 -->
+    <section style="margin-bottom:32px;">
+      <h2 class="section-title" style="font-size:1.35rem; margin-bottom:14px;">一、当前已核验优惠码与客观综合分并排对比</h2>
+      <div class="grid-2">
+        {bestA && <CouponTicketCard item={bestA} />}
+        {bestB && <CouponTicketCard item={bestB} />}
+      </div>
+    </section>
+
+    <!-- 核心技术与商业参数 1v1 对照表 -->
+    <section style="margin-bottom:32px;">
+      <h2 class="section-title" style="font-size:1.35rem; margin-bottom:14px;">二、线路、倍率、客户端与优惠条款 1v1 对照表</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>对比维度</th>
+              <th>{brandA.brandName}</th>
+              <th>{brandB.brandName}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>代表优惠码 / 折扣</strong></td>
+              <td><code>{bestA?.couponCode ?? '免码周期折'}</code>（{bestA?.discountLabel}）</td>
+              <td><code>{bestB?.couponCode ?? '免码周期折'}</code>（{bestB?.discountLabel}）</td>
+            </tr>
+            <tr>
+              <td><strong>客观综合评分</strong></td>
+              <td class="num" style="color:var(--gold-bright); font-weight:800;">{bestA?.score.total}/100</td>
+              <td class="num" style="color:var(--gold-bright); font-weight:800;">{bestB?.score.total}/100</td>
+            </tr>
+            <tr>
+              <td><strong>线路架构</strong></td>
+              <td>{brandA.lineType}</td>
+              <td>{brandB.lineType}</td>
+            </tr>
+            <tr>
+              <td><strong>流量倍率</strong></td>
+              <td>{brandA.trafficMultiplier}</td>
+              <td>{brandB.trafficMultiplier}</td>
+            </tr>
+            <tr>
+              <td><strong>客户端形态</strong></td>
+              <td>{brandA.clientSupport}</td>
+              <td>{brandB.clientSupport}</td>
+            </tr>
+            <tr>
+              <td><strong>设备限制</strong></td>
+              <td>{brandA.deviceLimit}</td>
+              <td>{brandB.deviceLimit}</td>
+            </tr>
+            <tr>
+              <td><strong>节点覆盖</strong></td>
+              <td>{brandA.nodeRegions.join('、')}</td>
+              <td>{brandB.nodeRegions.join('、')}</td>
+            </tr>
+            <tr>
+              <td><strong>退款政策</strong></td>
+              <td>{brandA.refundPolicy}</td>
+              <td>{brandB.refundPolicy}</td>
+            </tr>
+            <tr>
+              <td><strong>明确排除套餐</strong></td>
+              <td>{bestA?.excludedPlans.length ? bestA.excludedPlans.join('、') : '源资料未列排除'}</td>
+              <td>{bestB?.excludedPlans.length ? bestB.excludedPlans.join('、') : '源资料未列排除'}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 周期套餐折后单价同表核算 -->
+    <section style="margin-bottom:32px;">
+      <h2 class="section-title" style="font-size:1.35rem; margin-bottom:14px;">三、主力周期套餐折后月均与名义每 GB 成本核算</h2>
+      <div class="grid-2">
+        <div class="table-scroll">
+          <table class="data-table" style="min-width:440px;">
+            <thead>
+              <tr>
+                <th colspan="4" style="color:var(--gold-bright);">{brandA.brandName}（月付 / 年付档）</th>
+              </tr>
+              <tr><th>套餐</th><th>周期/流量</th><th>折后总价</th><th>折后每GB</th></tr>
+            </thead>
+            <tbody>
+              {plansA.map((p) => {
+                const m = calculatePlanUnitMetrics(p, activeOffA);
+                return (
+                  <tr>
+                    <td>{p.planName}</td>
+                    <td class="num">{getCycleLabel(p.billingCycle)} · {p.trafficGb}GB</td>
+                    <td class="num" style="color:var(--emerald); font-weight:700;">¥{m.discountedPrice}</td>
+                    <td class="num">¥{m.costPerGbDiscounted?.toFixed(3)}/GB</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table" style="min-width:440px;">
+            <thead>
+              <tr>
+                <th colspan="4" style="color:var(--ice-blue);">{brandB.brandName}（月付 / 年付档）</th>
+              </tr>
+              <tr><th>套餐</th><th>周期/流量</th><th>折后总价</th><th>折后每GB</th></tr>
+            </thead>
+            <tbody>
+              {plansB.map((p) => {
+                const m = calculatePlanUnitMetrics(p, activeOffB);
+                return (
+                  <tr>
+                    <td>{p.planName}</td>
+                    <td class="num">{getCycleLabel(p.billingCycle)} · {p.trafficGb}GB</td>
+                    <td class="num" style="color:var(--emerald); font-weight:700;">¥{m.discountedPrice}</td>
+                    <td class="num">¥{m.costPerGbDiscounted?.toFixed(3)}/GB</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 选型建议 -->
+    <section class="grid-2" style="margin-bottom:32px;">
+      <div class="glass-panel-gold" style="padding:22px;">
+        <h2 style="margin:0 0 10px; font-size:1.15rem;">什么情况优先选「{brandA.brandName}」？</h2>
+        <p style="margin:0 0 14px; font-size:0.9rem; color:var(--text-secondary); line-height:1.75;">{cmp.verdictA}</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a href={`/airport/${brandA.slug}/`} class="btn btn-ghost btn-sm">看 {brandA.brandName} 完整档案</a>
+          <a href={brandA.registrationUrl} target="_blank" rel="nofollow sponsored noopener" class="btn btn-gold btn-sm">前往 {brandA.brandName} ↗</a>
+        </div>
+      </div>
+
+      <div class="glass-panel" style="padding:22px; border-color:var(--border-ice);">
+        <h2 style="margin:0 0 10px; font-size:1.15rem;">什么情况优先选「{brandB.brandName}」？</h2>
+        <p style="margin:0 0 14px; font-size:0.9rem; color:var(--text-secondary); line-height:1.75;">{cmp.verdictB}</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a href={`/airport/${brandB.slug}/`} class="btn btn-ghost btn-sm">看 {brandB.brandName} 完整档案</a>
+          <a href={brandB.registrationUrl} target="_blank" rel="nofollow sponsored noopener" class="btn btn-ice btn-sm">前往 {brandB.brandName} ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <SemanticLinkBox
+      heading="更多品牌 1v1 对比与选购工具"
+      links={[
+        ...otherComparisons.map((oc) => ({
+          title: oc.title,
+          href: `/compare/${oc.slug}/`,
+          description: oc.answerFirst.slice(0, 68) + '…',
+          tag: '1v1 横评',
+        })),
+        {
+          title: '预算 + 流量一键反选器',
+          href: '/tools/#tool-matcher',
+          description: '输入月预算与月流量，一键筛出全库 21 个品牌达标档位。',
+          tag: '智能工具',
+        },
+      ]}
+    />
+  </article>
+</BaseLayout>

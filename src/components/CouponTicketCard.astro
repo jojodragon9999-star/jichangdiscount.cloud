@@ -1,0 +1,155 @@
+---
+import StatusBadge from './StatusBadge.astro';
+import { getCycleLabel } from '../lib/calculator';
+import type { EnrichedCoupon } from '../lib/db';
+
+export interface Props {
+  item: EnrichedCoupon;
+  compact?: boolean;
+}
+
+const { item, compact = false } = Astro.props;
+const cycleText = getCycleLabel(item.paymentCycle);
+const expiryText = item.endDate ? `截止 ${item.endDate}` : '未标截止日（以结账页为准）';
+const hasPricePair = item.originalPrice !== null && item.discountedPrice !== null;
+---
+
+<article
+  class="coupon-ticket-3d"
+  data-brand={item.brandName}
+  data-brand-id={item.brandId}
+  data-code={item.couponCode ?? ''}
+  data-status={item.verificationStatus}
+  data-discount={item.discountValue ?? 0}
+  data-cycle={item.paymentCycle}
+  data-line={item.brand.lineCategory}
+  data-new-user={String(item.newUserOnly === true)}
+  data-scope={item.excludedPlans.length === 0 ? 'all' : 'partial'}
+>
+  <div>
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:12px;">
+      <div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:6px;">
+          <a href={`/airport/${item.brand.slug}/`} style="font-size:1.12rem; font-weight:800; color:var(--text-primary);">
+            {item.brandName}
+          </a>
+          <StatusBadge status={item.verificationStatus} />
+          {item.brand.commercialFeatured && (
+            <span class="tag-chip tag-chip-gold" title="商业推广合作标识，不参与客观评分">合作主推</span>
+          )}
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <span class="tag-chip">{item.brand.lineCategory}</span>
+          <span class="tag-chip">{cycleText}</span>
+          {item.newUserOnly === true && <span class="tag-chip tag-chip-ice">限新用户</span>}
+          {item.discountType === 'cycle_discount' && <span class="tag-chip tag-chip-ice">长周期自带折</span>}
+        </div>
+      </div>
+
+      <div style="text-align:right; flex-shrink:0;">
+        <div class="discount-figure" style="font-size:1.85rem;">
+          {item.discountValue ? `${Number(((100 - item.discountValue) / 10).toFixed(1))}折` : '待核'}
+        </div>
+        <div class="num" style="font-size:0.75rem; color:var(--text-secondary); margin-top:4px;">
+          客观分 {item.score.total}/100
+        </div>
+      </div>
+    </div>
+
+    <p style="margin:0 0 12px; font-size:0.88rem; color:var(--text-secondary); line-height:1.6;">
+      {item.usageConditions}
+    </p>
+
+    {!compact && (
+      <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; font-size:0.8rem; color:var(--text-secondary); margin-bottom:10px;">
+        <div style="padding:8px 10px; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid var(--border-subtle);">
+          <div style="color:var(--text-tertiary); font-size:0.73rem;">适用套餐</div>
+          <div style="color:var(--text-primary); margin-top:2px;">{item.applicablePlans.slice(0, 2).join('、')}{item.applicablePlans.length > 2 ? ' 等' : ''}</div>
+        </div>
+        <div style="padding:8px 10px; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid var(--border-subtle);">
+          <div style="color:var(--text-tertiary); font-size:0.73rem;">排除/截止条件</div>
+          <div style="color:var(--text-primary); margin-top:2px;">
+            {item.excludedPlans.length > 0 ? `不含：${item.excludedPlans[0]}` : expiryText}
+          </div>
+        </div>
+      </div>
+    )}
+
+    {hasPricePair && (
+      <div class="num" style="font-size:0.84rem; color:var(--text-secondary); display:flex; align-items:baseline; gap:10px;">
+        <span>参考档原价 <del style="color:var(--text-tertiary);">¥{item.originalPrice}</del></span>
+        <span style="color:var(--emerald); font-weight:700;">折后参考 ¥{item.discountedPrice}</span>
+      </div>
+    )}
+  </div>
+
+  <div>
+    <hr class="ticket-divider" />
+
+    {item.couponCode ? (
+      <div class="code-vault" style="margin:12px 0;">
+        <div>
+          <div style="font-size:0.68rem; color:var(--text-tertiary); letter-spacing:0.06em; text-transform:uppercase;">优惠码</div>
+          <div class="code-vault-text">{item.couponCode}</div>
+        </div>
+        <button
+          type="button"
+          class="btn btn-gold btn-sm"
+          data-copy-code={item.couponCode}
+          data-copy-brand={item.brandName}
+          data-copy-url={item.registrationUrl}
+        >
+          复制优惠码
+        </button>
+      </div>
+    ) : (
+      <div class="code-vault" style="margin:12px 0; border-color:var(--border-ice);">
+        <div>
+          <div style="font-size:0.68rem; color:var(--ice-blue); letter-spacing:0.06em; text-transform:uppercase;">
+            {item.discountType === 'cycle_discount' ? '无需优惠码 · 周期直降' : '优惠码待核实'}
+          </div>
+          <div style="font-size:0.88rem; color:var(--text-primary); font-weight:600;">
+            {item.discountLabel}
+          </div>
+        </div>
+        <a href={`/airport/${item.brand.slug}/`} class="btn btn-ice btn-sm">核对规则</a>
+      </div>
+    )}
+
+    <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+      <a href={`/airport/${item.brand.slug}/`} class="btn btn-ghost btn-sm" style="flex:1 1 auto;">
+        查看详情
+      </a>
+      <a
+        href={item.registrationUrl}
+        target="_blank"
+        rel="nofollow sponsored noopener"
+        class="btn btn-ice btn-sm"
+        style="flex:1 1 auto;"
+      >
+        前往购买 ↗
+      </a>
+      <button
+        type="button"
+        class="btn btn-ghost btn-sm"
+        data-fav-toggle={item.brandId}
+        data-fav-name={item.brandName}
+        aria-pressed="false"
+      >
+        ☆ 收藏品牌
+      </button>
+    </div>
+
+    <div style="margin-top:10px; font-size:0.73rem; color:var(--text-tertiary); display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; align-items:center;">
+      <span>核验日：{item.lastCheckedAt} · {expiryText}</span>
+      <a
+        href={`https://t.me/yzq1529561465?text=${encodeURIComponent(`【机场折扣纠错】品牌：${item.brandName}｜优惠码：${item.couponCode ?? item.discountLabel}｜问题：`)}`}
+        target="_blank"
+        rel="nofollow noopener"
+        style="color:var(--text-tertiary); text-decoration:underline; text-underline-offset:2px;"
+      >
+        报告失效/纠错
+      </a>
+    </div>
+  </div>
+</article>

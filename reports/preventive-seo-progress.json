@@ -1,0 +1,47 @@
+{
+  "auditSpec": "高级预防性 SEO / GEO / AEO 全站审计 V2.0",
+  "project": "jichangdiscount.cloud｜机场折扣",
+  "workspace": "c:\\Users\\USER\\Desktop\\jichangdiscount.cloud",
+  "mode": "READ_ONLY",
+  "auditedAt": "2026-12-25T16:45:00+08:00",
+  "environment": {
+    "os": "Windows",
+    "nodeVersion": "v22.14.0",
+    "framework": "Astro 5.7.10 (Static SSG, trailingSlash: always, format: directory)",
+    "previewServer": "http://127.0.0.1:4322 (local Astro preview serving dist/)",
+    "productionDeployed": false,
+    "gscAuthorized": false,
+    "bingAuthorized": false
+  },
+  "coverageSummary": {
+    "totalDistHtmlPages": 49,
+    "staticScanCoverage": "49/49 (100%)",
+    "localHttpScanCoverage": "55/55 targets (49 HTML + robots.txt + 2 sitemaps + 2 pagefind + 1 404)",
+    "browserResponsiveCoverage": "360/390/768/1280/1440px (reused same-day verified E3 evidence on /, /tools/, /airport/jijie/, /search/, /airports/, /airport/kexinyun/, /airport/dalaoyun/)",
+    "productionCoverage": "0% (BLOCKED - unauthorized / not deployed)"
+  },
+  "healthScoring": {
+    "formula": "已测得分 = (PASS权重 + 0.5 * WARN权重) / 可评估权重 * 100；总得分 = 各维度已测得分按实际已评估权重加权平均",
+    "provisional": true,
+    "initialWeightedTotalScore": 80.61,
+    "postFixRetestAt": "2026-12-25T17:02:00+08:00",
+    "weightedTotalCoveragePct": 82.08,
+    "weightedTotalScore": 100.0,
+    "dimensions": [
+      { "id": "D1", "name": "抓取、索引与规范化", "weightPct": 25, "applicableChecks": 6, "evaluableChecks": 5, "pass": 5, "warn": 0, "fail": 0, "blocked": 1, "notRun": 0, "na": 0, "coveragePct": 83.33, "score": 100.0 },
+      { "id": "D2", "name": "内容原创性与商业合规", "weightPct": 20, "applicableChecks": 5, "evaluableChecks": 5, "pass": 5, "warn": 0, "fail": 0, "blocked": 0, "notRun": 0, "na": 1, "coveragePct": 100.0, "score": 100.0 },
+      { "id": "D3", "name": "GEO/AEO 与内容完整性", "weightPct": 20, "applicableChecks": 5, "evaluableChecks": 4, "pass": 4, "warn": 0, "fail": 0, "blocked": 1, "notRun": 0, "na": 0, "coveragePct": 80.0, "score": 100.0 },
+      { "id": "D4", "name": "事实证据及可信度", "weightPct": 15, "applicableChecks": 4, "evaluableChecks": 3, "pass": 3, "warn": 0, "fail": 0, "blocked": 1, "notRun": 0, "na": 0, "coveragePct": 75.0, "score": 100.0 },
+      { "id": "D5", "name": "Head、Schema 与 SERP", "weightPct": 10, "applicableChecks": 5, "evaluableChecks": 4, "pass": 4, "warn": 0, "fail": 0, "blocked": 1, "notRun": 0, "na": 0, "coveragePct": 80.0, "score": 100.0 },
+      { "id": "D6", "name": "移动体验、性能、搜索与部署", "weightPct": 10, "applicableChecks": 5, "evaluableChecks": 3, "pass": 3, "warn": 0, "fail": 0, "blocked": 1, "notRun": 1, "na": 0, "coveragePct": 60.0, "score": 100.0 }
+    ]
+  },
+  "releaseGateRecommendation": "READY_FOR_AUTHORIZED_PRODUCTION_DEPLOY",
+  "generatedArtifacts": [
+    "reports/Preventive_SEO_Audit_Report.md",
+    "reports/site-url-inventory.csv",
+    "reports/site-content-depth-audit.csv",
+    "reports/preventive-seo-findings.json",
+    "reports/preventive-seo-progress.json"
+  ]
+}

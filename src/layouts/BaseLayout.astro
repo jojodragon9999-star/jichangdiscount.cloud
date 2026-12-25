@@ -1,0 +1,376 @@
+---
+import '../styles/obsidian.css';
+import { SITE_ORIGIN, SITE_NAME, buildOrganizationSchema, buildWebSiteSchema, buildBreadcrumbSchema, type BreadcrumbItem } from '../lib/schema';
+
+export interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  schemas?: Record<string, unknown>[];
+  noindex?: boolean;
+  pagefindIgnore?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  breadcrumbs = [],
+  schemas = [],
+  noindex = false,
+  pagefindIgnore = false,
+} = Astro.props;
+
+const normalizedPath = canonicalPath.endsWith('/') || canonicalPath.endsWith('.html')
+  ? canonicalPath
+  : `${canonicalPath}/`;
+const canonicalUrl = `${SITE_ORIGIN}${normalizedPath}`;
+const isPreviewMode = import.meta.env.PUBLIC_INDEX_MODE === 'preview';
+const shouldNoindex = noindex || isPreviewMode;
+
+const allSchemas: Record<string, unknown>[] = [
+  buildOrganizationSchema(),
+  buildWebSiteSchema(),
+  ...(breadcrumbs.length > 0 ? [buildBreadcrumbSchema(breadcrumbs)] : []),
+  ...schemas,
+];
+
+const navLinks = [
+  { href: '/', label: '优惠情报首页' },
+  { href: '/airport-discount/', label: '优惠码大全' },
+  { href: '/airport-discount-ranking/', label: '折扣排行榜' },
+  { href: '/airports/', label: '品牌库(21)' },
+  { href: '/tools/', label: '计算与比较工具' },
+  { href: '/airport-discount-guide/', label: '使用教程' },
+  { href: '/research/', label: '价格研究' },
+];
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#090B10" />
+    {shouldNoindex ? (
+      <meta name="robots" content="noindex, follow" />
+    ) : (
+      <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    )}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={`${SITE_ORIGIN}/og-default.jpg`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${SITE_ORIGIN}/og-default.jpg`} />
+
+    {allSchemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body>
+    <header class="site-header" data-pagefind-ignore>
+      <div class="container header-inner">
+        <a href="/" class="brand-mark" aria-label="机场折扣首页">
+          <span class="brand-mark-badge" aria-hidden="true">
+            <img src="/favicon.svg" alt="" width="24" height="24" />
+          </span>
+          <span class="brand-title-wrap">
+            <span class="brand-zh">机场折扣</span>
+            <span class="brand-en">Obsidian Deal Intel</span>
+          </span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="主导航">
+          {navLinks.map((link) => (
+            <a
+              href={link.href}
+              aria-current={normalizedPath === link.href ? 'page' : undefined}
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+
+        <div class="header-actions">
+          <a href="/search/" class="nav-pill-btn" aria-label="全站搜索">
+            <span aria-hidden="true">⌕</span>
+            <span class="hide-mobile">全站搜索</span>
+          </a>
+          <a href="/tools/#favorites" class="nav-pill-btn hide-mobile" aria-label="我的优惠收藏夹">
+            <span aria-hidden="true">★</span>
+            <span>收藏夹 <span id="nav-fav-count" class="num">0</span></span>
+          </a>
+          <button
+            type="button"
+            class="mobile-menu-toggle"
+            id="mobile-menu-btn"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+            aria-label="打开导航菜单"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-drawer" id="mobile-drawer" data-pagefind-ignore aria-hidden="true">
+      <nav class="mobile-drawer-nav" aria-label="移动端导航">
+        {navLinks.map((link) => (
+          <a href={link.href}>{link.label}</a>
+        ))}
+        <a href="/search/">全站全文搜索（Pagefind）</a>
+        <a href="/tools/#favorites">本地优惠收藏夹</a>
+        <a href="/discount/new-user/">新人专享优惠专区</a>
+        <a href="/discount/annual/">年付优惠专区</a>
+        <a href="/discount/verified/">已核验优惠汇总</a>
+      </nav>
+    </div>
+
+    <main id="main-content" data-pagefind-body={pagefindIgnore ? undefined : ''} data-pagefind-ignore={pagefindIgnore ? '' : undefined}>
+      {breadcrumbs.length > 0 && (
+        <div class="container" data-pagefind-ignore>
+          <nav class="breadcrumb" aria-label="面包屑导航">
+            {breadcrumbs.map((crumb, index) => (
+              <>
+                {index > 0 && <span aria-hidden="true">/</span>}
+                {index === breadcrumbs.length - 1 ? (
+                  <span aria-current="page" style="color: var(--text-primary);">{crumb.name}</span>
+                ) : (
+                  <a href={crumb.url}>{crumb.name}</a>
+                )}
+              </>
+            ))}
+          </nav>
+        </div>
+      )}
+      <slot />
+    </main>
+
+    <footer class="site-footer" data-pagefind-ignore>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a href="/" class="brand-mark" style="margin-bottom: 12px;">
+              <span class="brand-mark-badge" aria-hidden="true">
+                <img src="/favicon.svg" alt="" width="22" height="22" />
+              </span>
+              <span class="brand-title-wrap">
+                <span class="brand-zh">机场折扣 · jichangdiscount.cloud</span>
+                <span class="brand-en">Obsidian Deal Intelligence</span>
+              </span>
+            </a>
+            <p style="font-size: 0.86rem; color: var(--text-secondary); margin: 0 0 12px;">
+              独立中文机场优惠码与套餐价格情报平台。只收录存在明确优惠码、优惠券或可核实周期折扣的品牌；严禁虚构折扣、伪造有效期或将未核实码冒充有效展示。
+            </p>
+            <p style="font-size: 0.82rem; color: var(--text-tertiary); margin: 0;">
+              站长 Telegram：<a href="https://t.me/yzq1529561465" rel="nofollow noopener" target="_blank">@yzq1529561465</a> · 数据基线：2026-12-25
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <p class="footer-col-title">核心优惠支柱</p>
+            <ul class="footer-links">
+              <li><a href="/airport-discount/">2027 机场优惠码大全（核心旗舰）</a></li>
+              <li><a href="/airport-coupon/">机场优惠券与折扣机制解析</a></li>
+              <li><a href="/airport-promo-code/">优惠码真伪核验与防坑指南</a></li>
+              <li><a href="/airport-discount-ranking/">机场折扣排行榜（分条件）</a></li>
+              <li><a href="/airport-discount-guide/">优惠码复制、兑换与失效排障</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <p class="footer-col-title">细分专题与工具</p>
+            <ul class="footer-links">
+              <li><a href="/discount/under-20/">20元以内月付优惠精选</a></li>
+              <li><a href="/discount/under-100-annual/">100元以内年付小包对比</a></li>
+              <li><a href="/compare/">热门品牌 1v1 优惠横评</a></li>
+              <li><a href="/discount/new-user/">新人专享与首单优惠</a></li>
+              <li><a href="/discount/annual/">年付 / 两年付 / 三年付专区</a></li>
+              <li><a href="/discount/monthly/">月付折扣与低门槛方案</a></li>
+              <li><a href="/discount/verified/">已核验优惠数据库</a></li>
+              <li><a href="/tools/">预算反选器与折扣计算器</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <p class="footer-col-title">平台治理与说明</p>
+            <ul class="footer-links">
+              <li><a href="/about/">关于机场折扣</a></li>
+              <li><a href="/verification-methodology/">数据核验与评分说明</a></li>
+              <li><a href="/affiliate-disclosure/">优惠合作与佣金披露</a></li>
+              <li><a href="/privacy/">隐私政策</a></li>
+              <li><a href="/disclaimer/">免责声明与消费提示</a></li>
+              <li><a href="/sitemap/">HTML 网站地图</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 jichangdiscount.cloud｜机场折扣（Obsidian Deal Intelligence）. 优惠码实际生效状态与折后应付金额，一律以品牌官方结账页实时显示为准。</span>
+          <span>部分注册跳转链接含推广合作参数，客观评分完全独立于商业合作。</span>
+        </div>
+      </div>
+    </footer>
+
+    <div id="global-copy-toast" class="copy-toast" role="status" aria-live="polite"></div>
+
+    <script is:inline>
+      (function () {
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const drawer = document.getElementById('mobile-drawer');
+        if (menuBtn && drawer) {
+          menuBtn.addEventListener('click', () => {
+            const isOpen = drawer.classList.toggle('is-open');
+            menuBtn.setAttribute('aria-expanded', String(isOpen));
+            drawer.setAttribute('aria-hidden', String(!isOpen));
+            menuBtn.textContent = isOpen ? '✕' : '☰';
+          });
+        }
+
+        // Toast helper (supports optional quick-jump checkout CTA)
+        const toastEl = document.getElementById('global-copy-toast');
+        let toastTimer = null;
+        window.__showDealToast = function (msg, actionUrl, actionLabel) {
+          if (!toastEl) return;
+          toastEl.innerHTML = '';
+          const span = document.createElement('span');
+          span.textContent = msg;
+          toastEl.appendChild(span);
+          if (actionUrl) {
+            const link = document.createElement('a');
+            link.href = actionUrl;
+            link.target = '_blank';
+            link.rel = 'nofollow sponsored noopener';
+            link.className = 'btn btn-gold btn-sm';
+            link.style.marginTop = '8px';
+            link.textContent = actionLabel || '立即前往结账 ↗';
+            toastEl.appendChild(link);
+          }
+          toastEl.classList.add('is-visible');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), actionUrl ? 5200 : 3400);
+        };
+
+        // Clipboard copy with graceful manual fallback
+        function fallbackCopy(code) {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = code;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            const ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            return ok;
+          } catch {
+            return false;
+          }
+        }
+
+        document.addEventListener('click', async (event) => {
+          const btn = event.target.closest('[data-copy-code]');
+          if (!btn) return;
+          const code = btn.getAttribute('data-copy-code');
+          const brand = btn.getAttribute('data-copy-brand') || '';
+          const actionUrl = btn.getAttribute('data-copy-url') || '';
+          if (!code) return;
+
+          const origText = btn.getAttribute('data-orig-label') || btn.textContent;
+          btn.setAttribute('data-orig-label', origText);
+
+          let copied = false;
+          if (navigator.clipboard && window.isSecureContext) {
+            try {
+              await navigator.clipboard.writeText(code);
+              copied = true;
+            } catch {
+              copied = fallbackCopy(code);
+            }
+          } else {
+            copied = fallbackCopy(code);
+          }
+
+          if (copied) {
+            btn.textContent = '✓ 已复制';
+            window.__showDealToast(
+              `已复制 ${brand} 优惠码「${code}」：请前往品牌结账页粘贴输入并核对最终金额。`,
+              actionUrl,
+              actionUrl ? `前往 ${brand} 结账 ↗` : ''
+            );
+            setTimeout(() => {
+              btn.textContent = origText;
+            }, 2200);
+          } else {
+            window.prompt(`浏览器限制自动剪贴板，请手动复制 ${brand} 优惠码：`, code);
+          }
+        });
+
+        // Favorites localStorage management
+        const FAV_KEY = 'jichangdiscount_fav_brands_v1';
+        window.__getFavBrands = function () {
+          try {
+            const raw = localStorage.getItem(FAV_KEY);
+            const parsed = raw ? JSON.parse(raw) : [];
+            return Array.isArray(parsed) ? parsed : [];
+          } catch {
+            return [];
+          }
+        };
+
+        function syncFavUI() {
+          const favs = window.__getFavBrands();
+          const badge = document.getElementById('nav-fav-count');
+          if (badge) badge.textContent = String(favs.length);
+          document.querySelectorAll('[data-fav-toggle]').forEach((el) => {
+            const id = el.getAttribute('data-fav-toggle');
+            const active = favs.includes(id);
+            el.setAttribute('aria-pressed', String(active));
+            el.textContent = active ? '★ 已收藏' : '☆ 收藏品牌';
+          });
+        }
+
+        document.addEventListener('click', (event) => {
+          const btn = event.target.closest('[data-fav-toggle]');
+          if (!btn) return;
+          const id = btn.getAttribute('data-fav-toggle');
+          const name = btn.getAttribute('data-fav-name') || id;
+          if (!id) return;
+          const favs = window.__getFavBrands();
+          const idx = favs.indexOf(id);
+          if (idx >= 0) {
+            favs.splice(idx, 1);
+            window.__showDealToast(`已从本地收藏夹移除「${name}」`);
+          } else {
+            favs.push(id);
+            window.__showDealToast(`已收藏「${name}」至本地浏览器收藏夹`);
+          }
+          try {
+            localStorage.setItem(FAV_KEY, JSON.stringify(favs));
+          } catch {}
+          syncFavUI();
+          window.dispatchEvent(new CustomEvent('deal-favorites-updated', { detail: favs }));
+        });
+
+        syncFavUI();
+      })();
+    </script>
+  </body>
+</html>

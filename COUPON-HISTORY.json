@@ -1,0 +1,85 @@
+{
+  "baselineDate": "2026-12-25",
+  "events": [
+    {
+      "historyId": "HIST-20261225-BASELINE-01",
+      "recordedAt": "2026-12-25",
+      "eventType": "BASELINE_IMPORT",
+      "couponId": "ALL",
+      "brandId": "ALL",
+      "summary": "项目首轮授权资料导入基线：共审计 34 条原始品牌资料（去重33品牌），正式收录 21 个存在优惠资料品牌、25 条优惠记录（19 ACTIVE、5 PENDING、1 UNVERIFIED、0 EXPIRED、0 REVOKED），按规则排除 13 个无优惠信息品牌。",
+      "evidenceId": "EV-20261225-V22",
+      "note": "所有历史追踪严格自首次实际采集日期 2026-12-25 起算，绝不补造过往不存在的价格或优惠记录。"
+    },
+    {
+      "historyId": "HIST-20261225-KEXIN-01",
+      "recordedAt": "2026-12-25",
+      "eventType": "CONFLICT_RECORDED",
+      "couponId": "CPN-KEXINYUN-XINYUN888",
+      "brandId": "kexinyun",
+      "summary": "首轮审计记录可信云基础版在两份文档中分别标注 ¥20 与 ¥25，且优惠折数待核。",
+      "evidenceId": "EV-20261225-KEXIN",
+      "note": "保留原始审计记录。"
+    },
+    {
+      "historyId": "HIST-20261225-KEXIN-02",
+      "recordedAt": "2026-12-25",
+      "eventType": "VERIFIED_CONFIRMED",
+      "couponId": "CPN-KEXINYUN-KEXIN888",
+      "brandId": "kexinyun",
+      "summary": "站长复核确认：可信云为全 IEPL 专线，基础版 Basic 正式定价为 ¥25/月（150GB/月），统一启用 8 折优惠码 kexin888（折后 ¥20/月，ACTIVE），归档旧未定量码 xinyun888，首页首推位正式切换为可信云。",
+      "evidenceId": "EV-20261225-KEXIN",
+      "note": "商业首推与客观 100 分算法继续保持独立。"
+    },
+    {
+      "historyId": "HIST-20261225-SOGOYUN-01",
+      "recordedAt": "2026-12-25",
+      "eventType": "STATUS_ISOLATED",
+      "couponId": "CPN-SOGOYUN-UNVERIFIED",
+      "brandId": "sogoyun",
+      "summary": "Sogo云原始截图存在双版本优惠码冲突显示，隔离置为 UNVERIFIED，不进入今日有效榜。",
+      "evidenceId": "EV-20261225-V22",
+      "note": "待官方原始公告或结账实测确认唯一有效码后再升级状态。"
+    },
+    {
+      "historyId": "HIST-20261225-JIJIE-01",
+      "recordedAt": "2026-12-25",
+      "eventType": "SPLIT_DISCOUNT_TYPES",
+      "couponId": "CPN-JIJIE-CYCLE-LONGTERM",
+      "brandId": "jijie",
+      "summary": "边缘节点（极界）拆分为三类独立记录：by668（标准档78折码）、xk808（多档及年付小包8折码）与官方长周期折（年付85折/两年付8折/三年付75折）。",
+      "evidenceId": "EV-20261225-V22",
+      "note": "防止优惠码折扣与长期付款自带折扣混为一谈。"
+    },
+    {
+      "historyId": "HIST-20261225-SHENXING-01",
+      "recordedAt": "2026-12-25",
+      "eventType": "SPLIT_DISCOUNT_TYPES",
+      "couponId": "CPN-SHENXING-CYCLE-OFFICIAL",
+      "brandId": "shenxing",
+      "summary": "神行拆分官方多周期直降价（ACTIVE，季付~9折/半年付~85折/年付~8折）与优惠码 yjx888（PENDING，部分档位及首单价待复核）。",
+      "evidenceId": "EV-20261225-V22",
+      "note": "保留不接受退款警示。"
+    },
+    {
+      "historyId": "HIST-20261225-DALAOYUN-01",
+      "recordedAt": "2026-12-25",
+      "eventType": "PRICE_AND_DISCOUNT_CORRECTED",
+      "couponId": "CPN-DALAOYUN-DLY88",
+      "brandId": "dalaoyun",
+      "summary": "站长复核更正大佬云参数：优惠码 dly88 为 8 折（非 7 折）；¥19.99/月 对应 100GB（折后 ¥15.99/月），新增确认 ¥25/月 对应 150GB（折后 ¥20/月）。",
+      "evidenceId": "EV-20261225-V22",
+      "note": "全站排行榜、折后单价研究与详情页同步复算更新。"
+    },
+    {
+      "historyId": "HIST-20261225-BATCH-03",
+      "recordedAt": "2026-12-25",
+      "eventType": "VERIFIED_CONFIRMED",
+      "couponId": "CPN-GUANGSUYUN-AMM",
+      "brandId": "guangsuyun",
+      "summary": "站长复核确认三项更新：1）可信云更正为仅支持专属客户端；2）光速云优惠码确认为 AMM（85折，ACTIVE，极速版 ¥23→¥19.55）；3）Sogo云优惠码确认为 sogo10000（9折，ACTIVE，基础版 ¥25→¥22.50）。",
+      "evidenceId": "EV-20261225-V22",
+      "note": "全站已核验有效记录升至 22 条，未核实冲突记录清零。"
+    }
+  ]
+}

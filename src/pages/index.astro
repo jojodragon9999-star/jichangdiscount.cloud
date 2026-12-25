@@ -1,0 +1,875 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CouponTicketCard from '../components/CouponTicketCard.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import DiscountTierBarChart from '../components/DiscountTierBarChart.astro';
+import {
+  brands,
+  enrichedCoupons,
+  getActiveCoupons,
+  getSiteMetrics,
+  getDiscountTiers,
+  getComparableRecurringPlans,
+} from '../lib/db';
+import { getCycleLabel } from '../lib/calculator';
+import { buildFaqSchema, buildItemListSchema } from '../lib/schema';
+
+const metrics = getSiteMetrics();
+const activeCoupons = getActiveCoupons();
+const discountTiers = getDiscountTiers();
+const comparablePlans = getComparableRecurringPlans();
+
+// Top entry monthly plans with verified active discount for zero-baseline chart
+const entryBarData = comparablePlans
+  .filter((row) => row.plan.billingCycle === 'monthly' && row.plan.trafficGb >= 100 && row.plan.trafficGb <= 200 && row.appliedDiscountOff > 0)
+  .sort((a, b) => (a.discountedPrice ?? 999) - (b.discountedPrice ?? 999))
+  .slice(0, 8)
+  .map((row) => ({
+    label: `${row.brand.brandName} · ${row.plan.planName}`,
+    sublabel: `${row.plan.trafficGb}GB/月 · ${row.bestActiveCoupon?.discountLabel ?? ''}`,
+    value: row.discountedPrice,
+    unit: ' 元/月',
+    href: `/airport/${row.brand.slug}/`,
+    note: `原价 ¥${row.plan.price}，折后名义单价约 ¥${row.costPerGbDiscounted?.toFixed(3)}/GB`,
+  }));
+
+const newUserCoupons = enrichedCoupons.filter(
+  (c) => c.couponId === 'CPN-KEXINYUN-KEXIN888' || c.newUserOnly === true || c.usageConditions.includes('首单')
+);
+
+const annualCouponDeals = activeCoupons.filter(
+  (c) => c.discountType === 'coupon_percent' && c.paymentCycle.includes('annual')
+);
+
+const annualCycleDiscounts = activeCoupons.filter((c) => c.discountType === 'cycle_discount');
+
+const heroSpotlight = activeCoupons.find((c) => c.couponId === 'CPN-KEXINYUN-KEXIN888') ?? activeCoupons[0];
+const highestDiscountSpot =
+  activeCoupons.find((c) => c.couponId === 'CPN-JIJIE-BY668') ??
+  activeCoupons.find((c) => c.brandId !== 'kexinyun') ??
+  activeCoupons[0];
+const todayDealsOrdered = [
+  ...activeCoupons.filter((c) => c.brandId === 'kexinyun'),
+  ...activeCoupons.filter((c) => c.brandId !== 'kexinyun'),
+];
+
+const homeFaqs = [
+  {
+    question: '机场优惠码在哪里找最可靠？为什么有些网站上的优惠码不能用？',
+    answer:
+      '最可靠的渠道是品牌官方公告与经过来源归档、区分核验状态的垂直优惠数据库。许多聚合站失效的原因在于：未将年付小包排除条件写清、直接复制过期活动码，或把待复核字符冒充已核验。本站将每条优惠区分为 ACTIVE（已核验有效）、PENDING（待核验）与 UNVERIFIED（未核实），并在每条记录注明适用套餐与核验日期。',
+  },
+  {
+    question: '机场优惠码怎么使用？复制后会自动生效吗？',
+    answer:
+      '不会自动生效。正确步骤为：在本站点击「复制优惠码」→ 通过对应品牌独立入口注册并挑选适用套餐 → 在结账页找到「优惠码/折扣码」输入框粘贴并点击「验证/应用」→ 核对折扣减免行与最终应付金额无误后再付款。',
+  },
+  {
+    question: '为什么年付小包输入优惠码经常提示无效？',
+    answer:
+      '本站 21 个收录品牌中，火萤（Firefly）、无忧链接、闪跃、灵猫网络、唯兔云、U1S1、星岛梦、暮光加速等均在官方资料中明确规定「百元内年付小包不适用优惠码」。如果你希望年付也能享受折扣，可优先关注明确支持年付小包用码的边缘节点（极界 xk808，8折后 ¥71.20/年）或采用官方多周期直降价的神行与边缘节点长周期方案。',
+  },
+  {
+    question: '机场优惠码和套餐自带的年付/两年付/三年付折扣可以叠加吗？',
+    answer:
+      '大多数机场系统默认不支持「长周期直降 + 优惠码」无限叠加，或仅允许特定档位叠加。本站在数据库与排行榜中严格区分「优惠码折扣」与「长周期套餐自带折扣」，最终能否叠加一律以品牌结账页实时计算结果为准。',
+  },
+  {
+    question: '为什么有些知名机场没有出现在机场折扣（jichangdiscount.cloud）的榜单里？',
+    answer:
+      '本站严格遵守收录红线：只收录存在明确优惠码、优惠券、折扣活动或可核实长期付款折扣的品牌。在首轮资料审计中，共有 13 个无明确优惠信息的品牌（含二猫云、快狸等）被排除在正式优惠推荐榜单之外，绝不为了凑数量而收录无优惠品牌。',
+  },
+];
+
+const lineCategories = Array.from(new Set(brands.map((b) => b.lineCategory)));
+
+const schemas = [
+  buildItemListSchema(
+    '今日已核验机场优惠码榜单',
+    activeCoupons.slice(0, 12).map((c) => ({
+      name: `${c.brandName} ${c.couponCode ?? c.discountLabel}（${c.discountLabel}）`,
+      url: `/airport/${c.brand.slug}/`,
+      description: c.usageConditions,
+    }))
+  ),
+  buildFaqSchema(homeFaqs),
+];
+---
+
+<BaseLayout
+  title="机场优惠码大全｜实时查找机场折扣与专属优惠券 — 机场折扣 jichangdiscount.cloud"
+  description="机场折扣（Obsidian Deal Intelligence）汇集21个具备明确优惠资料的机场品牌、19条已核验有效优惠、折扣排行榜、套餐优惠计算器与防坑核验教程，助你透明降低订阅成本。"
+  canonicalPath="/"
+  schemas={schemas}
+>
+  <!-- ==================== 模块一：品牌 Hero 首屏 ==================== -->
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div>
+        <div class="section-eyebrow">
+          <span>OBSIDIAN DEAL INTELLIGENCE</span>
+          <span style="opacity:0.45;">·</span>
+          <span>数据基线 {metrics.baselineDate}</span>
+        </div>
+        <h1 class="hero-title">
+          机场优惠码大全<span class="hero-accent">｜实时查找机场折扣与专属优惠券</span>
+        </h1>
+        <p class="hero-subtitle">
+          汇集机场优惠码、限时折扣、新人福利及套餐优惠，帮助用户快速找到适用优惠，降低订阅成本。全站只收录具备真实优惠资料的品牌，严格隔离未核实记录与商业推广标识。
+        </p>
+
+        <!-- 首屏实时搜索入口 -->
+        <form class="hero-search-bar" action="#today-deals" id="hero-search-form" role="search">
+          <label for="hero-search-input" class="sr-only">搜索机场品牌或优惠码</label>
+          <input
+            id="hero-search-input"
+            type="search"
+            class="input-field"
+            placeholder="输入机场品牌名（如 火萤、暮光、边缘节点）或优惠码（如 dly88、xk808）..."
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn-gold">实时筛选优惠</button>
+        </form>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;">
+          <a href="#today-deals" class="btn btn-ice btn-sm">查看当前有效优惠 ({metrics.activeCount})</a>
+          <a href="/discount/under-20/" class="btn btn-ghost btn-sm">20元以内月付精选</a>
+          <a href="/compare/" class="btn btn-ghost btn-sm">热门品牌 1v1 横评</a>
+          <a href="/tools/" class="btn btn-ghost btn-sm">预算反选 & 计算器</a>
+          <a href="/airport-discount/" class="btn btn-ghost btn-sm">阅读万字旗舰指南</a>
+        </div>
+
+        <!-- 数据库实时统计 KPI（完全由 JSON 计算，绝不虚构） -->
+        <div class="hero-kpi-strip" aria-label="实时优惠数据库统计">
+          <div class="kpi-cell">
+            <div class="kpi-num num">{metrics.brandCount}</div>
+            <div class="kpi-label">当前优惠品牌数</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-num num" style="color:var(--emerald);">{metrics.activeCount}</div>
+            <div class="kpi-label">已核验有效优惠</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-num num" style="color:var(--amber);">{metrics.pendingCount}</div>
+            <div class="kpi-label">待核验优惠数</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-num num" style="color:var(--ice-blue);">{metrics.expiringSoonCount}</div>
+            <div class="kpi-label">7日内即将到期*</div>
+          </div>
+        </div>
+        <p style="margin:8px 0 0; font-size:0.75rem; color:var(--text-tertiary);">
+          * 所有数字实时由 <code>src/data/</code> 数据库计算：含 {metrics.unverifiedCount} 条 UNVERIFIED 冲突记录已隔离出有效榜；当前授权资料均未提供明确截止日，故 7 日内到期数为 0（严禁编造倒计时）。
+        </p>
+      </div>
+
+      <!-- 右侧 3D 悬浮金属优惠券实体舱（首推可信云 kexin888 8折） -->
+      <aside class="hero-ticket-stage" aria-label="首推品牌优惠券预览">
+        <div class="floating-ticket-3d">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag-chip tag-chip-gold">★ 站长首推 · 合作主推披露</span>
+            <StatusBadge status={heroSpotlight.verificationStatus} />
+          </div>
+          <div style="margin:18px 0 12px; display:flex; align-items:baseline; justify-content:space-between; gap:12px;">
+            <div>
+              <div style="font-size:1.45rem; font-weight:800; color:var(--text-primary);">{heroSpotlight.brandName}</div>
+              <div style="font-size:0.82rem; color:var(--text-secondary); margin-top:4px;">{heroSpotlight.brand.lineType} · 60+节点 · 全节点x1</div>
+            </div>
+            <div class="discount-figure" style="font-size:3rem;">8折</div>
+          </div>
+          <p style="margin:0 0 14px; font-size:0.84rem; color:var(--text-secondary);">
+            基础版 Basic 原价 <strong class="num" style="color:var(--text-primary);">¥25/月</strong>（150GB/月），使用优惠码 <code class="mono" style="color:var(--gold-bright);">kexin888</code> 享 8 折，折后仅 <strong class="num" style="color:var(--emerald);">¥20/月</strong>；专属自研客户端下载登录即用，不限设备。
+          </p>
+          <div class="code-vault" style="margin-bottom:14px;">
+            <div>
+              <div style="font-size:0.68rem; color:var(--text-tertiary);">可信云专属 8 折优惠码</div>
+              <div class="code-vault-text">{heroSpotlight.couponCode}</div>
+            </div>
+            <button
+              type="button"
+              class="btn btn-gold btn-sm"
+              data-copy-code={heroSpotlight.couponCode}
+              data-copy-brand={heroSpotlight.brandName}
+              data-copy-url={heroSpotlight.registrationUrl}
+            >
+              一键复制
+            </button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <a href={`/airport/${heroSpotlight.brand.slug}/`} class="btn btn-ghost btn-sm" style="flex:1;">查看可信云档案</a>
+            <a href={heroSpotlight.registrationUrl} target="_blank" rel="nofollow sponsored noopener" class="btn btn-ice btn-sm" style="flex:1;">前往官网 ↗</a>
+          </div>
+          <div style="margin-top:10px; font-size:0.72rem; color:var(--text-tertiary);">
+            透明披露：首推位为本站重点合作展示，客观评分（{heroSpotlight.score.total}/100）完全独立计算。
+          </div>
+        </div>
+
+        <div class="glass-panel" style="padding:16px 18px; margin-top:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+            <span style="font-size:0.82rem; font-weight:700; color:var(--ice-blue);">最高已核验优惠码 · {highestDiscountSpot.brandName}（{highestDiscountSpot.discountLabel}）</span>
+            <StatusBadge status={highestDiscountSpot.verificationStatus} />
+          </div>
+          <p style="margin:0 0 10px; font-size:0.8rem; color:var(--text-secondary);">
+            {highestDiscountSpot.usageConditions}
+          </p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            {highestDiscountSpot.couponCode && (
+              <button type="button" class="btn btn-ghost btn-sm" data-copy-code={highestDiscountSpot.couponCode} data-copy-brand={highestDiscountSpot.brandName} data-copy-url={highestDiscountSpot.registrationUrl}>复制 {highestDiscountSpot.couponCode}</button>
+            )}
+            <a href={`/airport/${highestDiscountSpot.brand.slug}/`} class="btn btn-ghost btn-sm">完整档案</a>
+            <a href={highestDiscountSpot.registrationUrl} target="_blank" rel="nofollow sponsored noopener" class="btn btn-ice btn-sm">前往官网 ↗</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ==================== 模块二：今日优惠（仅展示 ACTIVE） ==================== -->
+  <section class="section-block" id="today-deals">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">MODULE 02 · VERIFIED ACTIVE DEALS</div>
+          <h2 class="section-title">今日有效机场优惠（{activeCoupons.length} 条已核验）</h2>
+          <p class="section-subtitle">
+            仅展示状态为 <code>ACTIVE</code> 的已核验优惠码与官方长期付款折扣；<code>PENDING</code> 待核验与 <code>UNVERIFIED</code> 冲突记录已严格分栏隔离。点击复制后请前往品牌结账页粘贴并核对最终金额。
+          </p>
+        </div>
+        <a href="/discount/verified/" class="btn btn-ghost btn-sm">查看全部核验记录 →</a>
+      </div>
+
+      <!-- 实时交互筛选条 -->
+      <div class="glass-panel" style="padding:16px; margin-bottom:22px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+        <input
+          id="deals-filter-q"
+          type="search"
+          class="input-field"
+          style="flex:2 1 220px;"
+          placeholder="筛选品牌或优惠码（例：火萤 / xk808 / IEPL）..."
+          aria-label="筛选今日优惠"
+        />
+        <select id="deals-filter-discount" class="select-field" style="flex:1 1 150px;" aria-label="按折扣筛选">
+          <option value="all">全部折扣力度</option>
+          <option value="30">7折（立省30%）</option>
+          <option value="22">75折–78折</option>
+          <option value="20">8折（立省20%）</option>
+          <option value="10">9折（立省10%）</option>
+        </select>
+        <select id="deals-filter-scope" class="select-field" style="flex:1 1 150px;" aria-label="按适用范围筛选">
+          <option value="all">全部适用范围</option>
+          <option value="full">未列排除套餐</option>
+          <option value="partial">含排除限制（如不含年付）</option>
+        </select>
+        <span id="deals-match-count" class="num" style="font-size:0.84rem; color:var(--gold-bright); padding:0 8px;">
+          显示 {activeCoupons.length} / {activeCoupons.length} 条
+        </span>
+      </div>
+
+      <div class="grid-3" id="today-deals-grid">
+        {todayDealsOrdered.map((item) => (
+          <CouponTicketCard item={item} />
+        ))}
+      </div>
+
+      <div id="today-deals-empty" class="glass-panel" style="display:none; padding:28px; text-align:center; color:var(--text-secondary);">
+        未找到匹配当前筛选条件的有效优惠，请清空搜索词或前往 <a href="/tools/">优惠有效性筛选器</a> 查阅待核验与历史记录。
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 模块三：折扣排行榜（分梯度透明对比） ==================== -->
+  <section class="section-block" id="discount-ranking" style="background:rgba(16,20,31,0.36); border-top:1px solid var(--border-subtle); border-bottom:1px solid var(--border-subtle);">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">MODULE 03 · DISCOUNT TIER RANKING</div>
+          <h2 class="section-title">机场折扣排行榜（7折 → 9折分条件实测口径）</h2>
+          <p class="section-subtitle">
+            绝不把不同前提的折扣混为一谈：标明优惠码折扣与长期付款官折的区别，并逐条列出年付排除、仅限单档或套餐信息缺口。
+          </p>
+        </div>
+        <a href="/airport-discount-ranking/" class="btn btn-gold btn-sm">查看完整排行榜与评分算法 →</a>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>折扣梯度</th>
+              <th>机场品牌</th>
+              <th>优惠方式 / 优惠码</th>
+              <th>适用周期与限制条件</th>
+              <th>参考原价 → 折后</th>
+              <th>客观分</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            {discountTiers.flatMap((tier) =>
+              tier.items.slice(0, 4).map((item) => (
+                <tr>
+                  <td>
+                    <span class="tag-chip tag-chip-gold num" style="font-weight:700;">{tier.tier}</span>
+                  </td>
+                  <td>
+                    <a href={`/airport/${item.brand.slug}/`} style="font-weight:700; color:var(--text-primary);">
+                      {item.brandName}
+                    </a>
+                    <div style="font-size:0.76rem; color:var(--text-tertiary);">{item.brand.lineCategory}</div>
+                  </td>
+                  <td>
+                    {item.couponCode ? (
+                      <code class="mono" style="color:var(--gold-bright); font-weight:700;">{item.couponCode}</code>
+                    ) : (
+                      <span class="tag-chip tag-chip-ice">长周期自带折（免码）</span>
+                    )}
+                  </td>
+                  <td style="max-width:300px; font-size:0.84rem; color:var(--text-secondary);">
+                    <div><strong>{getCycleLabel(item.paymentCycle)}</strong></div>
+                    <div>
+                      {item.excludedPlans.length > 0
+                        ? `限制：不含 ${item.excludedPlans.join('、')}`
+                        : '源资料未标注排除套餐'}
+                    </div>
+                  </td>
+                  <td class="num" style="white-space:nowrap;">
+                    {item.originalPrice && item.discountedPrice ? (
+                      <>
+                        <del style="color:var(--text-tertiary);">¥{item.originalPrice}</del>
+                        {' → '}
+                        <strong style="color:var(--emerald);">¥{item.discountedPrice}</strong>
+                      </>
+                    ) : (
+                      <span style="color:var(--text-tertiary);">见详情表</span>
+                    )}
+                  </td>
+                  <td class="num" style="font-weight:700; color:var(--gold-bright);">{item.score.total}/100</td>
+                  <td style="white-space:nowrap;">
+                    {item.couponCode ? (
+                      <button
+                        type="button"
+                        class="btn btn-gold btn-sm"
+                        data-copy-code={item.couponCode}
+                        data-copy-brand={item.brandName}
+                      >
+                        复制码
+                      </button>
+                    ) : (
+                      <a href={`/airport/${item.brand.slug}/`} class="btn btn-ice btn-sm">看档位</a>
+                    )}
+                  </td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 模块四：限时优惠与生命周期状态 ==================== -->
+  <section class="section-block" id="limited-time">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">MODULE 04 · LIFECYCLE & LIMITED-TIME TRACKER</div>
+          <h2 class="section-title">限时优惠与活动生命周期状态</h2>
+          <p class="section-subtitle">
+            系统按「即将开始 / 正在进行 / 即将结束 / 已经过期」四态自动化管理。已过期活动自动移出今日有效榜并归档至历史数据库，绝不编造虚假倒计时。
+          </p>
+        </div>
+        <a href="/discount/limited-time/" class="btn btn-ghost btn-sm">限时活动追踪页 →</a>
+      </div>
+
+      <div class="grid-4">
+        <div class="glass-panel" style="padding:20px;">
+          <span class="tag-chip tag-chip-ice">即将开始</span>
+          <div class="num" style="font-size:1.85rem; font-weight:800; margin:10px 0 6px;">0</div>
+          <p style="margin:0; font-size:0.83rem; color:var(--text-secondary);">
+            当前无已公布的未来定档预热活动。元旦、春节等节点活动一经确认上线即自动入库。
+          </p>
+        </div>
+        <div class="glass-panel" style="padding:20px; border-color:rgba(52,211,153,0.3);">
+          <span class="status-badge status-ACTIVE"><span class="status-dot"></span>正在进行</span>
+          <div class="num" style="font-size:1.85rem; font-weight:800; color:var(--emerald); margin:10px 0 6px;">{metrics.activeCount}</div>
+          <p style="margin:0; font-size:0.83rem; color:var(--text-secondary);">
+            覆盖 16 个品牌共 {metrics.activeCount} 条已核验有效优惠（含节假日限时档如唯兔云 ¥14.90/月、极界限时年付 ¥89/年）。
+          </p>
+        </div>
+        <div class="glass-panel" style="padding:20px; border-color:rgba(245,158,11,0.3);">
+          <span class="status-badge status-PENDING"><span class="status-dot"></span>待核验 / 节日券</span>
+          <div class="num" style="font-size:1.85rem; font-weight:800; color:var(--amber); margin:10px 0 6px;">{metrics.pendingCount}</div>
+          <p style="margin:0; font-size:0.83rem; color:var(--text-secondary);">
+            含神行与云界线 <code>yjx888</code>（标注 8 折，首单价与部分档位待复核）。
+          </p>
+        </div>
+        <div class="glass-panel" style="padding:20px;">
+          <span class="status-badge status-UNVERIFIED"><span class="status-dot"></span>未核实 / 过期归档</span>
+          <div class="num" style="font-size:1.85rem; font-weight:800; color:var(--slate-muted); margin:10px 0 6px;">{metrics.unverifiedCount + metrics.expiredCount}</div>
+          <p style="margin:0; font-size:0.83rem; color:var(--text-secondary);">
+            当前无未核实冲突记录（Sogo云已复核为 <code>sogo10000</code> 升级有效），全部历史留痕详见 <a href="/discount/expired/">历史与待核验档案</a>。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 模块五：新人专享优惠 ==================== -->
+  <section class="section-block" id="new-user-deals">
+    <div class="container">
+      <div class="glass-panel-gold" style="padding:28px;">
+        <div class="section-head" style="margin-bottom:20px;">
+          <div>
+            <div class="section-eyebrow">MODULE 05 · NEW USER & FIRST-ORDER SPOTLIGHT</div>
+            <h2 class="section-title">新人专享与首单优惠专区</h2>
+            <p class="section-subtitle">
+              仅发布具备明确资料来源的新人码与首单优惠记录；凡源资料未写明具体折数或首单适用范围的，一律标注「待核验」，绝不夸大首单立减金额。
+            </p>
+          </div>
+          <a href="/discount/new-user/" class="btn btn-gold btn-sm">进入新人专享专题 →</a>
+        </div>
+
+        <div class="grid-3">
+          {newUserCoupons.map((item) => (
+            <CouponTicketCard item={item} compact={true} />
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 模块六：年付优惠专区 ==================== -->
+  <section class="section-block" id="annual-deals">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">MODULE 06 · ANNUAL & MULTI-YEAR INTELLIGENCE</div>
+          <h2 class="section-title">年付优惠专区：区分「用码年付」与「周期自带折」</h2>
+          <p class="section-subtitle">
+            很多品牌对百元内年付小包禁用优惠码，因此选购年付前必须拆清两条省钱路径：支持优惠码抵扣的年付档 vs 套餐自带的年付/两年付/三年付官方折扣。
+          </p>
+        </div>
+        <a href="/discount/annual/" class="btn btn-ice btn-sm">查看年付专题深度对比 →</a>
+      </div>
+
+      <div class="grid-2">
+        <div class="glass-panel" style="padding:24px;">
+          <span class="tag-chip tag-chip-gold" style="margin-bottom:10px;">路径 A · 套餐自带长期付款官方折扣（免输优惠码）</span>
+          <h3 style="margin:6px 0 12px; font-size:1.15rem;">多周期阶梯直降（年付 / 两年付 / 三年付）</h3>
+          <div style="display:grid; gap:12px;">
+            {annualCycleDiscounts.map((item) => (
+              <div style="padding:14px; border-radius:14px; background:rgba(255,255,255,0.03); border:1px solid var(--border-subtle);">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:6px;">
+                  <a href={`/airport/${item.brand.slug}/`} style="font-weight:700; color:var(--text-primary);">{item.brandName}</a>
+                  <span class="num" style="color:var(--gold-bright); font-weight:700;">{item.discountLabel}</span>
+                </div>
+                <p style="margin:0 0 8px; font-size:0.84rem; color:var(--text-secondary);">{item.usageConditions}</p>
+                <div style="display:flex; gap:8px;">
+                  <a href={`/airport/${item.brand.slug}/`} class="btn btn-ghost btn-sm">查看各周期明细</a>
+                  <a href={item.registrationUrl} target="_blank" rel="nofollow sponsored noopener" class="btn btn-ice btn-sm">官网核价 ↗</a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="glass-panel" style="padding:24px;">
+          <span class="tag-chip tag-chip-ice" style="margin-bottom:10px;">路径 B · 支持或未排除年付的优惠码（需结账页实测）</span>
+          <h3 style="margin:6px 0 12px; font-size:1.15rem;">年付可用优惠码速查（共 {annualCouponDeals.length} 条）</h3>
+          <div style="display:grid; gap:10px;">
+            {annualCouponDeals.slice(0, 6).map((item) => (
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:11px 14px; border-radius:12px; background:rgba(255,255,255,0.03); border:1px solid var(--border-subtle);">
+                <div>
+                  <a href={`/airport/${item.brand.slug}/`} style="font-weight:700; color:var(--text-primary);">{item.brandName}</a>
+                  <span class="tag-chip" style="margin-left:6px;">{item.discountLabel}</span>
+                  <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:3px;">
+                    {item.brandId === 'jijie'
+                      ? '明确适用限时年付小包（¥89 → ¥71.20/年）'
+                      : item.excludedPlans.length > 0
+                        ? `仅排除 ${item.excludedPlans[0]}`
+                        : '源资料未列年付排除，下单请核对'}
+                  </div>
+                </div>
+                {item.couponCode && (
+                  <button type="button" class="btn btn-gold btn-sm" data-copy-code={item.couponCode} data-copy-brand={item.brandName}>
+                    复制 {item.couponCode}
+                  </button>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 模块七：机场优惠品牌库（全部 21 个达标品牌） ==================== -->
+  <section class="section-block" id="brand-directory" style="background:rgba(16,20,31,0.34); border-top:1px solid var(--border-subtle); border-bottom:1px solid var(--border-subtle);">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">MODULE 07 · VERIFIED AIRPORT BRAND DIRECTORY</div>
+          <h2 class="section-title">机场优惠品牌库（{brands.length} 个达标收录品牌）</h2>
+          <p class="section-subtitle">
+            支持按品牌名称、优惠码、线路类型、付款周期与核验状态多维组合筛选；不含任何无优惠信息的凑数品牌。
+          </p>
+        </div>
+        <a href="/airports/" class="btn btn-ghost btn-sm">独立完整品牌库页 →</a>
+      </div>
+
+      <div class="glass-panel" style="padding:16px; margin-bottom:18px; display:flex; flex-wrap:wrap; gap:10px;">
+        <input id="dir-q" type="search" class="input-field" style="flex:2 1 200px;" placeholder="搜索品牌 / 优惠码 / 地区..." aria-label="品牌库搜索" />
+        <select id="dir-line" class="select-field" style="flex:1 1 140px;" aria-label="线路筛选">
+          <option value="all">全部线路架构</option>
+          {lineCategories.map((cat) => <option value={cat}>{cat}</option>)}
+        </select>
+        <select id="dir-status" class="select-field" style="flex:1 1 140px;" aria-label="状态筛选">
+          <option value="all">全部核验状态</option>
+          <option value="ACTIVE">仅已核验有效</option>
+          <option value="PENDING">待核验</option>
+          <option value="UNVERIFIED">未核实</option>
+        </select>
+        <select id="dir-cycle" class="select-field" style="flex:1 1 140px;" aria-label="周期筛选">
+          <option value="all">全部周期支持</option>
+          <option value="monthly">含月付档</option>
+          <option value="annual">含年付档</option>
+          <option value="one_time">含一次性包</option>
+        </select>
+      </div>
+
+      <div class="grid-3" id="brand-dir-grid">
+        {brands.map((brand) => {
+          const bCoupons = enrichedCoupons.filter((c) => c.brandId === brand.brandId);
+          const primaryCoupon = bCoupons.sort((a, b) => (b.discountValue ?? 0) - (a.discountValue ?? 0))[0];
+          const bPlans = primaryCoupon?.plans ?? [];
+          const hasMonthly = bPlans.some((p) => p.billingCycle === 'monthly');
+          const hasAnnual = bPlans.some((p) => p.billingCycle === 'annual');
+          const hasOneTime = bPlans.some((p) => p.billingCycle === 'one_time');
+          const codesStr = bCoupons.map((c) => c.couponCode ?? '').join(' ');
+          return (
+            <article
+              class="glass-panel brand-dir-card"
+              style="padding:18px; display:flex; flex-direction:column; justify-content:space-between; gap:12px;"
+              data-search={`${brand.brandName} ${brand.aliases.join(' ')} ${codesStr} ${brand.nodeRegions.join(' ')}`.toLowerCase()}
+              data-line={brand.lineCategory}
+              data-status={primaryCoupon?.verificationStatus ?? 'PENDING'}
+              data-cycles={`${hasMonthly ? 'monthly ' : ''}${hasAnnual ? 'annual ' : ''}${hasOneTime ? 'one_time' : ''}`}
+            >
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                  <a href={`/airport/${brand.slug}/`} style="font-size:1.06rem; font-weight:800; color:var(--text-primary);">
+                    {brand.brandName}
+                  </a>
+                  {primaryCoupon && <StatusBadge status={primaryCoupon.verificationStatus} />}
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+                  <span class="tag-chip">{brand.lineCategory}</span>
+                  <span class="tag-chip num">{bPlans.length} 档套餐</span>
+                  {primaryCoupon && <span class="tag-chip tag-chip-gold">{primaryCoupon.discountLabel}</span>}
+                </div>
+                <p style="margin:0; font-size:0.83rem; color:var(--text-secondary); line-height:1.55;">
+                  {brand.sellingPoints[0]}
+                </p>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding-top:10px; border-top:1px solid var(--border-subtle);">
+                <span class="mono" style="font-size:0.84rem; color:var(--gold-bright);">
+                  {primaryCoupon?.couponCode ? `码：${primaryCoupon.couponCode}` : '免码/待核'}
+                </span>
+                <a href={`/airport/${brand.slug}/`} class="btn btn-ghost btn-sm">查看详情 →</a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 模块八：优惠使用教程 ==================== -->
+  <section class="section-block" id="usage-guides">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">MODULE 08 · STEP-BY-STEP REDEMPTION PLAYBOOK</div>
+          <h2 class="section-title">机场优惠码使用教程与排障知识库</h2>
+          <p class="section-subtitle">
+            从正确复制、结账页兑换核对，到「输入后价格无变化」「提示无效」「能否重复使用」等高频排障路径一站覆盖。
+          </p>
+        </div>
+        <a href="/airport-discount-guide/" class="btn btn-ice btn-sm">查看完整图文教程 →</a>
+      </div>
+
+      <div class="grid-4">
+        <a href="/airport-discount-guide/" class="glass-panel" style="padding:20px; color:inherit;">
+          <span class="tag-chip tag-chip-gold">S+ 旗舰教程</span>
+          <h3 style="margin:10px 0 6px; font-size:1.02rem; color:var(--text-primary);">优惠码复制、兑换与失效排障完整教程</h3>
+          <p style="margin:0; font-size:0.83rem; color:var(--text-secondary);">6 步标准兑换流 + 7 大常见报错定位清单，避免误付原价。</p>
+        </a>
+        <a href="/airport-promo-code/" class="glass-panel" style="padding:20px; color:inherit;">
+          <span class="tag-chip tag-chip-ice">S+ 防坑支柱</span>
+          <h3 style="margin:10px 0 6px; font-size:1.02rem; color:var(--text-primary);">机场优惠码是真的吗？核验方法与消费防坑</h3>
+          <p style="margin:0; font-size:0.83rem; color:var(--text-secondary);">拆解虚标原价、过期假码与不可退款风险的实操辨别法。</p>
+        </a>
+        <a href="/guides/coupon-not-working/" class="glass-panel" style="padding:20px; color:inherit;">
+          <span class="tag-chip">长尾排障</span>
+          <h3 style="margin:10px 0 6px; font-size:1.02rem; color:var(--text-primary);">优惠码输入后无效或价格无变化怎么办？</h3>
+          <p style="margin:0; font-size:0.83rem; color:var(--text-secondary);">排查年付排除、大小写空格、已用限额与周期冲突。</p>
+        </a>
+        <a href="/guides/stacking-rules/" class="glass-panel" style="padding:20px; color:inherit;">
+          <span class="tag-chip">规则解析</span>
+          <h3 style="margin:10px 0 6px; font-size:1.02rem; color:var(--text-primary);">优惠码可以重复使用或叠加年付折扣吗？</h3>
+          <p style="margin:0; font-size:0.83rem; color:var(--text-secondary);">分清续费折扣、首单折扣与长期付款自带折的真实边界。</p>
+        </a>
+      </div>
+      <div class="grid-3" style="margin-top:16px;">
+        <a href="/guides/iepl-vs-iplc-discount-value/" class="glass-panel" style="padding:18px; color:inherit;">
+          <span class="tag-chip tag-chip-ice">四级线路研究</span>
+          <h3 style="margin:8px 0 4px; font-size:0.98rem; color:var(--text-primary);">IEPL 与 IPLC 专线机场优惠性价比研究</h3>
+          <p style="margin:0; font-size:0.82rem; color:var(--text-secondary);">实算专线与中转架构的折后每 GB 差距。</p>
+        </a>
+        <a href="/guides/proprietary-client-vs-subscription/" class="glass-panel" style="padding:18px; color:inherit;">
+          <span class="tag-chip tag-chip-ice">四级设备兼容</span>
+          <h3 style="margin:8px 0 4px; font-size:0.98rem; color:var(--text-primary);">专属客户端 vs 第三方订阅选型清单</h3>
+          <p style="margin:0; font-size:0.82rem; color:var(--text-secondary);">用 8 折码下单前先核对软路由与多端适配。</p>
+        </a>
+        <a href="/compare/" class="glass-panel" style="padding:18px; color:inherit;">
+          <span class="tag-chip tag-chip-gold">1v1 品牌横评</span>
+          <h3 style="margin:8px 0 4px; font-size:0.98rem; color:var(--text-primary);">可信云 vs 大佬云 / 极界 / 火萤横评</h3>
+          <p style="margin:0; font-size:0.82rem; color:var(--text-secondary);">双品牌优惠码、套餐单价与条款同表比算。</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 模块九：原创优惠研究与可视对比 ==================== -->
+  <section class="section-block" id="research-preview">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">MODULE 09 · ORIGINAL PRICE & DEAL RESEARCH</div>
+          <h2 class="section-title">原创机场套餐价格与折扣折算研究</h2>
+          <p class="section-subtitle">
+            基于统一数据库复算各品牌 100GB–200GB 入门月付档位在核验优惠码抵扣后的真实月支出与名义每 GB 单价，所有数据可通过开源脚本复算。
+          </p>
+        </div>
+        <a href="/research/" class="btn btn-gold btn-sm">进入原创研究与历史档案 →</a>
+      </div>
+
+      <DiscountTierBarChart
+        title="100GB–200GB 入门月付套餐：已核验优惠码折后实付月价对比（前 8 名）"
+        subtitle="仅统计状态为 ACTIVE 且明确标价的常规月付周期套餐；一次性流量包与年付小包不混入本图。"
+        data={entryBarData}
+        observedAt={metrics.baselineDate}
+        headingTag="h3"
+      />
+    </div>
+  </section>
+
+  <!-- ==================== 模块十：首页高频 FAQ ==================== -->
+  <section class="section-block" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">MODULE 10 · HIGH-FREQUENCY FAQ (AEO)</div>
+          <h2 class="section-title">关于机场优惠码与折扣的常见疑问</h2>
+        </div>
+        <a href="/airport-discount/" class="btn btn-ghost btn-sm">查看完整百科问答 →</a>
+      </div>
+
+      <div style="display:grid; gap:12px;">
+        {homeFaqs.map((faq) => (
+          <details class="glass-panel" style="padding:18px 22px;">
+            <summary style="cursor:pointer; font-weight:700; font-size:0.98rem; color:var(--text-primary); list-style:none;">
+              {faq.question}
+            </summary>
+            <p style="margin:12px 0 0; font-size:0.9rem; color:var(--text-secondary); line-height:1.75;">
+              {faq.answer}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .hero-section {
+      padding: 48px 0 42px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .hero-title {
+      margin: 0;
+      font-size: clamp(1.85rem, 3.6vw, 2.85rem);
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+    }
+    .hero-accent {
+      background: linear-gradient(95deg, #f5d99b, #e3be76 48%, #6cc4ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-subtitle {
+      margin: 16px 0 22px;
+      font-size: 1.02rem;
+      color: var(--text-secondary);
+      max-width: 60ch;
+    }
+    .hero-search-bar {
+      display: flex;
+      gap: 10px;
+      max-width: 620px;
+    }
+    .hero-search-bar .btn {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .hero-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .kpi-cell {
+      padding: 14px 14px;
+      border-radius: 16px;
+      background: rgba(16, 20, 31, 0.78);
+      border: 1px solid var(--border-subtle);
+    }
+    .kpi-num {
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--gold-bright);
+    }
+    .kpi-label {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+    .floating-ticket-3d {
+      padding: 24px;
+      border-radius: var(--radius-xl);
+      background:
+        radial-gradient(circle at 85% 12%, rgba(227, 190, 118, 0.22), transparent 50%),
+        linear-gradient(150deg, #1b2337, #0e1320);
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transform: perspective(1000px) rotateY(-4deg) rotateX(2deg);
+      transition: transform 0.28s ease;
+    }
+    .floating-ticket-3d:hover {
+      transform: perspective(1000px) rotateY(0deg) rotateX(0deg);
+    }
+    @media (max-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .floating-ticket-3d {
+        transform: none;
+      }
+    }
+    @media (max-width: 600px) {
+      .hero-search-bar {
+        flex-direction: column;
+      }
+      .hero-kpi-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+
+  <script is:inline>
+    (function () {
+      // Hero search wires directly into Today's Active Deals filter
+      const heroForm = document.getElementById('hero-search-form');
+      const heroInput = document.getElementById('hero-search-input');
+      const dealsQ = document.getElementById('deals-filter-q');
+      const dealsDiscount = document.getElementById('deals-filter-discount');
+      const dealsScope = document.getElementById('deals-filter-scope');
+      const dealsGrid = document.getElementById('today-deals-grid');
+      const dealsCount = document.getElementById('deals-match-count');
+      const dealsEmpty = document.getElementById('today-deals-empty');
+
+      function filterDeals() {
+        if (!dealsGrid) return;
+        const q = (dealsQ?.value || '').trim().toLowerCase();
+        const disc = dealsDiscount?.value || 'all';
+        const scope = dealsScope?.value || 'all';
+        const cards = Array.from(dealsGrid.querySelectorAll('.coupon-ticket-3d'));
+        let visible = 0;
+
+        cards.forEach((card) => {
+          const brand = (card.getAttribute('data-brand') || '').toLowerCase();
+          const code = (card.getAttribute('data-code') || '').toLowerCase();
+          const line = (card.getAttribute('data-line') || '').toLowerCase();
+          const dVal = Number(card.getAttribute('data-discount') || '0');
+          const sc = card.getAttribute('data-scope') || 'all';
+
+          let ok = true;
+          if (q && !brand.includes(q) && !code.includes(q) && !line.includes(q)) ok = false;
+          if (disc === '30' && dVal < 30) ok = false;
+          if (disc === '22' && (dVal < 22 || dVal >= 30)) ok = false;
+          if (disc === '20' && (dVal < 20 || dVal >= 22)) ok = false;
+          if (disc === '10' && (dVal < 1 || dVal >= 15)) ok = false;
+          if (scope === 'full' && sc !== 'all') ok = false;
+          if (scope === 'partial' && sc !== 'partial') ok = false;
+
+          card.style.display = ok ? '' : 'none';
+          if (ok) visible++;
+        });
+
+        if (dealsCount) dealsCount.textContent = `显示 ${visible} / ${cards.length} 条`;
+        if (dealsEmpty) dealsEmpty.style.display = visible === 0 ? 'block' : 'none';
+      }
+
+      if (heroForm && heroInput && dealsQ) {
+        heroForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          dealsQ.value = heroInput.value;
+          filterDeals();
+          document.getElementById('today-deals')?.scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+      dealsQ?.addEventListener('input', filterDeals);
+      dealsDiscount?.addEventListener('change', filterDeals);
+      dealsScope?.addEventListener('change', filterDeals);
+
+      // Module 7 Brand Library filter
+      const dirQ = document.getElementById('dir-q');
+      const dirLine = document.getElementById('dir-line');
+      const dirStatus = document.getElementById('dir-status');
+      const dirCycle = document.getElementById('dir-cycle');
+      const dirGrid = document.getElementById('brand-dir-grid');
+
+      function filterDir() {
+        if (!dirGrid) return;
+        const q = (dirQ?.value || '').trim().toLowerCase();
+        const line = dirLine?.value || 'all';
+        const status = dirStatus?.value || 'all';
+        const cycle = dirCycle?.value || 'all';
+        Array.from(dirGrid.querySelectorAll('.brand-dir-card')).forEach((card) => {
+          const hay = card.getAttribute('data-search') || '';
+          const cLine = card.getAttribute('data-line') || '';
+          const cStatus = card.getAttribute('data-status') || '';
+          const cCycles = card.getAttribute('data-cycles') || '';
+          let ok = true;
+          if (q && !hay.includes(q)) ok = false;
+          if (line !== 'all' && cLine !== line) ok = false;
+          if (status !== 'all' && cStatus !== status) ok = false;
+          if (cycle !== 'all' && !cCycles.includes(cycle)) ok = false;
+          card.style.display = ok ? '' : 'none';
+        });
+      }
+      dirQ?.addEventListener('input', filterDir);
+      dirLine?.addEventListener('change', filterDir);
+      dirStatus?.addEventListener('change', filterDir);
+      dirCycle?.addEventListener('change', filterDir);
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '优惠合作与佣金披露', url: '/affiliate-disclosure/' },
+];
+---
+
+<BaseLayout
+  title="优惠合作与推广佣金透明披露 — 机场折扣"
+  description="公开披露 jichangdiscount.cloud 的商业推广链接、主推合作标识以及推广收益与客观评分完全隔离的治理原则。"
+  canonicalPath="/affiliate-disclosure/"
+  breadcrumbs={breadcrumbs}
+>
+  <article class="container" style="padding-bottom:56px;">
+    <div class="glass-panel prose" style="padding:28px 30px;">
+      <div class="section-eyebrow">AFFILIATE & COMMERCIAL DISCLOSURE</div>
+      <h1 style="margin-top:6px;">优惠合作与推广佣金披露</h1>
+      <p>
+        为支持 <strong>机场折扣（jichangdiscount.cloud）</strong> 长期维护真实优惠数据库、开发本地消费决策工具与持续开展价格核验工作，本站部分品牌卡片与详情页中的「前往购买 / 官方注册入口」链接包含对应品牌的专属推广参数，并统一标注 <code>rel="nofollow sponsored noopener"</code>。当用户通过此类链接注册并完成购买时，本站可能会获得一定比例的推广佣金，但这<strong>不会</strong>增加你的任何额外支付费用。
+      </p>
+      <h2>商业独立性承诺</h2>
+      <ul>
+        <li>每个品牌严格使用各自独立的官方注册链接，绝不混用或错误跳转。</li>
+        <li>付费推广位或合作主推品牌（如可信云）均在显著位置标注「合作主推」或商业披露声明。</li>
+        <li>推广佣金比例与主推合作身份<strong>绝不参与</strong>任何客观评分、折后每 GB 单价排序或核验状态判定。即使关闭全部推广链接，本站所有客观排行、折算公式与研究结论保持完全一致。</li>
+      </ul>
+    </div>
+  </article>
+</BaseLayout>
